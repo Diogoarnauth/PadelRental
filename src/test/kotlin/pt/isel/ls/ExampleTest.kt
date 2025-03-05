@@ -1,14 +1,12 @@
 package pt.isel.ls
 
-import java.io.FileInputStream
-import java.io.FileNotFoundException
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class ExampleTest {
     @Test
     fun example() {
-        // arrange | given
+        // arrange | given  
         val a = 1
         val b = 2
 
