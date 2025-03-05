@@ -20,7 +20,7 @@ class IntsTests {
         val v = intArrayOf(1, 2, 3)
 
         // Act
-        val ix: Int = indexOfBinary(v, 2, 3, 4)
+        val ix: Int = indexOfBinary(v, 10, 3, 4)
 
         // Assert
         assertTrue(ix < 0)
