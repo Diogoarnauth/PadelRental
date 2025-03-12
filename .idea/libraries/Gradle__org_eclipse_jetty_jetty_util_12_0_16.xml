@@ -1,0 +1,12 @@
+<component name="libraryTable">
+  <library name="Gradle: org.eclipse.jetty:jetty-util:12.0.16" type="java-imported" external-system-id="GRADLE">
+    <properties groupId="org.eclipse.jetty" artifactId="jetty-util" version="12.0.16" baseVersion="12.0.16" />
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.eclipse.jetty/jetty-util/12.0.16/e262e505363e5925df15618622d9888aefc1b0d0/jetty-util-12.0.16.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.eclipse.jetty/jetty-util/12.0.16/28c40142fe79b4834050588231b510fae61f7ad8/jetty-util-12.0.16-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>
