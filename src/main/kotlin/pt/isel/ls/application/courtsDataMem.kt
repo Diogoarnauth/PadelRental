@@ -1,0 +1,1 @@
+//access to data, stored in memory
