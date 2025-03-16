@@ -4,7 +4,7 @@ import org.http4k.core.Response
 import org.http4k.routing.bind
 import org.http4k.routing.routes
 
-class Courts{
+class CourtsRoutes{
     companion object {
         val courtsRoutes =
             routes(

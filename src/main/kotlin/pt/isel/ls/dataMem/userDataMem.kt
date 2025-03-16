@@ -7,18 +7,23 @@ import pt.isel.ls.http.logRequest
 import pt.isel.ls.http.students
 
 @Serializable
-data class UserFormat(val name: String, val email: String)
+data class USER(val id : Int, val name: String, val email: String)
+
+var nextId = 3
+
     val users =
         mutableListOf(
-            UserFormat("Carolina", "carolcoelho@gmail.com"),
-            UserFormat("Renata", "renatacastanheira@gmail.com"),
-            UserFormat("Diogo", "diogoleitao@gmail.com"),
+            USER(1,"Carolina", "carolcoelho@gmail.com"),
+            USER(2,"Renata", "renatacastanheira@gmail.com"),
+            USER(3,"Diogo", "diogoleitao@gmail.com"),
         )
 
-fun getUsers(req: Request): Response {
-    logRequest(req)
-    val limit = req.query("limit")?.toInt() ?: 2
-    return Response(OK)
-        .header("content-type", "application/json")
-        .body(Json.encodeToString(students.take(limit)))
+fun getUsers(userId: Int): USER? {
+
+    val userSearched = users.filter {it.id == userId}
+
+    if(userSearched.isNotEmpty()){
+        return userSearched.first()
+    }
+    else return null
 }

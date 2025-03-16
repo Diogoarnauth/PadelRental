@@ -8,7 +8,7 @@ import pt.isel.ls.http.getStudent
 import pt.isel.ls.http.getStudents
 import pt.isel.ls.http.postStudent
 
-class Club{
+class ClubRoutes{
     companion object {
         val clubRoutes =
             routes(

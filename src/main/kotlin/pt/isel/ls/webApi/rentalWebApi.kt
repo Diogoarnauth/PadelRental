@@ -4,7 +4,7 @@ import org.http4k.core.Response
 import org.http4k.routing.bind
 import org.http4k.routing.routes
 
-class Rental{
+class RentalRoutes{
     companion object {
         val rentalRoutes =
             routes(

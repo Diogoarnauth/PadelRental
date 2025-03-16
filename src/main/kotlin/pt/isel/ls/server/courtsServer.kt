@@ -18,10 +18,10 @@ fun main() {
 
     val app =
         routes(
-            Club.clubRoutes,
-            Courts.courtsRoutes,
-            Rental.rentalRoutes,
-            User.userRoutes
+            ClubRoutes.clubRoutes,
+            CourtsRoutes.courtsRoutes,
+            RentalRoutes.rentalRoutes,
+            UserRoutes.userRoutes
         )
 
     val jettyServer = app.asServer(Jetty(8080)).start()
