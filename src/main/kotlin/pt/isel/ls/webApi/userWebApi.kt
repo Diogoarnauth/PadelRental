@@ -14,14 +14,11 @@ import pt.isel.ls.http.students
 
 //depois por so numa class oi
 
-class UserRoutes(userWebApi: UserWebApi) {
-    val userRoutes =
-        routes(
-            "user/{id}" bind GET to userWebApi::getUser
-        )
-}
+class UserWebApi(private val userService: UserService) {
 
-class UserWebApi(private val userService:UserService){
+    val userRoutes = routes(
+        "user/{id}" bind GET to ::getUser
+    )
 
     fun getUser(req: Request): Response {
         //ver se verificações e erros vao para o services ou não
@@ -37,3 +34,4 @@ class UserWebApi(private val userService:UserService){
         }
     }
 }
+

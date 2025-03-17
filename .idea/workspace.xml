@@ -4,16 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="df89dff7-cec8-496f-9e42-5c49ec3339bf" name="Changes" comment="Alterções na userWebApi.kt">
-      <change afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/services/userServices.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/dataMem/userDataMem.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/dataMem/userDataMem.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/server/courtsServer.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/server/courtsServer.kt" afterDir="false" />
+    <list default="true" id="df89dff7-cec8-496f-9e42-5c49ec3339bf" name="Changes" comment="Conseguimos fazer pedido para o USER com id=1 (funciona)">
+      <change beforePath="$PROJECT_DIR$/build/classes/kotlin/main/META-INF/2425-2-LEIC41N-G06.kotlin_module" beforeDir="false" afterPath="$PROJECT_DIR$/build/classes/kotlin/main/META-INF/2425-2-LEIC41N-G06.kotlin_module" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/webApi/userWebApi.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/webApi/userWebApi.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/services/clubServices.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/services/clubServices.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/services/courtsServices.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/services/courtsServices.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/services/rentalServices.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/services/rentalServices.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/services/userServices.kt" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -200,7 +193,23 @@
       <option name="project" value="LOCAL" />
       <updated>1742210891115</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="Alterções na userWebApi.kt">
+      <option name="closed" value="true" />
+      <created>1742213189375</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1742213189375</updated>
+    </task>
+    <task id="LOCAL-00006" summary="Conseguimos fazer pedido para o USER com id=1 (funciona)">
+      <option name="closed" value="true" />
+      <created>1742213265909</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1742213265909</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="UnknownFeatures">
@@ -222,6 +231,7 @@
     <MESSAGE value="Inicialização da dataMem users" />
     <MESSAGE value="Começo do userWebApi.kt" />
     <MESSAGE value="Alterções na userWebApi.kt" />
-    <option name="LAST_COMMIT_MESSAGE" value="Alterções na userWebApi.kt" />
+    <MESSAGE value="Conseguimos fazer pedido para o USER com id=1 (funciona)" />
+    <option name="LAST_COMMIT_MESSAGE" value="Conseguimos fazer pedido para o USER com id=1 (funciona)" />
   </component>
 </project>
