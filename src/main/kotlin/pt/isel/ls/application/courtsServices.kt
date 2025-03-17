@@ -1,1 +1,0 @@
-//implementation of the logic of each of the application's functionalities
