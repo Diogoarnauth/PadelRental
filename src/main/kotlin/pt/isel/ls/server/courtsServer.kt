@@ -1,9 +1,11 @@
 package pt.isel.ls.http
 
 import CourtsRoutes
-import RentalRoutes
 import ClubService
 import ClubWebApi
+import RentalDataMem
+import RentalService
+import RentalWebApi
 import UserService
 import UserWebApi
 import clubDataMem
@@ -19,15 +21,18 @@ fun main() {
 
     val userService = UserService(userDataMem())
     val userWebApi = UserWebApi(userService)
+
     val clubService = ClubService(clubDataMem())
     val clubWebApi = ClubWebApi(clubService)
 
+    val rentalService = RentalService(RentalDataMem())
+    val rentalWebApi = RentalWebApi(rentalService)
 
     val app =
         routes(
             clubWebApi.clubRoutes,
             CourtsRoutes.courtsRoutes,
-            RentalRoutes.rentalRoutes,
+            rentalWebApi.rentalRoutes,
             userWebApi.userRoutes
         )
 
