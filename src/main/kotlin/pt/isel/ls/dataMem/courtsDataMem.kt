@@ -1,6 +1,11 @@
 import kotlinx.serialization.Serializable
 import kotlin.random.Random
 
+/*
+cid- club id
+crid - court id
+ */
+
 @Serializable
 data class COURT(val name: String, val cid: Int, val crid: Int)
 
