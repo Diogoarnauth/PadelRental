@@ -9,18 +9,21 @@ import pt.isel.ls.http.students
 @Serializable
 data class USER(val id : Int, val name: String, val email: String)
 
-var nextId = 3
+class userDataMem() {
+
+    var nextId = 3
 
     val users =
         mutableListOf(
-            USER(1,"Carolina", "carolcoelho@gmail.com"),
-            USER(2,"Renata", "renatacastanheira@gmail.com"),
-            USER(3,"Diogo", "diogoleitao@gmail.com"),
+            USER(1, "Carolina", "carolcoelho@gmail.com"),
+            USER(2, "Renata", "renatacastanheira@gmail.com"),
+            USER(3, "Diogo", "diogoleitao@gmail.com"),
         )
 
-fun getUsers(userId: Int): USER? {
+    fun getUser(userId: Int): USER? {
 
-    val userSearched = users.find{ it.id == userId} // se ñ houver é null
+        val userSearched = users.find { it.id == userId } // se ñ houver é null
 
-    return userSearched
+        return userSearched
+    }
 }
