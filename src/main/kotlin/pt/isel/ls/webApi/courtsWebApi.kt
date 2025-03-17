@@ -14,6 +14,7 @@ class CourtsWebApi(private val courtsService: CourtsService){
     val courtsRoutes =
         routes(
                 "courts/{crid}" bind GET to ::getCourts
+
         )
 
 
