@@ -1,23 +1,30 @@
 import org.http4k.core.Method.GET
-import org.http4k.core.Method.POST
 import org.http4k.core.Request
 import org.http4k.core.Response
+import org.http4k.core.Status.Companion.BAD_REQUEST
+import org.http4k.core.Status.Companion.NOT_FOUND
+import org.http4k.core.Status.Companion.OK
 import org.http4k.routing.bind
+import org.http4k.routing.path
 import org.http4k.routing.routes
-import pt.isel.ls.http.getStudent
-import pt.isel.ls.http.getStudents
-import pt.isel.ls.http.postStudent
 
-class ClubRoutes{
-    companion object {
-        val clubRoutes =
-            routes(
-                "club" bind GET to ::getClub,
-            )
+class ClubWebApi(private val clubService: ClubService) {
+
+    val clubRoutes = routes(
+        "club/{id}" bind GET to ::getClub
+    )
+
+    fun getClub(req: Request): Response {
+        //ver se verificações e erros vao para o services ou não
+        println("getClub")
+        val clubId = req.path("id")?.toIntOrNull()
+            ?: return Response(BAD_REQUEST).body("Missing or invalid club ID")
+
+        return try {
+            val club = clubService.getClub(clubId)
+            Response(OK).body(club.toString())
+        } catch (e: Exception) {
+            Response(NOT_FOUND).body(e.message ?: "Club not found")
+        }
     }
-}
-
-fun getClub(req: Request):Response{
-    println("getClub")
-    TODO()
 }

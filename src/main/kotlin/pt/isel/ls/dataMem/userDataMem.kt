@@ -1,17 +1,11 @@
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.json.Json
-import org.http4k.core.Request
-import org.http4k.core.Response
-import org.http4k.core.Status.Companion.OK
-import pt.isel.ls.http.logRequest
-import pt.isel.ls.http.students
 
 @Serializable
-data class USER(val id : Int, val name: String, val email: String)
+data class USER(val uid : Int, val name: String, val email: String)
 
 class userDataMem() {
 
-    var nextId = 3
+    //var nextId = 3
 
     val users =
         mutableListOf(
@@ -22,7 +16,7 @@ class userDataMem() {
 
     fun getUser(userId: Int): USER? {
 
-        val userSearched = users.find { it.id == userId } // se ñ houver é null
+        val userSearched = users.find { it.uid == userId } // se ñ houver é null
 
         return userSearched
     }

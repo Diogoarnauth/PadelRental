@@ -2,9 +2,11 @@ package pt.isel.ls.http
 
 import CourtsRoutes
 import RentalRoutes
-import ClubRoutes
+import ClubService
+import ClubWebApi
 import UserService
 import UserWebApi
+import clubDataMem
 import org.http4k.routing.routes
 import org.http4k.server.Jetty
 import org.http4k.server.asServer
@@ -15,14 +17,15 @@ private val logger = LoggerFactory.getLogger("pt.isel.ls.server.courtsServer")
 
 fun main() {
 
-    val userDataMem = userDataMem()
     val userService = UserService(userDataMem())
     val userWebApi = UserWebApi(userService)
+    val clubService = ClubService(clubDataMem())
+    val clubWebApi = ClubWebApi(clubService)
 
 
     val app =
         routes(
-            ClubRoutes.clubRoutes,
+            clubWebApi.clubRoutes,
             CourtsRoutes.courtsRoutes,
             RentalRoutes.rentalRoutes,
             userWebApi.userRoutes
