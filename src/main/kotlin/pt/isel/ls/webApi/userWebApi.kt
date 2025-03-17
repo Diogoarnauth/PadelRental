@@ -20,30 +20,17 @@ class User{
 }
 
 fun getUser(req: Request): Response {
-    //println("getUser")
-    val userId = req.path("id")
+    //ver se verificações e erros vao para o services ou não
+    println("getUser")
+    val userId = req.path("id")?.toIntOrNull()
+        ?: return Response(Status.BAD_REQUEST).body("Missing or invalid user ID")
 
-    //fazer possivelmente no services
-    if (userId == null) {
-        return Response(Status.BAD_REQUEST).body("""{"error": "Invalid user ID"}""")
-    }
-
-    //chamar da class userServices a função getUser
-    //val user = userServices.getUser(userId)
-
-    return Response(Status.OK)
-        .header("content-type", "application/json")
-        .body(Json.encodeToString(user))
-
-    /* temos de ver se fica no services??
     return try {
-        val user = userServices.getUser(userId) // Chama o serviço para buscar o usuário
-
-    } catch (e: UserNotFoundException) {
-        Response(Status.NOT_FOUND).body("""{"error": "User not found"}""")
+        val user = userService.getUser(userId)
+        Response(Status.OK).body(user.toString())
     } catch (e: Exception) {
-        Response(Status.INTERNAL_SERVER_ERROR).body("""{"error": "Internal server error"}""")
-    }*/
+        Response(Status.NOT_FOUND).body(e.message ?: "User not found")
+    }
 }
 
 fun getStudents(request: Request): Response {

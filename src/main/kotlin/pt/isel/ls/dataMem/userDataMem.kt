@@ -20,10 +20,7 @@ var nextId = 3
 
 fun getUsers(userId: Int): USER? {
 
-    val userSearched = users.filter {it.id == userId}
+    val userSearched = users.find{ it.id == userId} // se ñ houver é null
 
-    if(userSearched.isNotEmpty()){
-        return userSearched.first()
-    }
-    else return null
+    return userSearched
 }
