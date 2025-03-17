@@ -15,9 +15,11 @@ class clubDataMem() {
         )
 
     fun getClub(clubId: Int): CLUB? {
-
         val clubSearched = clubs.find { it.cid == clubId } // se ñ houver é null
-
         return clubSearched
+    }
+
+    fun getClubs(): MutableList<CLUB> {
+        return clubs
     }
 }
