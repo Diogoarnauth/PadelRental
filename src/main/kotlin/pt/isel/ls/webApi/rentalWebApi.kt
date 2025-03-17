@@ -8,7 +8,7 @@ import org.http4k.routing.bind
 import org.http4k.routing.path
 import org.http4k.routing.routes
 
-class RentalRoutes(private val rentalService: RentalService) {
+class RentalWebApi(private val rentalService: RentalService) {
 
         val rentalRoutes = routes(
             "rental/{id}" bind GET to ::getRental,
