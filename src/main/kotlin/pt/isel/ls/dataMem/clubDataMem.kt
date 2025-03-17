@@ -1,4 +1,3 @@
-import kotlinx.datetime.LocalDateTime
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -20,12 +19,11 @@ class clubDataMem() {
         return clubSearched
     }
 
-    fun getClubs(): MutableList<CLUB> {
+    fun clubs(): MutableList<CLUB> {
         return clubs
     }
 
     fun newClub(name: String ): Int{
-
         nextId+= 1
         val club = CLUB(nextId, name)
 

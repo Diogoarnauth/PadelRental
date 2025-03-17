@@ -27,14 +27,4 @@ class ClubWebApi(private val clubService: ClubService) {
             Response(NOT_FOUND).body(e.message ?: "Club not found")
         }
     }
-
-    fun getClubs(req: Request): Response {
-        val clubs = clubService.getClubs()
-        return if (clubs.isNotEmpty()) {
-            val clubs = clubs.joinToString(", ") { it.name }
-            Response(OK).body("Clubs: $clubs")
-        } else {
-            Response(NOT_FOUND).body("No clubs found")
-        }
-    }
 }
