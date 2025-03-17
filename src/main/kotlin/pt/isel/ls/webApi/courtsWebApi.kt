@@ -9,7 +9,7 @@ import org.http4k.routing.path
 import org.http4k.routing.routes
 import pt.isel.ls.http.getStudent
 
-class CourtsRoutes(private val courtsService: CourtsService){
+class CourtsWebApi(private val courtsService: CourtsService){
 
     val courtsRoutes =
         routes(

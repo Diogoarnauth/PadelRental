@@ -11,7 +11,7 @@ class clubDataMem() {
         mutableListOf(
             CLUB(1, "Macaquinhos"),
             CLUB(2, ""),
-            CLUB(3, "Diogo"),
+            CLUB(3, ""),
         )
 
     fun getClub(clubId: Int): CLUB? {
@@ -22,4 +22,6 @@ class clubDataMem() {
     fun getClubs(): MutableList<CLUB> {
         return clubs
     }
+
+
 }
