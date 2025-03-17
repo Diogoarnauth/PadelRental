@@ -7,13 +7,15 @@ import org.http4k.core.Status.Companion.OK
 import pt.isel.ls.http.logRequest
 import pt.isel.ls.http.students
 import java.sql.Timestamp
+import kotlin.random.Random
 
 
 @Serializable
 data class RENTAL(val id : Int,
+                  val user: Int, //para a lista do user
                   val cid: Int, //club
                   val crid: Int, //court
-                  val date : LocalDateTime,
+                  val date : LocalDateTime, //só precisa até á hora
                   val duration : Int
 )
 
@@ -23,13 +25,41 @@ class RentalDataMem() {
 
     val rentals =
         mutableListOf(
-            RENTAL(1, 1, 1, LocalDateTime(2025, 3, 12, 14, 0), 2),
+            RENTAL(1, 1,1, 1, LocalDateTime(2025, 3, 12, 14, 0), 2),
         )
 
     fun getRental(rentalId: Int): RENTAL? {
 
-        val rentalSearched = rentals.find { it.id == rentalId } // se ñ houver é null
+        return rentals.find { it.id == rentalId } // se ñ houver é null
 
-        return rentalSearched
     }
+
+    fun newRental( cid: Int, user:Int, crid: Int, date : LocalDateTime, duration : Int ): Int{
+
+        nextId+= 1
+        val rental = RENTAL(nextId, user ,cid, crid, date, duration)
+
+        rentals.add(rental)
+
+        return nextId
+    }
+
+    fun getListOfRentalsByUser(userId: Int): List<RENTAL> {
+        return rentals.filter { it.user == userId }
+
+    }
+
+    fun getAvailableHours(cid: Int, crid: Int, day: Int): List<Int>{
+
+        return rentals.filter { it.date.dayOfMonth == day }.map{ it.date.hour}
+
+
+
+    }
+
+
 }
+
+
+//os rents tem de sair da mem quando a data já tiver passado?
+//tenho de verificar se a data quando vou pesquisar??
