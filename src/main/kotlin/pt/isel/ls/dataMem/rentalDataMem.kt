@@ -29,32 +29,28 @@ class RentalDataMem() {
         )
 
     fun getRental(rentalId: Int): RENTAL? {
-
         return rentals.find { it.id == rentalId } // se ñ houver é null
-
     }
 
     fun newRental( cid: Int, user:Int, crid: Int, date : LocalDateTime, duration : Int ): Int{
-
         nextId+= 1
         val rental = RENTAL(nextId, user ,cid, crid, date, duration)
-
         rentals.add(rental)
-
         return nextId
     }
 
     fun getListOfRentalsByUser(userId: Int): List<RENTAL> {
         return rentals.filter { it.user == userId }
-
     }
 
-    fun getAvailableHours(cid: Int, crid: Int, day: Int): List<Int>{
+    fun getAvailableHours(cid: Int, crid: Int, date: List<Int>): List<Int>{
+        val nonAvailableHours = rentals.filter {it.cid == cid && it.crid == crid && it.date.dayOfMonth == date[0] && it.date.monthNumber == date[1] && it.date.year == date[2] }.map{it.date.hour}
+        val allHours = (0..23).toList()
+        return allHours.filterNot { it in nonAvailableHours }
+    }
 
-        return rentals.filter { it.date.dayOfMonth == day }.map{ it.date.hour}
-
-
-
+    fun getRentalsByDate(cid: Int, crid: Int, date: List<Int>): List<RENTAL>{
+        return rentals.filter {it.cid == cid && it.crid == crid && it.date.dayOfMonth == date[0] && it.date.monthNumber == date[1] && it.date.year == date[2] }
     }
 
 
