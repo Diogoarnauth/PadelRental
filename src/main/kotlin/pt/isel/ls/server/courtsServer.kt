@@ -1,9 +1,9 @@
 package pt.isel.ls.http
 
-import Club
-import Courts
-import Rental
-import User
+import CourtsRoutes
+import RentalRoutes
+import ClubRoutes
+import UserRoutes
 import org.http4k.core.Method.GET
 import org.http4k.core.Method.POST
 import org.http4k.routing.bind

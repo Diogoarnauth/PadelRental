@@ -10,7 +10,7 @@ import org.http4k.routing.routes
 import pt.isel.ls.http.logRequest
 import pt.isel.ls.http.students
 
-class User{
+class UserRoutes{
     companion object {
         val userRoutes =
             routes(
