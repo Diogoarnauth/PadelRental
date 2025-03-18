@@ -24,10 +24,10 @@ fun main() {
     val userService = UserService(userDataMem())
     val userWebApi = UserWebApi(userService)
 
-    val clubService = ClubService(clubDataMem())
+    val clubService = ClubService(clubDataMem(), userDataMem())
     val clubWebApi = ClubWebApi(clubService)
 
-    val rentalService = RentalService(RentalDataMem())
+    val rentalService = RentalService(RentalDataMem(),userDataMem(), clubDataMem(), CourtsDataMem())
     val rentalWebApi = RentalWebApi(rentalService)
 
     val courtService = CourtsService(CourtsDataMem())
