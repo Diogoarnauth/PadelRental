@@ -1,4 +1,5 @@
 import kotlinx.datetime.LocalDateTime
+import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import org.http4k.core.Method
 import org.http4k.core.Method.GET
@@ -11,7 +12,17 @@ import org.http4k.routing.bind
 import org.http4k.routing.path
 import org.http4k.routing.routes
 
-class NewRentalRequest(val user :Int, val cid : Int, val crid : Int, val date : LocalDateTime, val duration : Int)
+@Serializable
+data class NewRentalRequest(
+    val user: Int,
+    val cid: Int,
+    val crid: Int,
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")  // Formato esperado
+    val date: LocalDateTime,
+    val duration: Int
+)
+
+annotation class JsonFormat(val pattern: String)
 
 class RentalWebApi(private val rentalService: RentalService) {
 
@@ -46,6 +57,7 @@ class RentalWebApi(private val rentalService: RentalService) {
                 .header("Content-Type", "application/json")
                 .body("Your rent was created :${newRent}")
         }catch (e: Exception){ //aqui deveria ser algo tipo isto (error => println(error))
+
             Response(BAD_REQUEST).body("""{"error": "Invalid request body"}""")
         }
 
