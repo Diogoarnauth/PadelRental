@@ -1,3 +1,6 @@
+import kotlinx.datetime.LocalDateTime
+import kotlinx.serialization.json.Json
+import org.http4k.core.Method
 import org.http4k.core.Method.GET
 import org.http4k.core.Request
 import org.http4k.core.Response
@@ -8,10 +11,13 @@ import org.http4k.routing.bind
 import org.http4k.routing.path
 import org.http4k.routing.routes
 
+class NewRentalRequest(val user :Int, val cid : Int, val crid : Int, val date : LocalDateTime, val duration : Int)
+
 class RentalWebApi(private val rentalService: RentalService) {
 
         val rentalRoutes = routes(
             "rental/{id}" bind GET to ::getRental,
+            "rental" bind Method.POST to ::newRental
         )
 
 
@@ -27,5 +33,21 @@ class RentalWebApi(private val rentalService: RentalService) {
         } catch (e: Exception) {
             Response(NOT_FOUND).body(e.message ?: "Rental not found")
         }
+    }
+
+    fun newRental(req: Request): Response {
+        println("newRental")
+
+        val rentalReq = Json.decodeFromString<NewRentalRequest>(req.bodyString())
+        println(rentalReq)
+        return try {
+            val newRent = rentalService.newRental(rentalReq.user, rentalReq.cid,rentalReq.crid,rentalReq.date,rentalReq.duration)
+            Response(OK)
+                .header("Content-Type", "application/json")
+                .body("Your rent was created :${newRent}")
+        }catch (e: Exception){ //aqui deveria ser algo tipo isto (error => println(error))
+            Response(BAD_REQUEST).body("""{"error": "Invalid request body"}""")
+        }
+
     }
 }

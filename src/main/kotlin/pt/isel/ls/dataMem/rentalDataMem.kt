@@ -32,7 +32,8 @@ class RentalDataMem() {
         return rentals.find { it.id == rentalId } // se ñ houver é null
     }
 
-    fun newRental( cid: Int, user:Int, crid: Int, date : LocalDateTime, duration : Int ): Int{
+    fun newRental( user:Int, cid: Int, crid: Int, date : LocalDateTime, duration : Int ): Int{
+
         nextId+= 1
         val rental = RENTAL(nextId, user ,cid, crid, date, duration)
         rentals.add(rental)
