@@ -1,5 +1,6 @@
 import kotlinx.datetime.LocalDateTime
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import org.http4k.core.Method
 import org.http4k.core.Method.GET
@@ -49,8 +50,15 @@ class RentalWebApi(private val rentalService: RentalService) {
     fun newRental(req: Request): Response {
         println("newRental")
 
-        val rentalReq = Json.decodeFromString<NewRentalRequest>(req.bodyString())
+        //n está a funcionar
+        val rentalReq = try {
+            Json.decodeFromString<NewRentalRequest>(req.bodyString())
+        } catch (e: SerializationException) {  // Captura erros de parsing
+            return Response(BAD_REQUEST).body("""{"error": "Invalid data format"}""")
+        }
+
         println(rentalReq)
+
         return try {
             val newRent = rentalService.newRental(rentalReq.user, rentalReq.cid,rentalReq.crid,rentalReq.date,rentalReq.duration)
             Response(OK)

@@ -16,8 +16,6 @@ class RentalService(private val rentalDataMem: RentalDataMem,
 
         //validações
 
-        // fazer ainda if(date) verificar formato do date
-
         if(duration < 0 ) return Response(BAD_REQUEST).body("""{"error": "Duration must be positive"}""")
 
         userDataMem.getUser(user) ?: return Response(BAD_REQUEST).body("""{"error": "User not Valid"}""")
