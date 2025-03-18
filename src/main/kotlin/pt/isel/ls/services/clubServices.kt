@@ -30,3 +30,4 @@ class ClubService(private val clubDataMem: clubDataMem, private val usersDataMem
         return clubDataMem.newClub(name, owner)
     }
 }
+

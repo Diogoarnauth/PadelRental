@@ -30,7 +30,7 @@ fun main() {
     val rentalService = RentalService(RentalDataMem(),userDataMem(), clubDataMem(), CourtsDataMem())
     val rentalWebApi = RentalWebApi(rentalService)
 
-    val courtService = CourtsService(CourtsDataMem())
+    val courtService = CourtsService(CourtsDataMem(), clubDataMem())
     val courtsWebApi = CourtsWebApi(courtService)
 
     val app =
