@@ -27,7 +27,6 @@ class CourtsDataMem(){
 
     fun getInfoOfACourt (crid: Int):COURT?{
         val court = courts.find { it.crid == crid }
-        if (court == null)return null
         return court
     }
 
