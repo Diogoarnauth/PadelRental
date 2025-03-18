@@ -1,4 +1,6 @@
 import kotlinx.serialization.Serializable
+import org.http4k.core.Response
+import org.http4k.core.Status.Companion.BAD_REQUEST
 import java.util.*
 
 @Serializable
@@ -22,8 +24,13 @@ class userDataMem() {
         return userSearched
     }
 
-    fun newUser(name: String, email: String): Int{
+    fun newUser(name: String, email: String): Any {
         println("dm")
+
+        val searchEmail = users.filter {it.email == email}
+        if(searchEmail.isNotEmpty()){
+            return Response(BAD_REQUEST).body("""{"error": "Email already in use"}""")
+        }
         nextId+= 1
         val token =  UUID.randomUUID().toString()
         val user = USER(nextId,token, name, email)
