@@ -13,6 +13,7 @@ class UserService(private val userDataMem: userDataMem){
     }
 
     fun newUser(name: String, email: String): Any {
+        println("services")
         if (name.isBlank() || email.isBlank()){
             return Response(BAD_REQUEST).body("""{"error": "Name and email are required"}""")
         }

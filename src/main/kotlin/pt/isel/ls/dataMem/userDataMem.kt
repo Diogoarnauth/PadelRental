@@ -2,11 +2,11 @@ import kotlinx.serialization.Serializable
 import java.util.*
 
 @Serializable
-data class USER(val uid : Int, val token: String, val name: String, val email: String)
+data class USER(internal val uid : Int, internal val token: String, val name: String, val email: String)
 
 class userDataMem() {
 
-    var nextId = 1
+    var nextId = 3
 
     val users =
         mutableListOf(
@@ -23,6 +23,7 @@ class userDataMem() {
     }
 
     fun newUser(name: String, email: String): Int{
+        println("dm")
         nextId+= 1
         val token =  UUID.randomUUID().toString()
         val user = USER(nextId,token, name, email)

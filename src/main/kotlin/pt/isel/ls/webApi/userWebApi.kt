@@ -1,3 +1,4 @@
+import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import org.http4k.core.Method
 import org.http4k.core.Method.GET
@@ -10,6 +11,9 @@ import org.http4k.routing.bind
 import org.http4k.routing.path
 import org.http4k.routing.routes
 
+//falar com o stor sobre outra possibilidade
+@Serializable
+data class UserRequest(val name: String, val email: String) // Apenas os dados que vêm no b
 
 class UserWebApi(private val userService: UserService) {
 
@@ -34,12 +38,13 @@ class UserWebApi(private val userService: UserService) {
     fun newUser(req: Request): Response {
         println("newUser")
         //vamos obter o nome e o email atraves do body
-        val userReq = Json.decodeFromString<USER>(req.bodyString())
+        val userReq = Json.decodeFromString<UserRequest>(req.bodyString())
+        println(userReq)
         return try {
             val newUser = userService.newUser(userReq.name,userReq.email)
             Response(OK)
                 .header("Content-Type", "application/json")
-                .body(newUser.toString())//.body(Json.encodeToString(newUser)) // Retorna o JSON do utilizador criado
+                .body("Your user id is :${newUser}")
         }catch (e: Exception){
             Response(BAD_REQUEST).body("""{"error": "Invalid request body"}""")
         }
