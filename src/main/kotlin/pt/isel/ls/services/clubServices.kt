@@ -1,6 +1,9 @@
 import org.http4k.core.Response
 import org.http4k.core.Status.Companion.BAD_REQUEST
 import org.http4k.core.Status.Companion.NOT_FOUND
+import org.http4k.core.Status.Companion.OK
+import java.io.InvalidClassException
+
 
 class ClubService(private val clubDataMem: clubDataMem, private val usersDataMem: userDataMem){
     fun getClub(clubId: Int?): Any?{
@@ -20,14 +23,12 @@ class ClubService(private val clubDataMem: clubDataMem, private val usersDataMem
         return clubs
     }
 
-    fun newClub (name:String, owner:Int):Any?{
+    fun newClub (name:String, owner:Int):ErrorMessage{
+       if (name.isEmpty()) return ErrorMessage(BAD_REQUEST,"Invalid data","Missing or invalid club name")
 
-        println("clubsService")
-       if (name.isEmpty()) return Response(BAD_REQUEST).body("Missing or invalid club name")
+        usersDataMem.getUser(owner) ?: return ErrorMessage(BAD_REQUEST,"Invalid data","User not Valid")
 
-        usersDataMem.getUser(owner) ?: return Response(BAD_REQUEST).body("""{"error": "User not Valid"}""")
-
-        return clubDataMem.newClub(name, owner)
+        return ErrorMessage(OK,"Success","Id do novo clube criado: ${clubDataMem.newClub(name, owner)}")
     }
 }
 
