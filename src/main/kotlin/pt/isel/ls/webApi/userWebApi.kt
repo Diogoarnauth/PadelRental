@@ -4,6 +4,7 @@ import org.http4k.core.Method
 import org.http4k.core.Method.GET
 import org.http4k.core.Request
 import org.http4k.core.Response
+import org.http4k.core.Status
 import org.http4k.core.Status.Companion.BAD_REQUEST
 import org.http4k.core.Status.Companion.NOT_FOUND
 import org.http4k.core.Status.Companion.OK
@@ -30,8 +31,10 @@ class UserWebApi(private val userService: UserService) {
         return try {
             val user = userService.getUser(userId)
             Response(OK).body(user.toString())
-        } catch (e: Exception) {
-            Response(NOT_FOUND).body(e.message ?: "User not found")
+        } catch (e: ServiceException) {
+            Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
+                .header("content-type", "application/json")
+                .body(Json.encodeToString(e.toErrorMessage()))
         }
     }
 
@@ -45,8 +48,10 @@ class UserWebApi(private val userService: UserService) {
             Response(OK)
                 .header("Content-Type", "application/json")
                 .body("Your user id is :${newUser}")
-        }catch (e: Exception){
-            Response(BAD_REQUEST).body("""{"error": "Invalid request body"}""")
+        }catch (e: ServiceException) {
+            Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
+                .header("content-type", "application/json")
+                .body(Json.encodeToString(e.toErrorMessage()))
         }
 
     }

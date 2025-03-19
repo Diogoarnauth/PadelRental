@@ -28,12 +28,13 @@ class ClubWebApi(private val clubService: ClubService) {
         println("getClub")
         val clubId = req.path("id")?.toInt()
 
-
         return try {
             val club = clubService.getClub(clubId)
             Response(OK).body(club.toString())
-        } catch (e: Exception) {
-            Response(NOT_FOUND).body(e.message ?: "Club not found")
+        } catch (e: ServiceException) {
+            Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
+                .header("content-type", "application/json")
+                .body(Json.encodeToString(e.toErrorMessage()))
         }
     }
 
@@ -42,19 +43,26 @@ class ClubWebApi(private val clubService: ClubService) {
         return try {
             val clubs = clubService.getClubs()
             Response(OK).body(clubs.toString())
-        }catch (e:Exception){
-            Response(BAD_REQUEST).body(e.message ?: "Clubs not found")
+        }catch (e:ServiceException){
+            Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
+                .header("content-type", "application/json")
+                .body(Json.encodeToString(e.toErrorMessage()))
         }
     }
 
-    fun newClub(req: Request ): Response{
+    fun newClub(req: Request ): Response {
         println("newClubWAPI")
         val clubName = Json.decodeFromString<ClubRequest>(req.bodyString())
         println("clubName: ${clubName.name}")
-        val newClub = clubService.newClub(clubName.name, clubName.owner)
-        return Response(newClub.status ?: Status.INTERNAL_SERVER_ERROR)
-            .header("content-type", "application/json")
-            .body(Json.encodeToString(newClub.message))
-
+        return try {
+            val newClub = clubService.newClub(clubName.name, clubName.owner)
+            Response(OK)
+                .header("Content-Type", "application/json")
+                .body("Your club id is :${newClub}")
+        } catch (e: ServiceException) {
+            Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
+                .header("content-type", "application/json")
+                .body(Json.encodeToString(e.toErrorMessage()))
+        }
     }
 }

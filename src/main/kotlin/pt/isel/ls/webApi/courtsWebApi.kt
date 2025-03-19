@@ -4,6 +4,7 @@ import org.http4k.core.Method
 import org.http4k.core.Method.GET
 import org.http4k.core.Request
 import org.http4k.core.Response
+import org.http4k.core.Status
 import org.http4k.core.Status.Companion.BAD_REQUEST
 import org.http4k.core.Status.Companion.NOT_FOUND
 import org.http4k.core.Status.Companion.OK
@@ -31,8 +32,10 @@ class CourtsWebApi(private val courtsService: CourtsService){
         return try {
             val court =courtsService.getCourt(crid)
                 Response(OK).body(court.toString())
-        } catch (e: Exception) {
-            Response(NOT_FOUND).body(e.message ?: "User not found")
+        }catch (e: ServiceException) {
+            Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
+                .header("content-type", "application/json")
+                .body(Json.encodeToString(e.toErrorMessage()))
         }
     }
 
@@ -45,8 +48,10 @@ class CourtsWebApi(private val courtsService: CourtsService){
             Response(OK)
                 .header("Content-Type", "application/json")
                 .body("The Court id is :${newCourt}")
-        }catch (e: Exception){
-            Response(BAD_REQUEST).body("""{"error": "Invalid request body"}""")
+        }catch (e: ServiceException) {
+            Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
+                .header("content-type", "application/json")
+                .body(Json.encodeToString(e.toErrorMessage()))
         }
     }
 
@@ -57,8 +62,10 @@ class CourtsWebApi(private val courtsService: CourtsService){
             val courtOfTheClub =courtsService.getTheCourtsInAGivenClub(cid)
             Response(OK)
                 .body("The Courts are:${courtOfTheClub}")
-        } catch (e: Exception) {
-            Response(NOT_FOUND).body(e.message ?: "Court not found")
+        } catch (e: ServiceException) {
+            Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
+                .header("content-type", "application/json")
+                .body(Json.encodeToString(e.toErrorMessage()))
         }
     }
 }

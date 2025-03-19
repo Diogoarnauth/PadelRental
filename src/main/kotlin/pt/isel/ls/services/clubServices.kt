@@ -1,34 +1,25 @@
-import org.http4k.core.Response
-import org.http4k.core.Status.Companion.BAD_REQUEST
-import org.http4k.core.Status.Companion.NOT_FOUND
-import org.http4k.core.Status.Companion.OK
-import java.io.InvalidClassException
-
-
 class ClubService(private val clubDataMem: clubDataMem, private val usersDataMem: userDataMem){
     fun getClub(clubId: Int?): Any?{
-        if (clubId == null) {
-            return Response(BAD_REQUEST).body("Missing or invalid club ID")
-        }
-
-        return clubDataMem.getClub(clubId)
+        if (clubId == null) throw MissingParameterException("Missing or invalid club ID")
+        val club = clubDataMem.getClub(clubId)
+        if (club == null) throw NotFoundException("Club Not Found")
+        return club
     }
 
-    fun getClubs():Any?{
+    fun getClubs():Any{
         val clubs =  clubDataMem.getAllClubs()
 
-        if (clubs == null) {
-            return Response(NOT_FOUND).body("There are no clubs in memory.")
-        }
+        if (clubs == null) throw NotFoundException("There are no clubs in memory")
+
         return clubs
     }
 
-    fun newClub (name:String, owner:Int):ErrorMessage{
-       if (name.isEmpty()) return ErrorMessage(BAD_REQUEST,"Invalid data","Missing or invalid club name")
+    fun newClub (name:String, owner:Int):Any{
+       if (name.trim().isEmpty()) throw MissingParameterException("Missing club name") //mudei para esta exceção
 
-        usersDataMem.getUser(owner) ?: return ErrorMessage(BAD_REQUEST,"Invalid data","User not Valid")
+        usersDataMem.getUser(owner) ?: throw  InvalidParameterException("Invalid user")
 
-        return ErrorMessage(OK,"Success","Id do novo clube criado: ${clubDataMem.newClub(name, owner)}")
+        return clubDataMem.newClub(name, owner) //sqe .toString()
     }
 }
 

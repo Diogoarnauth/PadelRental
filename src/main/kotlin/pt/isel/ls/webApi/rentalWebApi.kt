@@ -6,13 +6,14 @@ import org.http4k.core.Method
 import org.http4k.core.Method.GET
 import org.http4k.core.Request
 import org.http4k.core.Response
+import org.http4k.core.Status
 import org.http4k.core.Status.Companion.BAD_REQUEST
 import org.http4k.core.Status.Companion.NOT_FOUND
 import org.http4k.core.Status.Companion.OK
 import org.http4k.routing.bind
 import org.http4k.routing.path
 import org.http4k.routing.routes
-
+/*
 @Serializable
 data class NewRentalRequest(
     val user: Int,
@@ -42,8 +43,10 @@ class RentalWebApi(private val rentalService: RentalService) {
         return try {
             val rental = rentalService.getRental(rentalId)
             Response(OK).body(rental.toString())
-        } catch (e: Exception) {
-            Response(NOT_FOUND).body(e.message ?: "Rental not found")
+        } catch (e: ServiceException) {
+            Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
+                .header("content-type", "application/json")
+                .body(Json.encodeToString(e.toErrorMessage()))
         }
     }
 
@@ -53,8 +56,10 @@ class RentalWebApi(private val rentalService: RentalService) {
         //n está a funcionar
         val rentalReq = try {
             Json.decodeFromString<NewRentalRequest>(req.bodyString())
-        } catch (e: SerializationException) {  // Captura erros de parsing
-            return Response(BAD_REQUEST).body("""{"error": "Invalid data format"}""")
+        } catch (e: ServiceException) {
+            Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
+                .header("content-type", "application/json")
+                .body(Json.encodeToString(e.toErrorMessage()))
         }
 
         println(rentalReq)
@@ -64,10 +69,12 @@ class RentalWebApi(private val rentalService: RentalService) {
             Response(OK)
                 .header("Content-Type", "application/json")
                 .body("Your rent was created :${newRent}")
-        }catch (e: Exception){ //aqui deveria ser algo tipo isto (error => println(error))
-
-            Response(BAD_REQUEST).body("""{"error": "Invalid request body"}""")
+        }catch (e: ServiceException) {
+            Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
+                .header("content-type", "application/json")
+                .body(Json.encodeToString(e.toErrorMessage()))
         }
 
     }
 }
+*/
