@@ -16,7 +16,15 @@ class CourtsService(private val courtsDataMem: CourtsDataMem, private val clubDa
         if (name.isBlank() || cid == null){
             throw MissingParameterException("Name and club identifier are required")
         }
-        return courtsDataMem.newCourt(name,cid)
+        //TEMOS DE VERICAR SE O CID EXISTE OU NAO
+        val club = courtsDataMem.newCourt(name,cid)
+
+        if(club == null){
+            throw NotFoundException("Club Not Found")
+        }
+
+        return club
+
     }
 
     fun getTheCourtsInAGivenClub(cid:Int?): Any? {

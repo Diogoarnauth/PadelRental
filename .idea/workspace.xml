@@ -4,8 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="df89dff7-cec8-496f-9e42-5c49ec3339bf" name="Changes" comment="blblblbl">
+    <list default="true" id="df89dff7-cec8-496f-9e42-5c49ec3339bf" name="Changes" comment="Tratamento dos erros em courtsServices.kt">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/errors/Exceptions.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/errors/Exceptions.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/services/courtsServices.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/services/courtsServices.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -268,7 +269,15 @@
       <option name="project" value="LOCAL" />
       <updated>1742422116315</updated>
     </task>
-    <option name="localTasksCounter" value="11" />
+    <task id="LOCAL-00011" summary="Tratamento dos erros em courtsServices.kt">
+      <option name="closed" value="true" />
+      <created>1742422847809</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1742422847809</updated>
+    </task>
+    <option name="localTasksCounter" value="12" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -298,7 +307,8 @@
     <MESSAGE value="função getClubs() feita" />
     <MESSAGE value="fun newClub() no ficheiro clubDataMem" />
     <MESSAGE value="blblblbl" />
-    <option name="LAST_COMMIT_MESSAGE" value="blblblbl" />
+    <MESSAGE value="Tratamento dos erros em courtsServices.kt" />
+    <option name="LAST_COMMIT_MESSAGE" value="Tratamento dos erros em courtsServices.kt" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -310,7 +320,7 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="kotlin-line">
           <url>file://$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/services/userServices.kt</url>
-          <line>16</line>
+          <line>17</line>
           <option name="timeStamp" value="4" />
         </line-breakpoint>
       </breakpoints>
