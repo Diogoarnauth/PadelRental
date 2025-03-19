@@ -17,7 +17,7 @@ class ClubService(private val clubDataMem: clubDataMem, private val usersDataMem
     fun newClub (name:String, owner:Int):Any{
        if (name.trim().isEmpty()) throw MissingParameterException("Missing club name") //mudei para esta exceção
 
-        usersDataMem.getUser(owner) ?: throw  InvalidParameterException("Invalid user")//blblblb
+        usersDataMem.getUser(owner) ?: throw  InvalidParameterException("Invalid user")
 
         return clubDataMem.newClub(name, owner) //sqe .toString()
     }

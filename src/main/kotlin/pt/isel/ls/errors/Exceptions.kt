@@ -11,7 +11,7 @@ import org.http4k.core.Status
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class ErrorMessage(val status: Int, val name: String, val message: String)
+data class ErrorMessage(val status: Status, val name: String, val message: String)
 
 @Serializable
 sealed class ServiceException(val status: Int, val name: String, override val message: String) : Exception(message) {
@@ -24,5 +24,5 @@ class InvalidParameterException(message: String) : ServiceException(Status.BAD_R
 
 class MissingParameterException(message: String) : ServiceException(Status.BAD_REQUEST.code, "Missing parameter", message)
 
-class UserAlreadyExistsException(message: String) : ServiceException(Status.BAD_REQUEST.code, "User already exists", message)
+class AlreadyExistsException(message: String) : ServiceException(Status.BAD_REQUEST.code, "Already exists", message)
 

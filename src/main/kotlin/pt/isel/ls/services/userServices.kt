@@ -6,18 +6,22 @@ import org.http4k.core.Status.Companion.OK
 
 class UserService(private val userDataMem: userDataMem){
     fun getUser(userId: Int?): Any? {
-        if (userId == null){
-            return Response(BAD_REQUEST).body("""{"error": "User identifier is required"}""")
-        }
-        return userDataMem.getUser(userId)
+        if (userId == null) throw MissingParameterException("Missing or invalid club ID")
+
+        val user = userDataMem.getUser(userId) ?: throw NotFoundException("User Not Found")
+
+        return user
     }
 
     fun newUser(name: String, email: String): Any {
         println("services")
-        if (name.isBlank() || email.isBlank()){
-            return Response(BAD_REQUEST).body("""{"error": "Name and email are required"}""")
-        }
-        return userDataMem.newUser(name, email)
+        if (name.isBlank() || email.isBlank()) throw MissingParameterException("Missing or invalid club ID")
+
+        val newUser = userDataMem.newUser(name, email) ?: throw AlreadyExistsException("User already exists")
+
+        return newUser
     }
+
+
 }
 
