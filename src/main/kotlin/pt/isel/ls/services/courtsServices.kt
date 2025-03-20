@@ -2,12 +2,11 @@ import org.http4k.core.Response
 import org.http4k.core.Status.Companion.BAD_REQUEST
 
 class CourtsService(private val courtsDataMem: CourtsDataMem, private val clubDataMem: clubDataMem){
-    fun getCourt(crid: Int?):Any?{
+    fun getCourt(crid: Int?):Any{
         if(crid== null){
             throw MissingParameterException("Missing club identifier!")
         }
-        val newCourt =courtsDataMem.getInfoOfACourt(crid)
-        if(newCourt == null) throw NotFoundException("Club Not Found")
+        val newCourt = courtsDataMem.getInfoOfACourt(crid) ?: throw NotFoundException("Club Not Found")
         return newCourt
     }
 
@@ -16,18 +15,21 @@ class CourtsService(private val courtsDataMem: CourtsDataMem, private val clubDa
         if (name.isBlank() || cid == null){
             throw MissingParameterException("Name and club identifier are required")
         }
-        //TEMOS DE VERICAR SE O CID EXISTE OU NAO
-        val club = courtsDataMem.newCourt(name,cid)
 
-        if(club == null){
-            throw NotFoundException("Club Not Found")
+        clubDataMem.getClub(cid) ?: throw NotFoundException("Club Not Found")
+
+        try {
+
+            val crid = courtsDataMem.newCourt(name, cid)
+            return crid
+
+        }catch(e : ServiceException){
+            throw e
         }
-
-        return club
 
     }
 
-    fun getTheCourtsInAGivenClub(cid:Int?): Any? {
+    fun getTheCourtsInAGivenClub(cid:Int?): Any {
         println("courtServices")
         if (cid == null) throw MissingParameterException("Missing or invalid club identifier")
 

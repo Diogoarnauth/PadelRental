@@ -17,9 +17,12 @@ class UserService(private val userDataMem: userDataMem){
         println("services")
         if (name.isBlank() || email.isBlank()) throw MissingParameterException("Missing or invalid club ID")
 
-        val newUser = userDataMem.newUser(name, email) ?: throw AlreadyExistsException("User already exists")
-
-        return newUser
+        try {
+            val newUser = userDataMem.newUser(name, email)
+            return newUser
+        } catch(e : ServiceException){
+            throw e
+        }
     }
 
 

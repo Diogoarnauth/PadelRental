@@ -31,6 +31,7 @@ class clubDataMem() {
 
         val searchClubs = clubs.filter {it.name == club.name}
         if(searchClubs.isNotEmpty()){
+            nextId -= 1
             return Response(BAD_REQUEST).body("""{"error": "Club name already in use"}""")
         }
         clubs.add(club)

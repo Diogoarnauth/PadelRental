@@ -11,18 +11,25 @@ data class COURT(val name: String, val cid: Int, val crid: Int)
 
 class CourtsDataMem(){
 
+    var nextId = 2
+
     var courts = mutableListOf(
-        COURT("A24", 1245,1),
-        COURT("A90", 1245,2)
+        COURT("A24", 1,1),
+        COURT("A90", 1,2)
     )
 
     fun newCourt(name: String, cid: Int): Int{
-        val crid = Random.nextInt(0, 10001)
 
-        val searchForEqualCrid = courts.filter { it.crid == crid }
-        if (!searchForEqualCrid.isEmpty()) return newCourt(name, cid)
-        courts += COURT(name,cid,crid)
-        return crid
+        nextId += 1
+
+        val searchForEqualCrid = courts.filter { it.name == name && it.cid == cid }
+
+        if (searchForEqualCrid.isNotEmpty()) {
+            nextId -= 1
+            throw AlreadyExistsException("Court already exists")
+        }
+        courts += COURT(name,cid,nextId)
+        return nextId
     }
 
     fun getInfoOfACourt (crid: Int):COURT?{

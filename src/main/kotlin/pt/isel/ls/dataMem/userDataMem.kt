@@ -24,12 +24,12 @@ class userDataMem() {
         return userSearched
     }
 
-    fun newUser(name: String, email: String): Any? {
+    fun newUser(name: String, email: String): Any{
         println("dm")
 
         val searchEmail = users.filter {it.email == email}
         if(searchEmail.isNotEmpty()){
-            return null
+            throw AlreadyExistsException("User already exists")
         }
         nextId+= 1
         val token =  UUID.randomUUID().toString()
