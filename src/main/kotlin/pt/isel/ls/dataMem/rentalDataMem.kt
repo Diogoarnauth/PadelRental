@@ -34,13 +34,16 @@ class RentalDataMem() {
 
     fun newRental( user:Int, cid: Int, crid: Int, date : LocalDateTime, duration : Int ): Int{
 
+        // apenas verifica se já existe alguma rental para um dado campo de um certo clube áquela hora, sem interessar o user e a duration
+        if(rentals.find {it.cid == cid && it.crid == crid && it.date == date} != null) throw AlreadyExistsException(" Court ALready reserved")
+
         nextId+= 1
         val rental = RENTAL(nextId, user ,cid, crid, date, duration)
         rentals.add(rental)
         return nextId
     }
 
-    fun getListOfRentalsByUser(userId: Int): List<RENTAL> {
+    fun getListOfRentalsByUser(userId: Int): List<RENTAL> { // sempre OK, nunca falha
         return rentals.filter { it.user == userId }
     }
 

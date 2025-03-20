@@ -8,8 +8,9 @@ class RentalService(private val rentalDataMem: RentalDataMem,
                     private val courtsDataMem: CourtsDataMem
 ){
 
-    fun getRental(rentalId: Int): RENTAL?{
-        return rentalDataMem.getRental(rentalId)
+    fun getRental(rentalId: Int): RENTAL{
+        val rental = rentalDataMem.getRental(rentalId) ?: throw NotFoundException("Rental Not Found")
+        return rental
     }
 
     fun newRental(user :Int,cid : Int, crid : Int, date : LocalDateTime, duration : Int): Any{
@@ -18,15 +19,49 @@ class RentalService(private val rentalDataMem: RentalDataMem,
 
         if(duration < 0 ) return Response(BAD_REQUEST).body("""{"error": "Duration must be positive"}""")
 
-        userDataMem.getUser(user) ?: return Response(BAD_REQUEST).body("""{"error": "User not Valid"}""")
+        userDataMem.getUser(user) ?: throw InvalidParameterException("User not Valid")
 
-        courtsDataMem.getInfoOfACourt(crid) ?: return Response(BAD_REQUEST).body("""{"error": "Court not Valid"}""")
+        courtsDataMem.getInfoOfACourt(crid) ?: throw InvalidParameterException("Court not Valid")
 
-        clubDataMem.getClub(cid) ?: return Response(BAD_REQUEST).body("""{"error": "Club not Valid"}""")
+        clubDataMem.getClub(cid) ?: throw InvalidParameterException("Club not Valid")
 
 
-        return rentalDataMem.newRental(user, cid, crid, date, duration)
+        try {
+            val newRental = rentalDataMem.newRental(user, cid, crid, date, duration)
+            return newRental
+        } catch(e : ServiceException){
+            throw e
+        }
 
     }
+
+    fun getListOfRentalsByUser(userId: Int): List<RENTAL>{
+
+        userDataMem.getUser(userId) ?: throw InvalidParameterException("User not Valid")
+
+        return rentalDataMem.getListOfRentalsByUser(userId)
+    }
+
+    fun getAvailableHours(cid: Int, crid: Int, date: List<Int>): List<Int>{
+
+        courtsDataMem.getInfoOfACourt(crid) ?: throw InvalidParameterException("Court not Valid")
+
+        clubDataMem.getClub(cid) ?: throw InvalidParameterException("Club not Valid")
+
+        return rentalDataMem.getAvailableHours(cid, crid, date)
+
+    }
+
+    fun getRentalsByDate(cid: Int, crid: Int, date: List<Int>) /*: List<RENTAL>*/ {
+
+
+
+    }
+
 }
+
+
+
+
+
 
