@@ -52,13 +52,19 @@ class RentalService(private val rentalDataMem: RentalDataMem,
 
     }
 
-    fun getRentalsByDate(cid: Int, crid: Int, date: List<Int>) /*: List<RENTAL>*/ {
+    fun getRentalsByDate(cid: Int, crid: Int, date: List<Int>) : List<RENTAL> {
 
+        courtsDataMem.getInfoOfACourt(crid) ?: throw InvalidParameterException("Court not Valid")
 
+        clubDataMem.getClub(cid) ?: throw InvalidParameterException("Club not Valid")
+
+        return rentalDataMem.getRentalsByDate(cid, crid,date)
 
     }
 
 }
+
+
 
 
 
