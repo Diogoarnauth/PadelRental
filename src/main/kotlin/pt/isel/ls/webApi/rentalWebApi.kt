@@ -30,7 +30,8 @@ class RentalWebApi(private val rentalService: RentalService) {
 
         val rentalRoutes = routes(
             "rental/{id}" bind GET to ::getRental,
-            "rental" bind Method.POST to ::newRental
+            "rental" bind Method.POST to ::newRental,
+            "rental/List/{userId}" bind GET to ::getListOfRentalsByUser
         )
 
 
@@ -54,14 +55,7 @@ class RentalWebApi(private val rentalService: RentalService) {
         println("newRental")
 
         //n está a funcionar
-        val rentalReq = try {
-            Json.decodeFromString<NewRentalRequest>(req.bodyString())
-        } catch (e: ServiceException) {
-            Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
-                .header("content-type", "application/json")
-                .body(Json.encodeToString(e.toErrorMessage()))
-        }
-
+        val rentalReq = Json.decodeFromString<NewRentalRequest>(req.bodyString())
         println(rentalReq)
 
         return try {
@@ -74,6 +68,35 @@ class RentalWebApi(private val rentalService: RentalService) {
                 .header("content-type", "application/json")
                 .body(Json.encodeToString(e.toErrorMessage()))
         }
+
+    }
+
+    fun getListOfRentalsByUser(req: Request): Response{
+
+        val userId = req.path("userId")?.toIntOrNull() ?: return Response(BAD_REQUEST).body("Missing or invalid rental ID")
+
+       return try {
+           val ListOfRents = rentalService.getListOfRentalsByUser(userId)
+           println("ListOfRents $ListOfRents")
+           Response(OK)
+               .header("Content-Type", "application/json")
+               .body("List of Rents :${ListOfRents}")
+       }
+       catch(e: ServiceException) {
+            Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
+                .header("content-type", "application/json")
+                .body(Json.encodeToString(e.toErrorMessage()))
+        }
+    }
+
+
+    fun getAvailableHours(req: Request): Response{
+
+        courtsDataMem.getInfoOfACourt(crid) ?: throw InvalidParameterException("Court not Valid")
+
+        clubDataMem.getClub(cid) ?: throw InvalidParameterException("Club not Valid")
+
+        return rentalDataMem.getAvailableHours(cid, crid, date)
 
     }
 }

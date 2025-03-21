@@ -7,6 +7,7 @@ import CourtsService
 import CourtsWebApi
 import RentalDataMem
 import RentalService
+import RentalWebApi
 //import RentalWebApi
 import UserService
 import UserWebApi
@@ -28,7 +29,7 @@ fun main() {
     val clubWebApi = ClubWebApi(clubService)
 
     val rentalService = RentalService(RentalDataMem(),userDataMem(), clubDataMem(), CourtsDataMem())
-    //val rentalWebApi = RentalWebApi(rentalService)
+    val rentalWebApi = RentalWebApi(rentalService)
 
     val courtService = CourtsService(CourtsDataMem(), clubDataMem())
     val courtsWebApi = CourtsWebApi(courtService)
@@ -37,7 +38,7 @@ fun main() {
         routes(
             clubWebApi.clubRoutes,
             courtsWebApi.courtsRoutes,
-     //       rentalWebApi.rentalRoutes,
+            rentalWebApi.rentalRoutes,
             userWebApi.userRoutes
         )
 

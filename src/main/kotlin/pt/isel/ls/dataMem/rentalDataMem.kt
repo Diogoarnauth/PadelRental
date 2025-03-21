@@ -26,6 +26,8 @@ class RentalDataMem() {
     val rentals =
         mutableListOf(
             RENTAL(1, 1,1, 1, LocalDateTime(2025, 3, 12, 14, 0), 2),
+            RENTAL(2, 2,1, 1, LocalDateTime(2025, 3, 12, 14, 0), 2),
+            RENTAL(3, 1,10, 10, LocalDateTime(2025, 3, 12, 14, 0), 10),
         )
 
     fun getRental(rentalId: Int): RENTAL? {
