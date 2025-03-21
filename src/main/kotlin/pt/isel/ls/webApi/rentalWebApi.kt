@@ -13,7 +13,7 @@ import org.http4k.core.Status.Companion.OK
 import org.http4k.routing.bind
 import org.http4k.routing.path
 import org.http4k.routing.routes
-/*
+
 @Serializable
 data class NewRentalRequest(
     val user: Int,
@@ -77,4 +77,3 @@ class RentalWebApi(private val rentalService: RentalService) {
 
     }
 }
-*/

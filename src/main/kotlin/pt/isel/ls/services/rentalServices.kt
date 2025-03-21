@@ -17,7 +17,7 @@ class RentalService(private val rentalDataMem: RentalDataMem,
 
         //validações
 
-        if(duration < 0 ) return Response(BAD_REQUEST).body("""{"error": "Duration must be positive"}""")
+        if(duration <= 0 ) throw InvalidParameterException("User not Valid")
 
         userDataMem.getUser(user) ?: throw InvalidParameterException("User not Valid")
 
