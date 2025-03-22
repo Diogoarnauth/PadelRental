@@ -33,13 +33,13 @@ annotation class JsonFormat(val pattern: String)
 
 class RentalWebApi(private val rentalService: RentalService) {
 
-        val rentalRoutes = routes(
-            "rental/{id}" bind GET to ::getRental,
-            "rental" bind Method.POST to ::newRental,
-            "rental/list/{userId}" bind GET to ::getListOfRentalsByUser,
-            "rental/{cid}/{crid}" bind GET to ::getRentalsByDate,
-            "rental/{cid}/{crid/{data}" bind GET to ::getAvailableHours
-        )
+    val rentalRoutes = routes(
+        "rental/{id}" bind GET to ::getRental,
+        "rental" bind Method.POST to ::newRental,
+        "rental/list/{userId}" bind GET to ::getListOfRentalsByUser,
+        "rental/{cid}/{crid}" bind GET to ::getRentalsByDate,
+        "rental/{cid}/{crid/{data}" bind GET to ::getAvailableHours
+    )
 
 
 
@@ -83,14 +83,14 @@ class RentalWebApi(private val rentalService: RentalService) {
 
         val userId = req.path("userId")?.toIntOrNull() ?: return Response(BAD_REQUEST).body("Missing or invalid rental ID")
 
-       return try {
-           val ListOfRents = rentalService.getListOfRentalsByUser(userId)
-           println("ListOfRents $ListOfRents")
-           Response(OK)
-               .header("Content-Type", "application/json")
-               .body("List of Rents :${ListOfRents}")
-       }
-       catch(e: ServiceException) {
+        return try {
+            val ListOfRents = rentalService.getListOfRentalsByUser(userId)
+            println("ListOfRents $ListOfRents")
+            Response(OK)
+                .header("Content-Type", "application/json")
+                .body("List of Rents :${ListOfRents}")
+        }
+        catch(e: ServiceException) {
             Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
                 .header("content-type", "application/json")
                 .body(Json.encodeToString(e.toErrorMessage()))
