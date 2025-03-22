@@ -29,4 +29,3 @@ create table rentals (
   court_id int references courts(crid)
 );
 
---comit
