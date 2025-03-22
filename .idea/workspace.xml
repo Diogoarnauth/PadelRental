@@ -4,9 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="df89dff7-cec8-496f-9e42-5c49ec3339bf" name="Changes" comment="Implementação Interface e RentalwebApi">
+    <list default="true" id="df89dff7-cec8-496f-9e42-5c49ec3339bf" name="Changes" comment="teste commit">
+      <change afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/services/padelServices.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/webApi/padelWebApi.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/webApi/rentalWebApi.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/webApi/rentalWebApi.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -326,7 +327,15 @@
       <option name="project" value="LOCAL" />
       <updated>1742662302767</updated>
     </task>
-    <option name="localTasksCounter" value="18" />
+    <task id="LOCAL-00018" summary="teste commit">
+      <option name="closed" value="true" />
+      <created>1742670025367</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1742670025367</updated>
+    </task>
+    <option name="localTasksCounter" value="19" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -359,7 +368,8 @@
     <MESSAGE value="melhoria de erros" />
     <MESSAGE value="getRentalBydate no services" />
     <MESSAGE value="Implementação Interface e RentalwebApi" />
-    <option name="LAST_COMMIT_MESSAGE" value="Implementação Interface e RentalwebApi" />
+    <MESSAGE value="teste commit" />
+    <option name="LAST_COMMIT_MESSAGE" value="teste commit" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
