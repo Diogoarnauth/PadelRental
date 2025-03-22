@@ -109,7 +109,7 @@ class RentalWebApi(private val rentalService: RentalService) {
 
         val date = req.query("date") // "2025-03-22"
 
-
+        TODO()
     }
 /*
 
