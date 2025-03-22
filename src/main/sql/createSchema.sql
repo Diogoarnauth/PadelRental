@@ -28,3 +28,5 @@ create table rentals (
   user_id int references users(uid),
   court_id int references courts(crid)
 );
+
+--comit

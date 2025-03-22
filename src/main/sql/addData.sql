@@ -18,6 +18,8 @@ insert into rentals (duration, user_id, court_id) values
     (2, 2, 1),
     (10, 1, 2);
 
+    --comit
+
 
 
 
