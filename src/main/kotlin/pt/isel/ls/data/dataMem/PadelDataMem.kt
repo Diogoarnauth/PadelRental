@@ -1,0 +1,139 @@
+package pt.isel.ls.data.dataMem
+
+import AlreadyExistsException
+import CLUB
+import COURT
+import RENTAL
+import USER
+import kotlinx.datetime.LocalDateTime
+import org.http4k.core.Response
+import org.http4k.core.Status.Companion.BAD_REQUEST
+import java.util.*
+
+val users =
+    mutableListOf(
+        USER(1, UUID.randomUUID().toString(),"Carolina", "carolcoelho@gmail.com"),
+        USER(2, UUID.randomUUID().toString(),"Renata", "renatacastanheira@gmail.com"),
+        USER(3, UUID.randomUUID().toString(),"Diogo", "diogoleitao@gmail.com"),
+    )
+
+val clubs =
+    mutableListOf<CLUB>(
+        CLUB(1, "Macaquinhos",1),
+        CLUB(2, "ClubeDosBenfiquistas",2),
+        CLUB(3, "PADDEL_IS_THE_BEST",3),
+    )
+
+var courts = mutableListOf(
+    COURT("A24", 1,1),
+    COURT("A90", 1,2)
+)
+
+val rentals =
+    mutableListOf(
+        RENTAL(1, 1,1, 1, LocalDateTime(2025, 3, 12, 14, 0), 2),
+        RENTAL(2, 2,1, 1, LocalDateTime(2025, 3, 12, 14, 0), 2),
+        RENTAL(3, 1,10, 10, LocalDateTime(2025, 3, 12, 14, 0), 10),
+    )
+
+class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
+
+    override fun getUser(userId: Int): USER? {
+
+        val userSearched = users.find { it.uid == userId } // se ñ houver é null
+
+        return userSearched
+    }
+
+    override fun newUser(name: String, email: String): Any { //
+
+        val searchEmail = users.filter {it.email == email}
+        if(searchEmail.isNotEmpty()){
+            throw AlreadyExistsException("User already exists")
+        }
+
+        val token =  UUID.randomUUID().toString()
+        val user = USER(users.last().uid +1,token, name, email)
+
+        users.add(user)
+
+        val idAndToken = listOf(token, user.uid.toString())
+
+        return idAndToken
+
+    }
+
+    override fun getClub(clubId: Int): CLUB? {
+
+        val clubSearched = clubs.find { it.cid == clubId } // se ñ houver é null
+        return clubSearched
+
+    }
+
+    override fun getAllClubs(): MutableList<CLUB> {
+        return clubs
+    }
+
+    override fun newClub(name: String, owner: Int): Any {
+
+        val club = CLUB(clubs.last().cid +1, name, owner)
+
+        val searchClubs = clubs.filter {it.name == club.name}
+        if(searchClubs.isNotEmpty()) throw AlreadyExistsException("Club already exists")
+
+        clubs.add(club)
+
+        return clubs.last().cid
+    }
+
+    override fun newCourt(name: String, cid: Int): Int {
+
+        val searchForEqualCrid = courts.filter { it.name == name && it.cid == cid }
+
+        if (searchForEqualCrid.isNotEmpty()) throw AlreadyExistsException("Court already exists")
+
+        courts.add(COURT(name,cid,courts.last().crid + 1))
+        return  courts.last().crid
+    }
+
+    override fun getInfoOfACourt(crid: Int): COURT? {
+        val court = courts.find { it.crid == crid }
+        return court
+    }
+
+    override fun getTheCourtsInAGivenClub(cid: Int): List<COURT>? {
+        val courts = courts.filter { it.cid == cid }
+        return courts
+    }
+
+    override fun getRental(rentalId: Int): RENTAL? {
+        return rentals.find { it.id == rentalId } // se ñ houver é null
+    }
+
+    override fun newRental(user: Int, cid: Int, crid: Int, date: LocalDateTime, duration: Int): Int {
+
+        // apenas verifica se já existe alguma rental para um dado campo de um certo clube áquela hora, sem interessar o user e a duration
+        if(rentals.find {it.cid == cid && it.crid == crid && it.date == date} != null) throw AlreadyExistsException(" Court ALready reserved")
+
+
+        val rental = RENTAL(rentals.last().id +1, user ,cid, crid, date, duration)
+        rentals.add(rental)
+        return rentals.last().id
+    }
+
+    override fun getListOfRentalsByUser(userId: Int): List<RENTAL> {
+        return rentals.filter { it.user == userId }
+    }
+
+    override fun getAvailableHours(cid: Int, crid: Int, date: List<Int>): List<Int> {
+        val nonAvailableHours = rentals.filter {it.cid == cid && it.crid == crid && it.date.dayOfMonth == date[0] && it.date.monthNumber == date[1] && it.date.year == date[2] }.map{it.date.hour}
+        val allHours = (0..23).toList()
+        return allHours.filterNot { it in nonAvailableHours }
+    }
+
+    override fun getRentalsByDate(cid: Int, crid: Int, date: List<Int>): List<RENTAL> {
+        return rentals.filter {it.cid == cid && it.crid == crid && it.date.dayOfMonth == date[0] && it.date.monthNumber == date[1] && it.date.year == date[2] }
+    }
+
+
+}

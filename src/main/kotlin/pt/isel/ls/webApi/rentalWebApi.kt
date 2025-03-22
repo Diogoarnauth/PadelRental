@@ -13,6 +13,7 @@ import org.http4k.core.Status.Companion.OK
 import org.http4k.routing.bind
 import org.http4k.routing.path
 import org.http4k.routing.routes
+import org.http4k.routing.to
 
 @Serializable
 data class NewRentalRequest(
@@ -24,6 +25,15 @@ data class NewRentalRequest(
     val duration: Int
 )
 
+@Serializable
+data class getRentalsByDateRequest(
+    val cid: Int,
+    val crid: Int,
+    @JsonFormat(pattern = "yyyy-MM-dd")
+    val date: LocalDateTime,
+// Formato esperado
+)
+
 annotation class JsonFormat(val pattern: String)
 
 class RentalWebApi(private val rentalService: RentalService) {
@@ -31,7 +41,9 @@ class RentalWebApi(private val rentalService: RentalService) {
         val rentalRoutes = routes(
             "rental/{id}" bind GET to ::getRental,
             "rental" bind Method.POST to ::newRental,
-            "rental/List/{userId}" bind GET to ::getListOfRentalsByUser
+            "rental/List/{userId}" bind GET to ::getListOfRentalsByUser,
+            "rental/{cid}/{crid}" bind GET to ::getRentalsByDate,
+
         )
 
 
@@ -89,6 +101,17 @@ class RentalWebApi(private val rentalService: RentalService) {
         }
     }
 
+    fun getRentalsByDate(req: Request): Response{ // perguntar ao professor a questão do uri
+
+        val cid = req.path("cid")?.toIntOrNull() ?: return Response(BAD_REQUEST).body("Missing or invalid club ID")
+
+        val crid = req.path("crid")?.toIntOrNull() ?: return Response(BAD_REQUEST).body("Missing or invalid court ID")
+
+        val date = req.query("date") // "2025-03-22"
+
+
+    }
+/*
 
     fun getAvailableHours(req: Request): Response{
 
@@ -99,4 +122,6 @@ class RentalWebApi(private val rentalService: RentalService) {
         return rentalDataMem.getAvailableHours(cid, crid, date)
 
     }
+    */
+ */
 }
