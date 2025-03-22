@@ -1,6 +1,7 @@
 package pt.isel.ls.data.dataMem
 
-import COURT
+import pt.isel.ls.webApi.model.COURT
+
 
 interface ICourtsData {
 

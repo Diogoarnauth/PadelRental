@@ -1,12 +1,14 @@
 import org.http4k.core.Response
 import org.http4k.core.Status.Companion.BAD_REQUEST
+import pt.isel.ls.data.dataMem.IClubData
+import pt.isel.ls.data.dataMem.ICourtsData
 
-class CourtsService(private val courtsDataMem: CourtsDataMem, private val clubDataMem: clubDataMem){
+class CourtsService(private val courtsData: ICourtsData, private val clubData: IClubData){
     fun getCourt(crid: Int?):Any{
         if(crid== null){
             throw MissingParameterException("Missing club identifier!")
         }
-        val newCourt = courtsDataMem.getInfoOfACourt(crid) ?: throw NotFoundException("Club Not Found")
+        val newCourt = courtsData.getInfoOfACourt(crid) ?: throw NotFoundException("Club Not Found")
         return newCourt
     }
 
@@ -16,11 +18,11 @@ class CourtsService(private val courtsDataMem: CourtsDataMem, private val clubDa
             throw MissingParameterException("Name and club identifier are required")
         }
 
-        clubDataMem.getClub(cid) ?: throw NotFoundException("Club Not Found")
+        clubData.getClub(cid) ?: throw NotFoundException("Club Not Found")
 
         try {
 
-            val crid = courtsDataMem.newCourt(name, cid)
+            val crid = courtsData.newCourt(name, cid)
             return crid
 
         }catch(e : ServiceException){
@@ -33,9 +35,9 @@ class CourtsService(private val courtsDataMem: CourtsDataMem, private val clubDa
         println("courtServices")
         if (cid == null) throw MissingParameterException("Missing or invalid club identifier")
 
-        clubDataMem.getClub(cid) ?: throw InvalidParameterException("Club not Valid")
+        clubData.getClub(cid) ?: throw InvalidParameterException("Club not Valid")
 
-        val courts = courtsDataMem.getTheCourtsInAGivenClub(cid)
+        val courts = courtsData.getTheCourtsInAGivenClub(cid)
 
         if (courts == null) throw NotFoundException("There are no courts in the that you gave.")
 

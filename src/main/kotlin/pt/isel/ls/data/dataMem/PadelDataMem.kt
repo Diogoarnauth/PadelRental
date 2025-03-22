@@ -1,13 +1,11 @@
 package pt.isel.ls.data.dataMem
 
 import AlreadyExistsException
-import CLUB
-import COURT
-import RENTAL
-import USER
 import kotlinx.datetime.LocalDateTime
-import org.http4k.core.Response
-import org.http4k.core.Status.Companion.BAD_REQUEST
+import pt.isel.ls.webApi.model.CLUB
+import pt.isel.ls.webApi.model.COURT
+import pt.isel.ls.webApi.model.RENTAL
+import pt.isel.ls.webApi.model.USER
 import java.util.*
 
 val users =

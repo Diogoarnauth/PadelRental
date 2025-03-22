@@ -1,7 +1,7 @@
 package pt.isel.ls.data.dataMem
 
-import RENTAL
 import kotlinx.datetime.LocalDateTime
+import pt.isel.ls.webApi.model.RENTAL
 
 interface IRentalData {
 

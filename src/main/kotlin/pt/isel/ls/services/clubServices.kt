@@ -1,13 +1,16 @@
-class ClubService(private val clubDataMem: clubDataMem, private val usersDataMem: userDataMem){
+import pt.isel.ls.data.dataMem.IClubData
+import pt.isel.ls.data.dataMem.IUserData
+
+class ClubService(private val clubData: IClubData, private val usersData: IUserData){
     fun getClub(clubId: Int?): Any?{
         if (clubId == null) throw MissingParameterException("Missing or invalid club ID")
-        val club = clubDataMem.getClub(clubId)
+        val club = clubData.getClub(clubId)
         if (club == null) throw NotFoundException("Club Not Found")
         return club
     }
 
     fun getClubs():Any{
-        val clubs =  clubDataMem.getAllClubs()
+        val clubs =  clubData.getAllClubs()
 
         if (clubs == null) throw NotFoundException("There are no clubs in memory")
 
@@ -17,9 +20,9 @@ class ClubService(private val clubDataMem: clubDataMem, private val usersDataMem
     fun newClub (name:String, owner:Int):Any{
        if (name.trim().isEmpty()) throw MissingParameterException("Missing club name") //mudei para esta exceção
 
-        usersDataMem.getUser(owner) ?: throw  InvalidParameterException("Invalid user")
+        usersData.getUser(owner) ?: throw  InvalidParameterException("Invalid user")
 
-        return clubDataMem.newClub(name, owner) //sqe .toString()
+        return clubData.newClub(name, owner) //sqe .toString()
     }
 }
 

@@ -1,15 +1,18 @@
 import kotlinx.datetime.LocalDateTime
-import org.http4k.core.Response
-import org.http4k.core.Status.Companion.BAD_REQUEST
+import pt.isel.ls.data.dataMem.IClubData
+import pt.isel.ls.data.dataMem.ICourtsData
+import pt.isel.ls.data.dataMem.IRentalData
+import pt.isel.ls.data.dataMem.IUserData
+import pt.isel.ls.webApi.model.RENTAL
 
-class RentalService(private val rentalDataMem: RentalDataMem,
-                    private val userDataMem: userDataMem,
-                    private val clubDataMem: clubDataMem,
-                    private val courtsDataMem: CourtsDataMem
+class RentalService(private val rentalData: IRentalData,
+                    private val userData: IUserData,
+                    private val clubData: IClubData,
+                    private val courtsData: ICourtsData
 ){
 
     fun getRental(rentalId: Int): RENTAL{
-        val rental = rentalDataMem.getRental(rentalId) ?: throw NotFoundException("Rental Not Found")
+        val rental = rentalData.getRental(rentalId) ?: throw NotFoundException("Rental Not Found")
         return rental
     }
 
@@ -19,15 +22,15 @@ class RentalService(private val rentalDataMem: RentalDataMem,
 
         if(duration <= 0 ) throw InvalidParameterException("User not Valid")
 
-        userDataMem.getUser(user) ?: throw InvalidParameterException("User not Valid")
+        userData.getUser(user) ?: throw InvalidParameterException("User not Valid")
 
-        courtsDataMem.getInfoOfACourt(crid) ?: throw InvalidParameterException("Court not Valid")
+        courtsData.getInfoOfACourt(crid) ?: throw InvalidParameterException("Court not Valid")
 
-        clubDataMem.getClub(cid) ?: throw InvalidParameterException("Club not Valid")
+        clubData.getClub(cid) ?: throw InvalidParameterException("Club not Valid")
 
 
         try {
-            val newRental = rentalDataMem.newRental(user, cid, crid, date, duration)
+            val newRental = rentalData.newRental(user, cid, crid, date, duration)
             return newRental
         } catch(e : ServiceException){
             throw e
@@ -37,28 +40,28 @@ class RentalService(private val rentalDataMem: RentalDataMem,
 
     fun getListOfRentalsByUser(userId: Int): List<RENTAL>{
 
-        userDataMem.getUser(userId) ?: throw InvalidParameterException("User not Valid")
+        userData.getUser(userId) ?: throw InvalidParameterException("User not Valid")
 
-        return rentalDataMem.getListOfRentalsByUser(userId)
+        return rentalData.getListOfRentalsByUser(userId)
     }
 
     fun getAvailableHours(cid: Int, crid: Int, date: List<Int>): List<Int>{
 
-        courtsDataMem.getInfoOfACourt(crid) ?: throw InvalidParameterException("Court not Valid")
+        courtsData.getInfoOfACourt(crid) ?: throw InvalidParameterException("Court not Valid")
 
-        clubDataMem.getClub(cid) ?: throw InvalidParameterException("Club not Valid")
+        clubData.getClub(cid) ?: throw InvalidParameterException("Club not Valid")
 
-        return rentalDataMem.getAvailableHours(cid, crid, date)
+        return rentalData.getAvailableHours(cid, crid, date)
 
     }
 
     fun getRentalsByDate(cid: Int, crid: Int, date: List<Int>) : List<RENTAL> { // perguntar ao professor a questão do uri
 
-        courtsDataMem.getInfoOfACourt(crid) ?: throw InvalidParameterException("Court not Valid")
+        courtsData.getInfoOfACourt(crid) ?: throw InvalidParameterException("Court not Valid")
 
-        clubDataMem.getClub(cid) ?: throw InvalidParameterException("Club not Valid")
+        clubData.getClub(cid) ?: throw InvalidParameterException("Club not Valid")
 
-        return rentalDataMem.getRentalsByDate(cid, crid,date)
+        return rentalData.getRentalsByDate(cid, crid,date)
 
     }
 
