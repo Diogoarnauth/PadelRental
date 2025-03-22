@@ -1,13 +1,30 @@
-drop table if exists students;
-drop table if exists courses;
+drop table if exists rentals;
+drop table if exists courts;
+drop table if exists clubs;
+drop table if exists users;
 
-create table courses (
-  cid serial primary key,
-  name varchar(80)
+create table users (
+  uid serial primary key,
+  name varchar(80),
+  email varchar(100) unique
 );
 
-create table students (
-  number int primary key,
+create table clubs (
+  cid serial primary key,
+  name varchar(80) unique,
+  owner int references users(uid)
+);
+
+create table courts (
+  crid serial primary key,
   name varchar(80),
-  course int references courses(cid)
+  club int references clubs(cid)
+);
+
+create table rentals (
+  rid serial primary key,
+  date date,
+  duration int, -- in hours
+  user_id int references users(uid),
+  court_id int references courts(crid)
 );
