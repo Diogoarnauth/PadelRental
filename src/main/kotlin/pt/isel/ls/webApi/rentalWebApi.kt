@@ -1,4 +1,6 @@
+import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.toLocalDate
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
@@ -14,6 +16,8 @@ import org.http4k.routing.bind
 import org.http4k.routing.path
 import org.http4k.routing.routes
 import org.http4k.routing.to
+import java.time.format.DateTimeFormatter
+import java.time.format.DateTimeParseException
 
 @Serializable
 data class NewRentalRequest(
@@ -25,15 +29,6 @@ data class NewRentalRequest(
     val duration: Int
 )
 
-@Serializable
-data class getRentalsByDateRequest(
-    val cid: Int,
-    val crid: Int,
-    @JsonFormat(pattern = "yyyy-MM-dd")
-    val date: LocalDateTime,
-// Formato esperado
-)
-
 annotation class JsonFormat(val pattern: String)
 
 class RentalWebApi(private val rentalService: RentalService) {
@@ -41,10 +36,11 @@ class RentalWebApi(private val rentalService: RentalService) {
         val rentalRoutes = routes(
             "rental/{id}" bind GET to ::getRental,
             "rental" bind Method.POST to ::newRental,
-            "rental/List/{userId}" bind GET to ::getListOfRentalsByUser,
+            "rental/list/{userId}" bind GET to ::getListOfRentalsByUser,
             "rental/{cid}/{crid}" bind GET to ::getRentalsByDate,
-
+            "rental/{cid}/{crid/{data}" bind GET to ::getAvailableHours
         )
+
 
 
     fun getRental(req: Request): Response {
@@ -107,7 +103,18 @@ class RentalWebApi(private val rentalService: RentalService) {
 
         val crid = req.path("crid")?.toIntOrNull() ?: return Response(BAD_REQUEST).body("Missing or invalid court ID")
 
-        val date = req.query("date") // "2025-03-22"
+        val dateString = req.query("date") // "2025-03-22"
+
+        val date = if (!dateString.isNullOrBlank()) {
+            try {
+                // Usar LocalDate.parse diretamente com o padrão esperado "yyyy-MM-dd"
+                LocalDate.parse(dateString)
+            } catch (e: DateTimeParseException) {
+                return Response(BAD_REQUEST).body("Invalid date format. Expected yyyy-MM-dd")
+            }
+        } else {
+            null
+        }
 
         return try {
             val RentalsByDate = rentalService.getRentalsByDate(cid, crid, date)
@@ -121,20 +128,45 @@ class RentalWebApi(private val rentalService: RentalService) {
                 .header("content-type", "application/json")
                 .body(Json.encodeToString(e.toErrorMessage()))
         }
-
-
     }
-/*
+
 
     fun getAvailableHours(req: Request): Response{
 
-        courtsDataMem.getInfoOfACourt(crid) ?: throw InvalidParameterException("Court not Valid")
+        val cid = req.path("cid")?.toIntOrNull() ?: return Response(BAD_REQUEST).body("Missing or invalid club ID")
 
-        clubDataMem.getClub(cid) ?: throw InvalidParameterException("Club not Valid")
+        val crid = req.path("crid")?.toIntOrNull() ?: return Response(BAD_REQUEST).body("Missing or invalid court ID")
 
-        return rentalDataMem.getAvailableHours(cid, crid, date)
+        val dateString = req.path("date")
+
+        val date = if (!dateString.isNullOrBlank())  {
+            try {
+                // Usar LocalDate.parse diretamente com o padrão esperado "yyyy-MM-dd"
+                LocalDate.parse(dateString)
+
+            } catch (e: DateTimeParseException) {
+                return Response(BAD_REQUEST).body("Invalid date format. Expected yyyy-MM-dd")
+            }
+        } else{
+            return Response(BAD_REQUEST).body("Invalid date format. Expected yyyy-MM-dd")
+        }
+
+
+        return try {
+            val availableHours = rentalService.getAvailableHours(cid, crid, date)
+            Response(OK)
+                .header("Content-Type", "application/json")
+                .body("List of Rents By Date :${availableHours}")
+
+        }catch(e: ServiceException){
+
+            Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
+                .header("content-type", "application/json")
+                .body(Json.encodeToString(e.toErrorMessage()))
+        }
+
 
     }
-    */
+
 
 }

@@ -4,12 +4,13 @@ import org.http4k.core.Response
 import org.http4k.core.Status.Companion.BAD_REQUEST
 import org.http4k.core.Status.Companion.OK
 import pt.isel.ls.data.dataMem.IUserData
+import pt.isel.ls.data.dataMem.PadelDataMem
 
-class UserService(private val userData: IUserData){
+class UserService(private val padelData: PadelDataMem){
     fun getUser(userId: Int?): Any? {
         if (userId == null) throw MissingParameterException("Missing or invalid club ID")
 
-        val user = userData.getUser(userId) ?: throw NotFoundException("User Not Found")
+        val user = padelData.getUser(userId) ?: throw NotFoundException("User Not Found")
 
         return user
     }
@@ -19,7 +20,7 @@ class UserService(private val userData: IUserData){
         if (name.isBlank() || email.isBlank()) throw MissingParameterException("Missing or invalid club ID")
 
         try {
-            val newUser = userData.newUser(name, email)
+            val newUser = padelData.newUser(name, email)
             return newUser
         } catch(e : ServiceException){
             throw e

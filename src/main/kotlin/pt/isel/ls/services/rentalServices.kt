@@ -1,3 +1,4 @@
+import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import pt.isel.ls.data.dataMem.IClubData
 import pt.isel.ls.data.dataMem.ICourtsData
@@ -45,7 +46,7 @@ class RentalService(private val rentalData: IRentalData,
         return rentalData.getListOfRentalsByUser(userId)
     }
 
-    fun getAvailableHours(cid: Int, crid: Int, date: List<Int>): List<Int>{
+    fun getAvailableHours(cid: Int, crid: Int, date: LocalDate): List<Int>{
 
         courtsData.getInfoOfACourt(crid) ?: throw InvalidParameterException("Court not Valid")
 
@@ -55,7 +56,7 @@ class RentalService(private val rentalData: IRentalData,
 
     }
 
-    fun getRentalsByDate(cid: Int, crid: Int, date: LocalDateTime) : List<RENTAL> { // perguntar ao professor a questão do uri
+    fun getRentalsByDate(cid: Int, crid: Int, date: LocalDate?) : List<RENTAL> { // perguntar ao professor a questão do uri
 
         courtsData.getInfoOfACourt(crid) ?: throw InvalidParameterException("Court not Valid")
 

@@ -1,6 +1,7 @@
 package pt.isel.ls.data.dataMem
 
 import AlreadyExistsException
+import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import pt.isel.ls.webApi.model.CLUB
 import pt.isel.ls.webApi.model.COURT
@@ -123,14 +124,15 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
         return rentals.filter { it.user == userId }
     }
 
-    override fun getAvailableHours(cid: Int, crid: Int, date: List<Int>): List<Int> {
-        val nonAvailableHours = rentals.filter {it.cid == cid && it.crid == crid && it.date.dayOfMonth == date[0] && it.date.monthNumber == date[1] && it.date.year == date[2] }.map{it.date.hour}
+    override fun getAvailableHours(cid: Int, crid: Int, date: LocalDate): List<Int> {
+        val nonAvailableHours = rentals.filter {it.cid == cid && it.crid == crid && it.date.dayOfMonth == date.dayOfMonth && it.date.monthNumber == date.monthNumber && it.date.year == date.year }.map{it.date.hour}
         val allHours = (0..23).toList()
         return allHours.filterNot { it in nonAvailableHours }
     }
 
-    override fun getRentalsByDate(cid: Int, crid: Int, date: List<Int>): List<RENTAL> {
-        return rentals.filter {it.cid == cid && it.crid == crid && it.date.dayOfMonth == date[0] && it.date.monthNumber == date[1] && it.date.year == date[2] }
+    override fun getRentalsByDate(cid: Int, crid: Int, date: LocalDate?): List<RENTAL> {
+        if (date != null) return rentals.filter {it.cid == cid && it.crid == crid && it.date.dayOfMonth == date.dayOfMonth && it.date.monthNumber == date.monthNumber && it.date.year == date.year }
+        return rentals.filter {it.cid == cid && it.crid == crid }
     }
 
 
