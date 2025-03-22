@@ -4,10 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="df89dff7-cec8-496f-9e42-5c49ec3339bf" name="Changes" comment="Tratamento dos erros em courtsServices.kt">
+    <list default="true" id="df89dff7-cec8-496f-9e42-5c49ec3339bf" name="Changes" comment="Implementação Interface e RentalwebApi">
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_12_03_2025_21_17_[Changes]1/checksums.lock" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_12_03_2025_21_17_[Changes]1/fileHashes.lock" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_12_03_2025_21_17_[Changes]1/sha1-checksums.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_12_03_2025_21_17_[Changes]1/shelved.patch" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_12_03_2025_21_17__Changes_1.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/errors/Exceptions.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/errors/Exceptions.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/services/courtsServices.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/services/courtsServices.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/classes/kotlin/main/META-INF/2425-2-LEIC41N-G06.kotlin_module" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -34,6 +38,14 @@
       </state>
     </system>
   </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Kotlin Interface" />
+        <option value="Kotlin File" />
+      </list>
+    </option>
+  </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
@@ -49,7 +61,7 @@
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;url&quot;: &quot;https://github.com/isel-leic-ls/2425-2-LEIC41N-G06.git&quot;,
-    &quot;accountId&quot;: &quot;0ea5a386-f90f-4944-92ef-db1b0e9db8d8&quot;
+    &quot;accountId&quot;: &quot;a9cd5bc9-0c44-48a2-8e26-0ab48d549262&quot;
   }
 }</component>
   <component name="MarkdownSettingsMigration">
@@ -59,6 +71,7 @@
   &quot;associatedIndex&quot;: 8
 }</component>
   <component name="ProjectId" id="2tuaYGXbqMlXogmqlzmFLSD7fuo" />
+  <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -88,6 +101,7 @@
 }</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\Giga\Documents\PadelLS\src\main\kotlin\pt\isel\ls\lixo" />
       <recent name="C:\LEIC2425\2_semestre\LS\fase0\2425-2-LEIC41N-G06\src\main\kotlin\pt\isel\ls\server" />
     </key>
   </component>
@@ -170,14 +184,6 @@
         <item itemvalue="JUnit.ExampleTest" />
       </list>
     </recent_temporary>
-  </component>
-  <component name="SharedIndexes">
-    <attachedChunks>
-      <set>
-        <option value="bundled-jdk-9823dce3aa75-fdfe4dae3a2d-intellij.indexing.shared.core-IU-243.22562.218" />
-        <option value="bundled-js-predefined-d6986cc7102b-deb605915726-JavaScript-IU-243.22562.218" />
-      </set>
-    </attachedChunks>
   </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
@@ -269,15 +275,55 @@
       <option name="project" value="LOCAL" />
       <updated>1742422116315</updated>
     </task>
-    <task id="LOCAL-00011" summary="Tratamento dos erros em courtsServices.kt">
+    <task id="LOCAL-00011" summary="melhoria de erros">
       <option name="closed" value="true" />
-      <created>1742422847809</created>
+      <created>1742467951441</created>
       <option name="number" value="00011" />
       <option name="presentableId" value="LOCAL-00011" />
       <option name="project" value="LOCAL" />
-      <updated>1742422847809</updated>
+      <updated>1742467951441</updated>
     </task>
-    <option name="localTasksCounter" value="12" />
+    <task id="LOCAL-00012" summary="melhoria de erros">
+      <option name="closed" value="true" />
+      <created>1742469551225</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1742469551225</updated>
+    </task>
+    <task id="LOCAL-00013" summary="getRentalBydate no services">
+      <option name="closed" value="true" />
+      <created>1742478948443</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1742478948443</updated>
+    </task>
+    <task id="LOCAL-00014" summary="getRentalBydate no services">
+      <option name="closed" value="true" />
+      <created>1742595681892</created>
+      <option name="number" value="00014" />
+      <option name="presentableId" value="LOCAL-00014" />
+      <option name="project" value="LOCAL" />
+      <updated>1742595681893</updated>
+    </task>
+    <task id="LOCAL-00015" summary="getRentalBydate no services">
+      <option name="closed" value="true" />
+      <created>1742598996902</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1742598996902</updated>
+    </task>
+    <task id="LOCAL-00016" summary="Implementação Interface e RentalwebApi">
+      <option name="closed" value="true" />
+      <created>1742661914855</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1742661914855</updated>
+    </task>
+    <option name="localTasksCounter" value="17" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -307,8 +353,10 @@
     <MESSAGE value="função getClubs() feita" />
     <MESSAGE value="fun newClub() no ficheiro clubDataMem" />
     <MESSAGE value="blblblbl" />
-    <MESSAGE value="Tratamento dos erros em courtsServices.kt" />
-    <option name="LAST_COMMIT_MESSAGE" value="Tratamento dos erros em courtsServices.kt" />
+    <MESSAGE value="melhoria de erros" />
+    <MESSAGE value="getRentalBydate no services" />
+    <MESSAGE value="Implementação Interface e RentalwebApi" />
+    <option name="LAST_COMMIT_MESSAGE" value="Implementação Interface e RentalwebApi" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -317,11 +365,6 @@
           <url>file://$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/webApi/userWebApi.kt</url>
           <line>22</line>
           <option name="timeStamp" value="2" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="kotlin-line">
-          <url>file://$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/services/userServices.kt</url>
-          <line>17</line>
-          <option name="timeStamp" value="4" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
