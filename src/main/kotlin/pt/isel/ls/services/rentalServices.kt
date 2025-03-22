@@ -55,7 +55,7 @@ class RentalService(private val rentalData: IRentalData,
 
     }
 
-    fun getRentalsByDate(cid: Int, crid: Int, date: List<Int>) : List<RENTAL> { // perguntar ao professor a questão do uri
+    fun getRentalsByDate(cid: Int, crid: Int, date: LocalDateTime) : List<RENTAL> { // perguntar ao professor a questão do uri
 
         courtsData.getInfoOfACourt(crid) ?: throw InvalidParameterException("Court not Valid")
 

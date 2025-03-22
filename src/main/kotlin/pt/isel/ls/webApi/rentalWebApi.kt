@@ -109,7 +109,20 @@ class RentalWebApi(private val rentalService: RentalService) {
 
         val date = req.query("date") // "2025-03-22"
 
-        TODO()
+        return try {
+            val RentalsByDate = rentalService.getRentalsByDate(cid, crid, date)
+            Response(OK)
+                .header("Content-Type", "application/json")
+                .body("List of Rents By Date :${RentalsByDate}")
+
+        }catch(e: ServiceException){
+
+            Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
+                .header("content-type", "application/json")
+                .body(Json.encodeToString(e.toErrorMessage()))
+        }
+
+
     }
 /*
 
@@ -123,5 +136,5 @@ class RentalWebApi(private val rentalService: RentalService) {
 
     }
     */
- */
+
 }
