@@ -12,4 +12,6 @@ interface IUserData {
 
     fun validateToken(token: String?): Boolean
 
+    fun validateEmail(email: String?): Boolean
+
 }

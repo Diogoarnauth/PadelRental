@@ -28,7 +28,7 @@ fun main() {
     val rentalService = RentalService(padelData as IRentalData, padelData as IUserData, padelData as IClubData, padelData as ICourtsData)
     val rentalWebApi = RentalWebApi(rentalService)
 
-    val courtService = CourtsService(padelData as ICourtsData, padelData as IClubData)
+    val courtService = CourtsService(padelData as ICourtsData, padelData as IClubData, padelData as IUserData)
     val courtsWebApi = CourtsWebApi(courtService)
 
 
