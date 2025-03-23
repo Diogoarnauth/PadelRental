@@ -62,11 +62,13 @@ class RentalWebApi(private val rentalService: RentalService) {
         println("newRental")
 
         //n está a funcionar
+        val token = req.header("Authorization")?.removePrefix("Basic ")?.trim()
+        println("Token: $token")
         val rentalReq = Json.decodeFromString<NewRentalRequest>(req.bodyString())
         println(rentalReq)
 
         return try {
-            val newRent = rentalService.newRental(rentalReq.user, rentalReq.cid,rentalReq.crid,rentalReq.date,rentalReq.duration)
+            val newRent = rentalService.newRental(rentalReq.user, rentalReq.cid,rentalReq.crid,rentalReq.date,rentalReq.duration, token)
             Response(OK)
                 .header("Content-Type", "application/json")
                 .body(Json.encodeToString(newRent)) //"Your rent was created"
@@ -119,7 +121,7 @@ class RentalWebApi(private val rentalService: RentalService) {
             val RentalsByDate = rentalService.getRentalsByDate(cid, crid, date)
             Response(OK)
                 .header("Content-Type", "application/json")
-                .body(Json.encodeToString(RentalsByDate))//"List of Rents By Date :${RentalsByDate}"
+                .body("List of Rents By Date :${RentalsByDate}")
 
         }catch(e: ServiceException){
 
@@ -155,7 +157,7 @@ class RentalWebApi(private val rentalService: RentalService) {
             val availableHours = rentalService.getAvailableHours(cid, crid, date)
             Response(OK)
                 .header("Content-Type", "application/json")
-                .body(Json.encodeToString(availableHours))//"List of Rents By Date :${availableHours}"
+                .body("List of Rents By Date :${availableHours}")
 
         }catch(e: ServiceException){
 

@@ -62,6 +62,11 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
 
     }
 
+    override fun validateToken(token: String?): Boolean {
+        if(users.find {it.token == token} == null) return false
+        else{return true}
+    }
+
     override fun getClub(clubId: Int): CLUB? {
 
         val clubSearched = clubs.find { it.cid == clubId } // se ñ houver é null

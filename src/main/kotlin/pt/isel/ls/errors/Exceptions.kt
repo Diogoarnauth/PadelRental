@@ -26,3 +26,5 @@ class MissingParameterException(message: String) : ServiceException(Status.BAD_R
 
 class AlreadyExistsException(message: String) : ServiceException(Status.BAD_REQUEST.code, "Already exists", message)
 
+class TokenNotValid(message: String): ServiceException(Status.BAD_REQUEST.code, "Already exists", message)
+

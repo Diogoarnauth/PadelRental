@@ -10,4 +10,6 @@ interface IUserData {
 
     fun newUser(name: String, email: String): Any
 
+    fun validateToken(token: String?): Boolean
+
 }

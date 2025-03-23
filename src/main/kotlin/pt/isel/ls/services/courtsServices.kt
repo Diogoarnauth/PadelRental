@@ -2,8 +2,9 @@ import org.http4k.core.Response
 import org.http4k.core.Status.Companion.BAD_REQUEST
 import pt.isel.ls.data.dataMem.IClubData
 import pt.isel.ls.data.dataMem.ICourtsData
+import pt.isel.ls.data.dataMem.IUserData
 
-class CourtsService(private val courtsData: ICourtsData, private val clubData: IClubData){
+class CourtsService(private val courtsData: ICourtsData, private val clubData: IClubData, private val userData: IUserData){
     fun getCourt(crid: Int?):Any{
         if(crid== null){
             throw MissingParameterException("Missing club identifier!")
@@ -12,13 +13,15 @@ class CourtsService(private val courtsData: ICourtsData, private val clubData: I
         return newCourt
     }
 
-    fun newCourt(name: String, cid: Int): Any{
+    fun newCourt(name: String, cid: Int, token : String?): Any{
         println("services")
         if (name.isBlank() || cid == null){
             throw MissingParameterException("Name and club identifier are required")
         }
 
         clubData.getClub(cid) ?: throw NotFoundException("Club Not Found")
+
+        if(!userData.validateToken(token)) throw TokenNotValid("Token Not Valid")
 
         try {
 

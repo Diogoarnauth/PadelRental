@@ -2,6 +2,7 @@ import pt.isel.ls.data.dataMem.IClubData
 import pt.isel.ls.data.dataMem.IUserData
 
 class ClubService(private val clubData: IClubData, private val usersData: IUserData){
+
     fun getClub(clubId: Int?): Any?{
         if (clubId == null) throw MissingParameterException("Missing or invalid club ID")
         val club = clubData.getClub(clubId)
@@ -17,8 +18,11 @@ class ClubService(private val clubData: IClubData, private val usersData: IUserD
         return clubs
     }
 
-    fun newClub (name:String, owner:Int):Any{
-       if (name.trim().isEmpty()) throw MissingParameterException("Missing club name") //mudei para esta exceção
+    fun newClub (name:String, owner:Int, token : String?):Any{
+
+        if(!usersData.validateToken(token)) throw TokenNotValid("Token Not Valid")
+
+        if (name.trim().isEmpty()) throw MissingParameterException("Missing club name") //mudei para esta exceção
 
         usersData.getUser(owner) ?: throw  InvalidParameterException("Invalid user")
 
