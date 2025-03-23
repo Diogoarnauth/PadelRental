@@ -1,6 +1,5 @@
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
-import kotlinx.datetime.toLocalDate
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import org.http4k.core.Method
@@ -9,13 +8,10 @@ import org.http4k.core.Request
 import org.http4k.core.Response
 import org.http4k.core.Status
 import org.http4k.core.Status.Companion.BAD_REQUEST
-import org.http4k.core.Status.Companion.NOT_FOUND
 import org.http4k.core.Status.Companion.OK
 import org.http4k.routing.bind
 import org.http4k.routing.path
 import org.http4k.routing.routes
-import org.http4k.routing.to
-import java.time.format.DateTimeFormatter
 import java.time.format.DateTimeParseException
 
 @Serializable
@@ -60,7 +56,8 @@ class RentalWebApi(private val rentalService: RentalService) {
 
     fun newRental(req: Request): Response {
         println("newRental")
-
+        val token = req.header("Authorization")?.removePrefix("Basic ")?.trim()
+        println("Token: $token")
         //n está a funcionar
         val token = req.header("Authorization")?.removePrefix("Basic ")?.trim()
         println("Token: $token")
@@ -71,7 +68,7 @@ class RentalWebApi(private val rentalService: RentalService) {
             val newRent = rentalService.newRental(rentalReq.user, rentalReq.cid,rentalReq.crid,rentalReq.date,rentalReq.duration, token)
             Response(OK)
                 .header("Content-Type", "application/json")
-                .body(Json.encodeToString(newRent)) //"Your rent was created"
+                .body("Your rent was created $newRent")
         }catch (e: ServiceException) {
             Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
                 .header("content-type", "application/json")
@@ -89,7 +86,7 @@ class RentalWebApi(private val rentalService: RentalService) {
             println("ListOfRents $ListOfRents")
             Response(OK)
                 .header("Content-Type", "application/json")
-                .body(Json.encodeToString(ListOfRents))
+                .body("This are the rents: $ListOfRents")
         }
         catch(e: ServiceException) {
             Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
