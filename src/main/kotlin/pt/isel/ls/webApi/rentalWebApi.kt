@@ -119,7 +119,7 @@ class RentalWebApi(private val rentalService: RentalService) {
             val RentalsByDate = rentalService.getRentalsByDate(cid, crid, date)
             Response(OK)
                 .header("Content-Type", "application/json")
-                .body("List of Rents By Date :${RentalsByDate}")
+                .body(Json.encodeToString(RentalsByDate))//"List of Rents By Date :${RentalsByDate}"
 
         }catch(e: ServiceException){
 
@@ -155,7 +155,7 @@ class RentalWebApi(private val rentalService: RentalService) {
             val availableHours = rentalService.getAvailableHours(cid, crid, date)
             Response(OK)
                 .header("Content-Type", "application/json")
-                .body("List of Rents By Date :${availableHours}")
+                .body(Json.encodeToString(availableHours))//"List of Rents By Date :${availableHours}"
 
         }catch(e: ServiceException){
 
