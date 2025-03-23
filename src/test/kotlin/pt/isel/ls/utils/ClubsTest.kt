@@ -32,7 +32,7 @@ class ClubsTest {
         val response = clubsData.newClub("Macaquinhos", 6)
 
         assertTrue(response is Response, "O retorno deveria ser um Response indicando erro")
-        assertEquals(Status.BAD_REQUEST, (response as Response).status, "O status deveria ser BAD_REQUEST")
+        assertEquals(Status.BAD_REQUEST, response.status, "O status deveria ser BAD_REQUEST")
     }
 
     @Test
