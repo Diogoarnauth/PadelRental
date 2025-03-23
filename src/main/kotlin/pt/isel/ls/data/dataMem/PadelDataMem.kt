@@ -11,9 +11,9 @@ import java.util.*
 
 val users =
     mutableListOf(
-        USER(1, UUID.randomUUID().toString(),"Carolina", "carolcoelho@gmail.com"),
-        USER(2, UUID.randomUUID().toString(),"Renata", "renatacastanheira@gmail.com"),
-        USER(3, UUID.randomUUID().toString(),"Diogo", "diogoleitao@gmail.com"),
+        USER(1,"c23f69f9-9cd2-4c35-a5df-fee8cd3ea814","Carolina", "carolcoelho@gmail.com"),
+        USER(2, "cbd435c4-01d0-4574-9e30-6d0dc76df621","Renata", "renatacastanheira@gmail.com"),
+        USER(3, "8adea136-6641-43c6-ad71-8637f6a06307","Diogo", "diogoleitao@gmail.com"),
     )
 
 val clubs =

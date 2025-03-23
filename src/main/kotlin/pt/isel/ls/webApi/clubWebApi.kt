@@ -52,13 +52,15 @@ class ClubWebApi(private val clubService: ClubService) {
 
     fun newClub(req: Request ): Response {
         println("newClubWAPI")
+        val token = req.header("Authorization")?.removePrefix("Basic ")?.trim()
+        println("Token: $token")
         val clubName = Json.decodeFromString<ClubRequest>(req.bodyString())
         println("clubName: ${clubName.name}")
         return try {
             val newClub = clubService.newClub(clubName.name, clubName.owner)
             Response(OK)
                 .header("Content-Type", "application/json")
-                .body(Json.encodeToString(newClub))//"Your club id is :${newClub}"
+                .body("Your club id is :${newClub}")
         } catch (e: ServiceException) {
             Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
                 .header("content-type", "application/json")
