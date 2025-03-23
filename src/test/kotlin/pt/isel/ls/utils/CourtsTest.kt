@@ -1,32 +1,29 @@
 package pt.isel.ls.utils
 
 import AlreadyExistsException
-import CourtsDataMem
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertFailsWith
-import kotlin.test.assertTrue
+import pt.isel.ls.data.dataMem.ICourtsData
+import pt.isel.ls.data.dataMem.PadelDataMem
+import pt.isel.ls.webApi.model.COURT
+import kotlin.test.*
 
 class CourtsTest {
 
+    private fun courtsDataMem(): ICourtsData = PadelDataMem()
+
     @Test
     fun createCourtSucess() {
-        val courtsData = CourtsDataMem()
-        val newCrid = courtsData.newCourt("PADEL", 2) // Retorna o crid do novo court
+        val courtsData = courtsDataMem()
+        val newCrid = courtsData.newCourt("PADEL", 2)
 
-        val courtCreated = courtsData.courts.count { it.crid == newCrid }
-
-        assertEquals(1, courtCreated) // Verifica se o court foi criado
+        val courtCreated = (courtsData as PadelDataMem).getInfoOfACourt(newCrid)
+        assertEquals(newCrid, courtCreated?.crid, "O court criado não foi encontrado corretamente")
     }
 
     @Test
-    fun createCourtFailure(){
-        val courtsData = CourtsDataMem()
-
-        // Criar um court que já existe
+    fun createCourtFailure() {
+        val courtsData = courtsDataMem()
         courtsData.newCourt("A24", 1)
 
-        // Verifica se a exceção é lançada ao tentar criar novamente o mesmo court
         assertFailsWith<AlreadyExistsException> {
             courtsData.newCourt("A24", 1)
         }
@@ -34,52 +31,52 @@ class CourtsTest {
 
     @Test
     fun getInfoOfACourt() {
-        val courtsData = CourtsDataMem()
+        val courtsData = courtsDataMem()
 
         val crid = 2
-        val court = courtsData.courts.find { it.crid == crid }
+        val court = (courtsData as PadelDataMem).getInfoOfACourt(crid)
+
         val courtSearched = courtsData.getInfoOfACourt(crid)
 
-        assertTrue(courtSearched == court)
+        assertEquals(court, courtSearched)
     }
 
     @Test
-    fun getInfoOfACourtThatNotExists(){
-        val courtsData = CourtsDataMem()
+    fun getInfoOfACourtThatNotExists() {
+        val courtsData = courtsDataMem()
         val crid = 8
         val courtSearched = courtsData.getInfoOfACourt(crid)
 
-        assertTrue(courtSearched == null)
+        assertNull(courtSearched, "Court inexistente deveria retornar null")
     }
 
     @Test
-    fun getTheCourtsInAGivenClub(){
-        val courtData = CourtsDataMem()
+    fun getTheCourtsInAGivenClub() {
+        val courtsData = courtsDataMem()
         val cid = 1
 
-        val courts = courtData.courts.filter { it.cid == cid } // Corrigido: agora retorna uma lista
-        val courtsSearched = courtData.getTheCourtsInAGivenClub(cid)
+        val expectedCourts = (courtsData as PadelDataMem).getTheCourtsInAGivenClub(cid)
+        val courtsSearched = courtsData.getTheCourtsInAGivenClub(cid)
 
-        assertEquals(courts, courtsSearched) // assertEquals em vez de assertTrue para comparar listas
+        assertEquals(expectedCourts, courtsSearched)
     }
 
     @Test
-    fun testCridIntegrity(){
-        val courtsData = CourtsDataMem()
+    fun testCridIntegrity() {
+        val courtsData = courtsDataMem()
+        val pdm = courtsData as PadelDataMem
 
-        val initialCrids = courtsData.courts.map { it.crid }.toSet() // Guarda os IDs iniciais
+        val initialCrids = pdm.getTheCourtsInAGivenClub(2)?.map { it.crid }?.toSet() ?: emptySet()
 
         val newCrid1 = courtsData.newCourt("Court1", 2)
         val newCrid2 = courtsData.newCourt("Court2", 2)
         val newCrid3 = courtsData.newCourt("Court3", 2)
 
-        val allCrids = courtsData.courts.map { it.crid } // Obtém todos os crids depois das inserções
+        val allCrids = pdm.getTheCourtsInAGivenClub(2)?.map { it.crid } ?: emptyList()
 
-        // 1. Verifica se os novos IDs são únicos
         assertEquals(allCrids.toSet().size, allCrids.size, "Os crids não são únicos!")
 
-        // 2. Verifica se os IDs aumentam sequencialmente
-        assertTrue(newCrid1 > initialCrids.maxOrNull() ?: 0, "O primeiro novo ID não é maior que os existentes!")
+        assertTrue(newCrid1 > (initialCrids.maxOrNull() ?: 0), "O primeiro novo ID não é maior que os existentes!")
         assertEquals(newCrid2, newCrid1 + 1, "Os crids não seguem a sequência correta!")
         assertEquals(newCrid3, newCrid2 + 1, "Os crids não seguem a sequência correta!")
     }

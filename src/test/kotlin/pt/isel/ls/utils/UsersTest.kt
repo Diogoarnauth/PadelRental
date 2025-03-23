@@ -1,18 +1,33 @@
 package pt.isel.ls.utils
 
-import userDataMem
 import AlreadyExistsException
+import pt.isel.ls.data.dataMem.IUserData
+import pt.isel.ls.data.dataMem.PadelDataMem
+import pt.isel.ls.webApi.model.USER
 import kotlin.test.*
 
 class UsersTest {
+
+    private fun userDataMem(): IUserData = PadelDataMem()
+
+    private fun getAllUsersFromData(data: IUserData): List<USER> {
+        return (data as PadelDataMem).let { it ->
+            val usersField = PadelDataMem::class.java.getDeclaredField("users")
+            usersField.isAccessible = true
+            @Suppress("UNCHECKED_CAST")
+            return usersField.get(it) as List<USER>
+        }
+    }
 
     @Test
     fun createUserSuccess() {
         val usersData = userDataMem()
 
-        val newUid = usersData.newUser("João Silva", "joao.silva@example.com")
+        val result = usersData.newUser("João Silva", "joao.silva@example.com")
+        val newUid = (result as List<*>)[1].toString().toInt()
 
-        val userCreated = usersData.users.find { it.uid == newUid }
+        val allUsers = getAllUsersFromData(usersData)
+        val userCreated = allUsers.find { it.uid == newUid }
 
         assertNotNull(userCreated, "O utilizador deveria ter sido criado.")
         assertEquals("João Silva", userCreated?.name, "O nome do utilizador está incorreto.")
@@ -23,10 +38,8 @@ class UsersTest {
     fun createUserFailure() {
         val usersData = userDataMem()
 
-        // Criar um usuário inicial
         usersData.newUser("Ana Souza", "ana.souza@example.com")
 
-        // Tentativa de criar outro usuário com o mesmo email deve falhar
         assertFailsWith<AlreadyExistsException> {
             usersData.newUser("Ana Souza", "ana.souza@example.com")
         }
@@ -35,20 +48,20 @@ class UsersTest {
     @Test
     fun getExistingUser() {
         val usersData = userDataMem()
-        val existingUser = usersData.users.first()
+        val existingUser = getAllUsersFromData(usersData).first()
 
         val userFound = usersData.getUser(existingUser.uid)
 
         assertNotNull(userFound, "O usuário deveria existir.")
         assertEquals(existingUser.uid, userFound?.uid, "O ID do utilizador não está correto.")
         assertEquals(existingUser.name, userFound?.name, "O nome do utilizador não está correto.")
-        assertEquals(existingUser.email, userFound?.email, "O email do uutilizador não está correto.")
+        assertEquals(existingUser.email, userFound?.email, "O email do utilizador não está correto.")
     }
 
     @Test
     fun getNonExistingUser() {
         val usersData = userDataMem()
-        val userFound = usersData.getUser(999) // ID que não existe
+        val userFound = usersData.getUser(999)
 
         assertNull(userFound, "O retorno deveria ser null para um utilizador inexistente.")
     }
@@ -57,12 +70,13 @@ class UsersTest {
     fun checkUniqueTokens() {
         val usersData = userDataMem()
 
-        val newUid1 = usersData.newUser("Lucas Mendes", "lucas.mendes@example.com")
-        val newUid2 = usersData.newUser("Sofia Lima", "sofia.lima@example.com")
-        val newUid3 = usersData.newUser("Carlos Ferreira", "carlos.ferreira@example.com")
+        usersData.newUser("Lucas Mendes", "lucas.mendes@example.com")
+        usersData.newUser("Sofia Lima", "sofia.lima@example.com")
+        usersData.newUser("Carlos Ferreira", "carlos.ferreira@example.com")
 
-        val tokens = usersData.users.map { it.token }.toSet()
+        val allUsers = getAllUsersFromData(usersData)
+        val tokens = allUsers.map { it.token }.toSet()
 
-        assertEquals(usersData.users.size, tokens.size, "Os tokens não são únicos!")
+        assertEquals(allUsers.size, tokens.size, "Os tokens não são únicos!")
     }
 }

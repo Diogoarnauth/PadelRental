@@ -1,12 +1,14 @@
 package pt.isel.ls.utils
 
-import AlreadyExistsException
-import clubDataMem
 import org.http4k.core.Response
 import org.http4k.core.Status
+import pt.isel.ls.data.dataMem.IClubData
+import pt.isel.ls.data.dataMem.PadelDataMem
 import kotlin.test.*
 
 class ClubsTest {
+
+    private fun clubDataMem(): IClubData = PadelDataMem()
 
     @Test
     fun createClubSuccess() {
