@@ -47,7 +47,7 @@ class UserWebApi(private val userService: UserService) {
             val newUser = userService.newUser(userReq.name,userReq.email)
             Response(OK)
                 .header("Content-Type", "application/json")
-                .body("Your user id is :${newUser}")
+                .body(Json.encodeToString(newUser))//"Your user id is :${newUser}"
         }catch (e: ServiceException) {
             Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
                 .header("content-type", "application/json")

@@ -58,7 +58,7 @@ class ClubWebApi(private val clubService: ClubService) {
             val newClub = clubService.newClub(clubName.name, clubName.owner)
             Response(OK)
                 .header("Content-Type", "application/json")
-                .body("Your club id is :${newClub}")
+                .body(Json.encodeToString(newClub))//"Your club id is :${newClub}"
         } catch (e: ServiceException) {
             Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
                 .header("content-type", "application/json")

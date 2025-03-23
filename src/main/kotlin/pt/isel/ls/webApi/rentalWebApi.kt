@@ -2,7 +2,6 @@ import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.toLocalDate
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import org.http4k.core.Method
 import org.http4k.core.Method.GET
@@ -70,7 +69,7 @@ class RentalWebApi(private val rentalService: RentalService) {
             val newRent = rentalService.newRental(rentalReq.user, rentalReq.cid,rentalReq.crid,rentalReq.date,rentalReq.duration)
             Response(OK)
                 .header("Content-Type", "application/json")
-                .body("Your rent was created :${newRent}")
+                .body(Json.encodeToString(newRent)) //"Your rent was created"
         }catch (e: ServiceException) {
             Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
                 .header("content-type", "application/json")
@@ -88,7 +87,7 @@ class RentalWebApi(private val rentalService: RentalService) {
             println("ListOfRents $ListOfRents")
             Response(OK)
                 .header("Content-Type", "application/json")
-                .body("List of Rents :${ListOfRents}")
+                .body(Json.encodeToString(ListOfRents))
         }
         catch(e: ServiceException) {
             Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)

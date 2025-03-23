@@ -12,38 +12,23 @@ import org.http4k.routing.routes
 import org.http4k.server.Jetty
 import org.http4k.server.asServer
 import org.slf4j.LoggerFactory
-import pt.isel.ls.data.dataMem.PadelDataMem
+import pt.isel.ls.data.dataMem.*
 
 private val logger = LoggerFactory.getLogger("pt.isel.ls.server.courtsServer")
 
 fun main() {
-/*
-    val userService = UserService(userDataMem())
-    val userWebApi = UserWebApi(userService)
-
-    val clubService = ClubService(clubDataMem(), userDataMem())
-    val clubWebApi = ClubWebApi(clubService)
-
-    val rentalService = RentalService(RentalDataMem(),userDataMem(), clubDataMem(), CourtsDataMem())
-    val rentalWebApi = RentalWebApi(rentalService)
-
-    val courtService = CourtsService(CourtsDataMem(), clubDataMem())
-    val courtsWebApi = CourtsWebApi(courtService)
-
- */
-
     val padelData = PadelDataMem()//Postgrees()
 
     val userService = UserService(padelData)
     val userWebApi = UserWebApi(userService)
 
-    val clubService = ClubService(padelData)
+    val clubService = ClubService(padelData as IClubData, padelData as IUserData)
     val clubWebApi = ClubWebApi(clubService)
 
-    val rentalService = RentalService(padelData)
+    val rentalService = RentalService(padelData as IRentalData, padelData as IUserData, padelData as IClubData, padelData as ICourtsData)
     val rentalWebApi = RentalWebApi(rentalService)
 
-    val courtService = CourtsService(padelData)
+    val courtService = CourtsService(padelData as ICourtsData, padelData as IClubData)
     val courtsWebApi = CourtsWebApi(courtService)
 
 

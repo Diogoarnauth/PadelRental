@@ -47,7 +47,7 @@ class CourtsWebApi(private val courtsService: CourtsService){
             val newCourt = courtsService.newCourt(courtReq.name, courtReq.cid)
             Response(OK)
                 .header("Content-Type", "application/json")
-                .body("The Court id is :${newCourt}")
+                .body(Json.encodeToString(newCourt))//"The Court id is :${newCourt}"
         }catch (e: ServiceException) {
             Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
                 .header("content-type", "application/json")
@@ -61,7 +61,7 @@ class CourtsWebApi(private val courtsService: CourtsService){
         return try {
             val courtOfTheClub =courtsService.getTheCourtsInAGivenClub(cid)
             Response(OK)
-                .body("The Courts are:${courtOfTheClub}")
+                .body(Json.encodeToString(courtOfTheClub))//"The Courts are:${courtOfTheClub}"
         } catch (e: ServiceException) {
             Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
                 .header("content-type", "application/json")
