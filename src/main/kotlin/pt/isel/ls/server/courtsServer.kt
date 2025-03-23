@@ -19,7 +19,7 @@ private val logger = LoggerFactory.getLogger("pt.isel.ls.server.courtsServer")
 fun main() {
     val padelData = PadelDataMem()//Postgrees()
 
-    val userService = UserService(padelData)
+    val userService = UserService(padelData as IUserData)
     val userWebApi = UserWebApi(userService)
 
     val clubService = ClubService(padelData as IClubData, padelData as IUserData)
