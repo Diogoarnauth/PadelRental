@@ -8,6 +8,7 @@ import pt.isel.ls.webApi.model.COURT
 import pt.isel.ls.webApi.model.RENTAL
 import pt.isel.ls.webApi.model.USER
 import java.util.*
+import java.util.regex.Pattern
 
 val users =
     mutableListOf(
@@ -60,6 +61,11 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
 
         return idAndToken
 
+    }
+
+    override fun validateEmail(email: String): Boolean {
+        val emailRegex = "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"
+        return Pattern.compile(emailRegex).matcher(email).matches()
     }
 
     override fun getClub(clubId: Int): CLUB? {
