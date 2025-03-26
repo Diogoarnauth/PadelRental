@@ -1,0 +1,70 @@
+openapi: 3.0.1
+info:
+  title: Padel Booking API
+  description: This is a simple API for managing clubs, courts, users, and padel court bookings.
+  contact:
+    email: A51661@alunos.isel.pt
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  version: 1.0.0
+servers:
+  - description: Localhost server for testing API
+    url: http://localhost:8080
+
+tags:
+  - name: Users
+    description: Endpoints for managing user-related operations such as registration and authentication
+  - name: Clubs
+    description: Endpoints for managing padel clubs
+  - name: Courts
+    description: Endpoints for managing padel courts within clubs
+  - name: Rentals
+    description: Endpoints for handling court bookings and rental scheduling
+paths:
+  #USERS
+  /users:
+    description: Resource that contains all users
+    post:
+      tags:
+      - Users
+      summary: Create a new User
+      description: Adds a user to the system
+      requestBody:
+        description: User to add
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewUser'
+        required: true
+      responses:
+        200:
+          description: User created
+          content:
+            application/json:
+              schema:
+                required:
+                  - token
+                type: object
+                properties:
+                  token:
+                    type: string
+                    format: uuid
+                    example: "c176eafd-25eb-45d3-a8cb-7218f3d63b3b"
+        400:
+
+components:
+  schemas:
+    NewUser:
+      type: object
+      required:
+      - name
+      - email
+      properties:
+        name:
+          type: string
+          example: "Carolina Coelho"
+        email:
+          type: string
+          format: email
+          example: "carolbrazete10@gmail.com"

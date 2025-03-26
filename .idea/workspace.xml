@@ -4,15 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="df89dff7-cec8-496f-9e42-5c49ec3339bf" name="Changes" comment="minimas alterações">
+    <list default="true" id="df89dff7-cec8-496f-9e42-5c49ec3339bf" name="Changes" comment="correção de erros e imports">
+      <change afterPath="$PROJECT_DIR$/src/main/resources/public/courts.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules/2425-2-LEIC41N-G06.main.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules/2425-2-LEIC41N-G06.main.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/data/dataMem/PadelDataMem.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/data/dataMem/PadelDataMem.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/errors/Exceptions.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/errors/Exceptions.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/services/clubServices.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/services/clubServices.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/services/courtsServices.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/services/courtsServices.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/services/rentalServices.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/services/rentalServices.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/kotlin/pt/isel/ls/utils/ClubsTest.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/kotlin/pt/isel/ls/utils/ClubsTest.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/kotlin/pt/isel/ls/utils/RentalTest.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/kotlin/pt/isel/ls/utils/RentalTest.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/server/courtsServer.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/server/courtsServer.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -43,7 +39,6 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="Kotlin Interface" />
-        <option value="Kotlin Class" />
         <option value="Kotlin File" />
       </list>
     </option>
@@ -78,132 +73,112 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "Gradle.Build 2425-2-LEIC41N-G06.executor": "Run",
-    "JUnit.ClubsTest.createClubFailureByExistingName.executor": "Run",
-    "JUnit.ClubsTest.createClubFailureByOwnerNotExisting.executor": "Run",
-    "JUnit.ClubsTest.createClubFailureByToken.executor": "Run",
-    "JUnit.ClubsTest.createClubSuccess.executor": "Run",
-    "JUnit.ClubsTest.executor": "Run",
-    "JUnit.RentalTest.getClubSuccess.executor": "Run",
-    "JUnit.UsersTest.createUserSuccess.executor": "Run",
-    "JUnit.UsersTest.executor": "Run",
-    "Kotlin.CourtsServerKt.executor": "Run",
-    "Kotlin.TESTESKt.executor": "Run",
-    "RunOnceActivity.OpenProjectViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "main",
-    "ignore.virus.scanning.warn.message": "true",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/LEIC2425/2_semestre/LS/fase0/2425-2-LEIC41N-G06",
-    "node.js.detected.package.eslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Project",
-    "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.0",
-    "settings.editor.selected.configurable": "preferences.pluginManager",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ASKED_SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;Gradle.Build 2425-2-LEIC41N-G06.executor&quot;: &quot;Run&quot;,
+    &quot;Kotlin.CourtsServerKt.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/LEIC2425/2_semestre/LS/fase0/2425-2-LEIC41N-G06&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\Giga\Documents\PadelLS\src\main\kotlin\pt\isel\ls\lixo" />
       <recent name="C:\LEIC2425\2_semestre\LS\fase0\2425-2-LEIC41N-G06\src\main\kotlin\pt\isel\ls\server" />
     </key>
   </component>
-  <component name="RunManager" selected="JUnit.RentalTest.getRentalFailure">
-    <configuration name="ClubsTest.createClubFailureByExistingName" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+  <component name="RunManager" selected="Kotlin.CourtsServerKt">
+    <configuration name="ExampleTest.testNegativeSum" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" value="" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value=":test" />
+            <option value="--tests" />
+            <option value="&quot;pt.isel.ls.ExampleTest.testNegativeSum&quot;" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>true</RunAsTest>
+      <method v="2" />
+    </configuration>
+    <configuration name="IntsTests" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" value="" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value=":test" />
+            <option value="--tests" />
+            <option value="&quot;pt.isel.ls.utils.IntsTests&quot;" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>true</RunAsTest>
+      <method v="2" />
+    </configuration>
+    <configuration name="ExampleTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="2425-2-LEIC41N-G06.test" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="pt.isel.ls.utils.*" />
+          <option name="PATTERN" value="pt.isel.ls.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
-      <option name="PACKAGE_NAME" value="pt.isel.ls.utils" />
-      <option name="MAIN_CLASS_NAME" value="pt.isel.ls.utils.ClubsTest" />
-      <option name="METHOD_NAME" value="createClubFailureByExistingName" />
-      <option name="TEST_OBJECT" value="method" />
+      <option name="PACKAGE_NAME" value="pt.isel.ls" />
+      <option name="MAIN_CLASS_NAME" value="pt.isel.ls.ExampleTest" />
+      <option name="TEST_OBJECT" value="class" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="ClubsTest.createClubFailureByOwnerNotExisting" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="2425-2-LEIC41N-G06.test" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="pt.isel.ls.utils.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="pt.isel.ls.utils" />
-      <option name="MAIN_CLASS_NAME" value="pt.isel.ls.utils.ClubsTest" />
-      <option name="METHOD_NAME" value="createClubFailureByOwnerNotExisting" />
-      <option name="TEST_OBJECT" value="method" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="ClubsTest.createClubFailureByToken" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="2425-2-LEIC41N-G06.test" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="pt.isel.ls.utils.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="pt.isel.ls.utils" />
-      <option name="MAIN_CLASS_NAME" value="pt.isel.ls.utils.ClubsTest" />
-      <option name="METHOD_NAME" value="createClubFailureByToken" />
-      <option name="TEST_OBJECT" value="method" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="RentalTest.getClubSuccess" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="2425-2-LEIC41N-G06.test" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="pt.isel.ls.utils.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="pt.isel.ls.utils" />
-      <option name="MAIN_CLASS_NAME" value="pt.isel.ls.utils.RentalTest" />
-      <option name="METHOD_NAME" value="getClubSuccess" />
-      <option name="TEST_OBJECT" value="method" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="RentalTest.getRentalFailure" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="2425-2-LEIC41N-G06.test" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="pt.isel.ls.utils.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="pt.isel.ls.utils" />
-      <option name="MAIN_CLASS_NAME" value="pt.isel.ls.utils.RentalTest" />
-      <option name="METHOD_NAME" value="getRentalFailure" />
-      <option name="TEST_OBJECT" value="method" />
+    <configuration name="CourtsServerKt" type="JetRunConfigurationType" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="pt.isel.ls.http.CourtsServerKt" />
+      <module name="2425-2-LEIC41N-G06.main" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="JUnit.RentalTest.getRentalFailure" />
-        <item itemvalue="JUnit.RentalTest.getClubSuccess" />
-        <item itemvalue="JUnit.ClubsTest.createClubFailureByOwnerNotExisting" />
-        <item itemvalue="JUnit.ClubsTest.createClubFailureByExistingName" />
-        <item itemvalue="JUnit.ClubsTest.createClubFailureByToken" />
+        <item itemvalue="Kotlin.CourtsServerKt" />
+        <item itemvalue="Gradle.IntsTests" />
+        <item itemvalue="Gradle.ExampleTest.testNegativeSum" />
+        <item itemvalue="JUnit.ExampleTest" />
       </list>
     </recent_temporary>
   </component>
@@ -361,15 +336,7 @@
       <option name="project" value="LOCAL" />
       <updated>1742670025367</updated>
     </task>
-    <task id="LOCAL-00019" summary="minimas alterações">
-      <option name="closed" value="true" />
-      <created>1743000480994</created>
-      <option name="number" value="00019" />
-      <option name="presentableId" value="LOCAL-00019" />
-      <option name="project" value="LOCAL" />
-      <updated>1743000480994</updated>
-    </task>
-    <option name="localTasksCounter" value="20" />
+    <option name="localTasksCounter" value="19" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -403,22 +370,6 @@
     <MESSAGE value="getRentalBydate no services" />
     <MESSAGE value="Implementação Interface e RentalwebApi" />
     <MESSAGE value="teste commit" />
-    <MESSAGE value="minimas alterações" />
-    <option name="LAST_COMMIT_MESSAGE" value="minimas alterações" />
-  </component>
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" type="kotlin-function">
-          <url>file://$PROJECT_DIR$/src/test/kotlin/pt/isel/ls/utils/UsersTest.kt</url>
-          <line>20</line>
-          <properties class="pt.isel.ls.utils.UsersTest" method="createUserSuccess">
-            <option name="EMULATED" value="true" />
-            <option name="WATCH_EXIT" value="false" />
-          </properties>
-          <option name="timeStamp" value="1" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
+    <option name="LAST_COMMIT_MESSAGE" value="teste commit" />
   </component>
 </project>
