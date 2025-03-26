@@ -12,9 +12,9 @@ import java.util.regex.Pattern
 
 val users =
     mutableListOf(
-        USER(1, UUID.randomUUID().toString(),"Carolina", "carolcoelho@gmail.com"),
-        USER(2, UUID.randomUUID().toString(),"Renata", "renatacastanheira@gmail.com"),
-        USER(3, UUID.randomUUID().toString(),"Diogo", "diogoleitao@gmail.com"),
+        USER(1, "51454620-c5f7-4a03-9661-b8c3a3af5afc","Carolina", "carolcoelho@gmail.com"),
+        USER(2, "282b0bdb-7e1a-469e-a024-c8ef4cdc3a1f","Renata", "renatacastanheira@gmail.com"),
+        USER(3, "5e0f835d-da06-4440-91b9-04a9fd0b40fe","Diogo", "diogoleitao@gmail.com"),
     )
 
 val clubs =

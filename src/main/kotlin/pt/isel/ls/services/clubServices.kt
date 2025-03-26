@@ -20,7 +20,7 @@ class ClubService(private val clubData: IClubData, private val usersData: IUserD
 
     fun newClub (name:String, owner:Int, token : String?):Any{
 
-        if(!usersData.validateToken(token)) throw TokenNotValid("Token Not Valid")
+        if(!usersData.validateToken(token)) throw TokenNotValidException("Token Not Valid")
 
         if (name.trim().isEmpty()) throw MissingParameterException("Missing club name") //mudei para esta exceção
 

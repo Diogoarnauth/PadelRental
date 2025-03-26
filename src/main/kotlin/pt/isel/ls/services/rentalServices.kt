@@ -20,7 +20,7 @@ class RentalService(private val rentalData: IRentalData,
     fun newRental(user :Int,cid : Int, crid : Int, date : LocalDateTime, duration : Int, token: String?): Any{
 
         //validações
-        if(!userData.validateToken(token)) throw TokenNotValid("Token Not Valid")
+        if(!userData.validateToken(token)) throw TokenNotValidException("Token Not Valid")
 
         if(duration <= 0 ) throw InvalidParameterException("User not Valid")
 
