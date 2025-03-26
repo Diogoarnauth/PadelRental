@@ -126,7 +126,7 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
     override fun newRental(user: Int, cid: Int, crid: Int, date: LocalDateTime, duration: Int): Int {
 
         // apenas verifica se já existe alguma rental para um dado campo de um certo clube áquela hora, sem interessar o user e a duration
-        if(rentals.find {it.cid == cid && it.crid == crid && it.date == date} != null) throw AlreadyExistsException(" Court ALready reserved")
+        if(rentals.find {it.cid == cid && it.crid == crid && it.date == date} != null) throw AlreadyExistsException("Court Already reserved")
 
 
         val rental = RENTAL(rentals.last().id +1, user ,cid, crid, date, duration)
