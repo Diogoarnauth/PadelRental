@@ -8,8 +8,6 @@ import kotlin.test.*
 
 class UsersTest {
 
-    private fun userDataMem(): IUserData = PadelDataMem()
-
     private fun getAllUsersFromData(data: IUserData): List<USER> {
         return (data as PadelDataMem).let { it ->
             val usersField = PadelDataMem::class.java.getDeclaredField("users")
@@ -21,7 +19,7 @@ class UsersTest {
 
     @Test
     fun createUserSuccess() {
-        val usersData = userDataMem()
+        val usersData = PadelDataMem() as IUserData
 
         val result = usersData.newUser("João Silva", "joao.silva@example.com")
         val newUid = (result as List<*>)[1].toString().toInt()
@@ -36,7 +34,7 @@ class UsersTest {
 
     @Test
     fun createUserFailure() {
-        val usersData = userDataMem()
+        val usersData = PadelDataMem() as IUserData
 
         usersData.newUser("Ana Souza", "ana.souza@example.com")
 
@@ -47,7 +45,7 @@ class UsersTest {
 
     @Test
     fun getExistingUser() {
-        val usersData = userDataMem()
+        val usersData = PadelDataMem() as IUserData
         val existingUser = getAllUsersFromData(usersData).first()
 
         val userFound = usersData.getUser(existingUser.uid)
@@ -60,7 +58,7 @@ class UsersTest {
 
     @Test
     fun getNonExistingUser() {
-        val usersData = userDataMem()
+        val usersData = PadelDataMem() as IUserData
         val userFound = usersData.getUser(999)
 
         assertNull(userFound, "O retorno deveria ser null para um utilizador inexistente.")
@@ -68,7 +66,7 @@ class UsersTest {
 
     @Test
     fun checkUniqueTokens() {
-        val usersData = userDataMem()
+        val usersData = PadelDataMem() as IUserData
 
         usersData.newUser("Lucas Mendes", "lucas.mendes@example.com")
         usersData.newUser("Sofia Lima", "sofia.lima@example.com")

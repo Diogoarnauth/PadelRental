@@ -30,6 +30,7 @@ class ClubsTest {
         clubsData.newClub("Macaquinhos", 5) // Nome já existente
 
         val response = clubsData.newClub("Macaquinhos", 6)
+        println("response ${response}")
 
         assertTrue(response is Response, "O retorno deveria ser um Response indicando erro")
         assertEquals(Status.BAD_REQUEST, response.status, "O status deveria ser BAD_REQUEST")
