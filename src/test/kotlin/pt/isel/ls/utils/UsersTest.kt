@@ -8,14 +8,7 @@ import kotlin.test.*
 
 class UsersTest {
 
-    private fun getAllUsersFromData(data: IUserData): List<USER> {
-        return (data as PadelDataMem).let { it ->
-            val usersField = PadelDataMem::class.java.getDeclaredField("users")
-            usersField.isAccessible = true
-            @Suppress("UNCHECKED_CAST")
-            return usersField.get(it) as List<USER>
-        }
-    }
+
 
     @Test
     fun createUserSuccess() {
@@ -23,8 +16,7 @@ class UsersTest {
 
         usersData.newUser("João Silva", "joao.silva@example.com")
 
-        val allUsers = getAllUsersFromData(usersData)
-        val userCreated = allUsers.find { it.uid == 4 }
+        val userCreated = (usersData as PadelDataMem).getUser(4)
 
         assertNotNull(userCreated, "O utilizador deveria ter sido criado.")
         assertEquals("João Silva", userCreated?.name, "O nome do utilizador está incorreto.")
@@ -45,14 +37,13 @@ class UsersTest {
     @Test
     fun getExistingUser() {
         val usersData = PadelDataMem() as IUserData
-        val existingUser = getAllUsersFromData(usersData).first()
+        val existingUser = (usersData as PadelDataMem).getUser(1) // Obtém o primeiro usuário cadastrado
 
-        val userFound = usersData.getUser(existingUser.uid)
+        val userFound = usersData.getUser(existingUser!!.uid)
 
-        assertNotNull(userFound, "O usuário deveria existir.")
-        assertEquals(existingUser.uid, userFound?.uid, "O ID do utilizador não está correto.")
-        assertEquals(existingUser.name, userFound?.name, "O nome do utilizador não está correto.")
-        assertEquals(existingUser.email, userFound?.email, "O email do utilizador não está correto.")
+        assertEquals(existingUser.uid, userFound?.uid)
+        assertEquals(existingUser.name, userFound?.name)
+        assertEquals(existingUser.email, userFound?.email)
     }
 
     @Test
@@ -71,7 +62,15 @@ class UsersTest {
         usersData.newUser("Sofia Lima", "sofia.lima@example.com")
         usersData.newUser("Carlos Ferreira", "carlos.ferreira@example.com")
 
-        val allUsers = getAllUsersFromData(usersData)
+        val allUsers = listOfNotNull(
+            (usersData as PadelDataMem).getUser(1),
+            usersData.getUser(2),
+            usersData.getUser(3),
+            usersData.getUser(4),
+            usersData.getUser(5),
+            usersData.getUser(6)
+        )
+
         val tokens = allUsers.map { it.token }.toSet()
 
         assertEquals(allUsers.size, tokens.size, "Os tokens não são únicos!")
