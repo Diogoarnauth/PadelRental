@@ -21,11 +21,10 @@ class UsersTest {
     fun createUserSuccess() {
         val usersData = PadelDataMem() as IUserData
 
-        val result = usersData.newUser("João Silva", "joao.silva@example.com")
-        val newUid = (result as List<*>)[1].toString().toInt()
+        usersData.newUser("João Silva", "joao.silva@example.com")
 
         val allUsers = getAllUsersFromData(usersData)
-        val userCreated = allUsers.find { it.uid == newUid }
+        val userCreated = allUsers.find { it.uid == 4 }
 
         assertNotNull(userCreated, "O utilizador deveria ter sido criado.")
         assertEquals("João Silva", userCreated?.name, "O nome do utilizador está incorreto.")

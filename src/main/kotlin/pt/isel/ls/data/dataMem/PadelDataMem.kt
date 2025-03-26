@@ -89,7 +89,10 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
         val club = CLUB(clubs.last().cid +1, name, owner)
 
         val searchClubs = clubs.filter {it.name == club.name}
+        val searchIfClubALreadyExists = courts.filter { it.name == name }
+
         if(searchClubs.isNotEmpty()) throw AlreadyExistsException("Club already exists")
+        if(searchIfClubALreadyExists.isNotEmpty()) throw AlreadyExistsException("Club already exists")
 
         clubs.add(club)
 

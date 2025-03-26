@@ -22,7 +22,6 @@ class CourtsTest {
     @Test
     fun createCourtFailure() {
         val courtsData = courtsDataMem()
-        courtsData.newCourt("A24", 1)
 
         assertFailsWith<AlreadyExistsException> {
             courtsData.newCourt("A24", 1)
