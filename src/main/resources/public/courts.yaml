@@ -361,7 +361,7 @@ paths:
           $ref: "#/components/responses/400InvalidParameter"
         404:
           $ref: "#/components/responses/404NotFound"
-  /rental/{cid}/{crid/{data}:
+  /rental/{cid}/{crid}/{data}:
     description: Resource that provides available hours for a court on a given date
     get:
       tags:
@@ -383,7 +383,7 @@ paths:
           schema:
             type: integer
             example: 2
-        - name: date
+        - name: data
           in: path
           required: true
           description: Date to check availability
