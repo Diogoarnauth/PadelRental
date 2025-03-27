@@ -45,7 +45,7 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
         return userSearched
     }
 
-    override fun newUser(name: String, email: String): Any { //
+    override fun newUser(name: String, email: String): List<String> { //
 
         val searchEmail = users.filter {it.email == email}
         if(searchEmail.isNotEmpty()){

@@ -10,9 +10,6 @@ import org.http4k.routing.bind
 import org.http4k.routing.path
 import org.http4k.routing.routes
 
-//falar com o stor sobre outra possibilidade
-@Serializable
-data class UserRequest(val name: String, val email: String) // Apenas os dados que vêm no b
 
 class UserWebApi(private val userService: UserService) {
 
@@ -28,7 +25,11 @@ class UserWebApi(private val userService: UserService) {
 
         return try {
             val user = userService.getUser(userId)
-            Response(OK).body(user.toString())
+            val userRes = Json.encodeToString<UserResponse>(toUserResponse(user.uid,user.name,user.email))
+
+            Response(OK)
+                .header("content-type", "application/json")
+                .body(userRes)
         } catch (e: ServiceException) {
             Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
                 .header("content-type", "application/json")
@@ -43,9 +44,12 @@ class UserWebApi(private val userService: UserService) {
         println(userReq)
         return try {
             val newUser = userService.newUser(userReq.name,userReq.email)
+
+            val userRes = Json.encodeToString<UserAuthentication>(toUserAuthentication(newUser[1].toInt(), newUser[0]))
+
             Response(OK)
                 .header("Content-Type", "application/json")
-                .body("Your user id is :${newUser}")
+                .body(userRes)
         }catch (e: ServiceException) {
             Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
                 .header("content-type", "application/json")
