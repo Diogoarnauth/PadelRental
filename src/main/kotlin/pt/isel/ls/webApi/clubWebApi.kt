@@ -10,9 +10,6 @@ import org.http4k.routing.bind
 import org.http4k.routing.path
 import org.http4k.routing.routes
 
-@Serializable
-data class ClubRequest(val name: String, val owner: Int )
-
 class ClubWebApi(private val clubService: ClubService) {
 
     val clubRoutes = routes(
@@ -28,7 +25,12 @@ class ClubWebApi(private val clubService: ClubService) {
 
         return try {
             val club = clubService.getClub(clubId)
-            Response(OK).body(club.toString())
+
+            val response = Json.encodeToString<ClubResponse>(toClubResponse(club))
+
+            Response(OK)
+                .header("content-type", "application/json")
+                .body(response)
         } catch (e: ServiceException) {
             Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
                 .header("content-type", "application/json")
@@ -40,7 +42,13 @@ class ClubWebApi(private val clubService: ClubService) {
         println("getClubsWAPI")
         return try {
             val clubs = clubService.getClubs()
-            Response(OK).body(clubs.toString())
+
+            val response = Json.encodeToString<List<ClubResponse>>(toClubsResponse(clubs))
+
+            Response(OK)
+                .header("content-type", "application/json")
+                .body(response)
+
         }catch (e:ServiceException){
             Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
                 .header("content-type", "application/json")
@@ -55,10 +63,13 @@ class ClubWebApi(private val clubService: ClubService) {
         val clubName = Json.decodeFromString<ClubRequest>(req.bodyString())
         println("clubName: ${clubName.name}")
         return try {
-            val newClub = clubService.newClub(clubName.name, token)
+            val cid = clubService.newClub(clubName.name, token)
+
+            val response = Json.encodeToString<NewClubResponse>(toNewClubResponse(cid))
             Response(OK)
                 .header("Content-Type", "application/json")
-                .body("Your club id is :${newClub}")
+                .body(response)
+
         } catch (e: ServiceException) {
             Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
                 .header("content-type", "application/json")

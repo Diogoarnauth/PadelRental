@@ -1,11 +1,12 @@
-import org.http4k.core.Response
-import org.http4k.core.Status.Companion.BAD_REQUEST
 import pt.isel.ls.data.dataMem.IClubData
 import pt.isel.ls.data.dataMem.ICourtsData
 import pt.isel.ls.data.dataMem.IUserData
 
+import pt.isel.ls.webApi.model.Court
+
 class CourtsService(private val courtsData: ICourtsData, private val clubData: IClubData, private val userData: IUserData){
-    fun getCourt(crid: Int?):Any{
+
+    fun getCourt(crid: Int?):Court{
         if(crid== null){
             throw MissingParameterException("Missing club identifier!")
         }
@@ -13,7 +14,7 @@ class CourtsService(private val courtsData: ICourtsData, private val clubData: I
         return newCourt
     }
 
-    fun newCourt(name: String, cid: Int, token : String?): Any{
+    fun newCourt(name: String, cid: Int, token : String?): Int{
 
         val club = clubData.getClub(cid) ?: throw NotFoundException("Club Not Found")
 
@@ -26,7 +27,7 @@ class CourtsService(private val courtsData: ICourtsData, private val clubData: I
 
     }
 
-    fun getTheCourtsInAGivenClub(cid:Int?): Any {
+    fun getTheCourtsInAGivenClub(cid:Int?): List<Court> {
         println("courtServices")
         if (cid == null) throw MissingParameterException("Missing or invalid club identifier")
 

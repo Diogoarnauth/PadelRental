@@ -1,14 +1,14 @@
 package pt.isel.ls.data.dataMem
 
-import pt.isel.ls.webApi.model.CLUB
+import pt.isel.ls.webApi.model.Club
 
 
 interface IClubData {
 
-    fun getClub(clubId: Int): CLUB?
+    fun getClub(clubId: Int): Club?
 
-    fun getAllClubs(): MutableList<CLUB>
+    fun getAllClubs(): MutableList<Club>
 
-    fun newClub(name: String, owner: Int ): Any
+    fun newClub(name: String, owner: Int ): Int
 
 }

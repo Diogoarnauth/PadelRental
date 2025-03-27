@@ -4,7 +4,7 @@ import MissingParameterException
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class COURT(val name: String, val cid: Int, val crid: Int){
+data class Court(val name: String, val cid: Int, val crid: Int){
 
     init{
        if(name.trim().isEmpty()) throw MissingParameterException("Name and club identifier are required")

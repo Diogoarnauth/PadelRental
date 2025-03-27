@@ -9,7 +9,7 @@ import kotlinx.datetime.toLocalDateTime
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class RENTAL(val id : Int,
+data class Rental(val id : Int,
                   val user: Int, //para a lista do user
                   val cid: Int, //club
                   val crid: Int, //court

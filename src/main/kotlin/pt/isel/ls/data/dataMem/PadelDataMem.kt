@@ -3,42 +3,39 @@ package pt.isel.ls.data.dataMem
 import AlreadyExistsException
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
-import pt.isel.ls.webApi.model.CLUB
-import pt.isel.ls.webApi.model.COURT
-import pt.isel.ls.webApi.model.RENTAL
-import pt.isel.ls.webApi.model.USER
+import pt.isel.ls.webApi.model.*
 import java.util.*
 import java.util.regex.Pattern
 
 val users =
     mutableListOf(
-        USER(1, "51454620-c5f7-4a03-9661-b8c3a3af5afc","Carolina", "carolcoelho@gmail.com"),
-        USER(2, "282b0bdb-7e1a-469e-a024-c8ef4cdc3a1f","Renata", "renatacastanheira@gmail.com"),
-        USER(3, "5e0f835d-da06-4440-91b9-04a9fd0b40fe","Diogo", "diogoleitao@gmail.com"),
+        User(1, "51454620-c5f7-4a03-9661-b8c3a3af5afc","Carolina", "carolcoelho@gmail.com"),
+        User(2, "282b0bdb-7e1a-469e-a024-c8ef4cdc3a1f","Renata", "renatacastanheira@gmail.com"),
+        User(3, "5e0f835d-da06-4440-91b9-04a9fd0b40fe","Diogo", "diogoleitao@gmail.com"),
     )
 
 val clubs =
-    mutableListOf<CLUB>(
-        CLUB(1, "Macaquinhos",1),
-        CLUB(2, "ClubeDosBenfiquistas",2),
-        CLUB(3, "PADDEL_IS_THE_BEST",3),
+    mutableListOf<Club>(
+        Club(1, "Macaquinhos",1),
+        Club(2, "ClubeDosBenfiquistas",2),
+        Club(3, "PADDEL_IS_THE_BEST",3),
     )
 
 var courts = mutableListOf(
-    COURT("A24", 1,1),
-    COURT("A90", 1,2)
+    Court("A24", 1,1),
+    Court("A90", 1,2)
 )
 
 val rentals =
     mutableListOf(
-        RENTAL(1, 1,1, 1, LocalDateTime(2025, 4, 12, 14, 0), 2),
-        RENTAL(2, 2,1, 1, LocalDateTime(2026, 3, 12, 14, 0), 2),
-        RENTAL(3, 1,1, 1, LocalDateTime(2026, 3, 12, 17, 0), 2),
+        Rental(1, 1,1, 1, LocalDateTime(2025, 4, 12, 14, 0), 2),
+        Rental(2, 2,1, 1, LocalDateTime(2026, 3, 12, 14, 0), 2),
+        Rental(3, 1,1, 1, LocalDateTime(2026, 3, 12, 17, 0), 2),
     )
 
 class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
 
-    override fun getUser(userId: Int): USER? {
+    override fun getUser(userId: Int): User? {
 
         val userSearched = users.find { it.uid == userId } // se ñ houver é null
 
@@ -53,7 +50,7 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
         }
 
         val token =  UUID.randomUUID().toString()
-        val user = USER(users.last().uid +1,token, name, email)
+        val user = User(users.last().uid +1,token, name, email)
 
         users.add(user)
 
@@ -63,25 +60,25 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
 
     }
 
-    override fun validateToken(token: String?): USER? {
+    override fun validateToken(token: String?): User? {
         return users.find {it.token == token}
 
     }
 
-    override fun getClub(clubId: Int): CLUB? {
+    override fun getClub(clubId: Int): Club? {
 
         val clubSearched = clubs.find { it.cid == clubId } // se ñ houver é null
         return clubSearched
 
     }
 
-    override fun getAllClubs(): MutableList<CLUB> {
+    override fun getAllClubs(): MutableList<Club> {
         return clubs
     }
 
-    override fun newClub(name: String, owner: Int): Any {
+    override fun newClub(name: String, owner: Int): Int {
 
-        val club = CLUB(clubs.last().cid +1, name, owner)
+        val club = Club(clubs.last().cid +1, name, owner)
 
         val searchClubs = clubs.filter {it.name == club.name}
         val searchIfClubALreadyExists = courts.filter { it.name == name }
@@ -100,21 +97,21 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
 
         if (searchForEqualCrid.isNotEmpty()) throw AlreadyExistsException("Court already exists")
 
-        courts.add(COURT(name,cid,courts.last().crid + 1))
+        courts.add(Court(name,cid,courts.last().crid + 1))
         return  courts.last().crid
     }
 
-    override fun getInfoOfACourt(crid: Int): COURT? {
+    override fun getInfoOfACourt(crid: Int): Court? {
         val court = courts.find { it.crid == crid }
         return court
     }
 
-    override fun getTheCourtsInAGivenClub(cid: Int): List<COURT>? {
+    override fun getTheCourtsInAGivenClub(cid: Int): List<Court>? {
         val courts = courts.filter { it.cid == cid }
         return courts
     }
 
-    override fun getRental(rentalId: Int): RENTAL? {
+    override fun getRental(rentalId: Int): Rental? {
         return rentals.find { it.id == rentalId } // se ñ houver é null
     }
 
@@ -135,12 +132,12 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
         } != null) throw AlreadyExistsException("Court Already reserved")
 
 
-        val rental = RENTAL(rentals.last().id +1, user ,cid, crid, date, duration)
+        val rental = Rental(rentals.last().id +1, user ,cid, crid, date, duration)
         rentals.add(rental)
         return rentals.last().id
     }
 
-    override fun getListOfRentalsByUser(userId: Int): List<RENTAL> {
+    override fun getListOfRentalsByUser(userId: Int): List<Rental> {
         return rentals.filter { it.user == userId }
     }
 
@@ -153,7 +150,7 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
         return allHours.filterNot { it in nonAvailableHours }
     }
 
-    override fun getRentalsByDate(cid: Int, crid: Int, date: LocalDate?): List<RENTAL> {
+    override fun getRentalsByDate(cid: Int, crid: Int, date: LocalDate?): List<Rental> {
         if (date != null) return rentals.filter {it.cid == cid && it.crid == crid && it.date.dayOfMonth == date.dayOfMonth && it.date.monthNumber == date.monthNumber && it.date.year == date.year }
         return rentals.filter {it.cid == cid && it.crid == crid }
     }

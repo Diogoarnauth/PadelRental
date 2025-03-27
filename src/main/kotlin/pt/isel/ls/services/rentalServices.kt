@@ -3,7 +3,7 @@ import pt.isel.ls.data.dataMem.IClubData
 import pt.isel.ls.data.dataMem.ICourtsData
 import pt.isel.ls.data.dataMem.IRentalData
 import pt.isel.ls.data.dataMem.IUserData
-import pt.isel.ls.webApi.model.RENTAL
+import pt.isel.ls.webApi.model.Rental
 import java.util.Calendar
 
 class RentalService(private val rentalData: IRentalData,
@@ -12,12 +12,12 @@ class RentalService(private val rentalData: IRentalData,
                     private val courtsData: ICourtsData
 ){
 
-    fun getRental(rentalId: Int): RENTAL{
+    fun getRental(rentalId: Int): Rental{
         val rental = rentalData.getRental(rentalId) ?: throw NotFoundException("Rental Not Found")
         return rental
     }
 
-    fun newRental(cid : Int, crid : Int, date : LocalDateTime, duration : Int, token: String?): Any{
+    fun newRental(cid : Int, crid : Int, date : LocalDateTime, duration : Int, token: String?): Int{
 
         //validações
         val user = userData.validateToken(token) ?: throw TokenNotValidException("Token Not Valid")
@@ -28,12 +28,12 @@ class RentalService(private val rentalData: IRentalData,
 
         clubData.getClub(cid) ?: throw InvalidParameterException("Club not Valid")
 
-            val newRental = rentalData.newRental(user.uid, cid, crid, date, duration)
-            return newRental
+            val rentalId = rentalData.newRental(user.uid, cid, crid, date, duration)
+            return rentalId
 
     }
 
-    fun getListOfRentalsByUser(userId: Int): List<RENTAL>{
+    fun getListOfRentalsByUser(userId: Int): List<Rental>{
 
         userData.getUser(userId) ?: throw InvalidParameterException("User not Valid")
 
@@ -50,7 +50,7 @@ class RentalService(private val rentalData: IRentalData,
 
     }
 
-    fun getRentalsByDate(cid: Int, crid: Int, date: LocalDate?) : List<RENTAL> { // perguntar ao professor a questão do uri
+    fun getRentalsByDate(cid: Int, crid: Int, date: LocalDate?) : List<Rental> { // perguntar ao professor a questão do uri
 
         courtsData.getInfoOfACourt(crid) ?: throw InvalidParameterException("Court not Valid")
 

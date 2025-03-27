@@ -1,0 +1,49 @@
+@tokenUser1 = 51454620-c5f7-4a03-9661-b8c3a3af5afc
+@token = {{tokenUser1}}
+
+###users tests
+GET http://localhost:8080/user/4
+
+###
+POST http://localhost:8080/users
+Content-Type: application/json
+
+{
+  "name": "João G",
+  "email": "joao.silvaexample@gmail.com"
+}
+
+
+###clubs tests
+GET http://localhost:8080/club/4
+
+GET http://localhost:8080/clubs
+
+###
+POST http://localhost:8080/clubs
+Authorization: Basic {{token}} 
+Content-Type: application/json
+
+{
+    "name": "PADLE CLUB",
+    "owner": 1
+}
+
+
+###courts tests
+GET http://localhost:8080/courts/2
+
+###
+POST http://localhost:8080/courts
+Authorization: Basic {{token}} 
+Content-Type: application/json
+
+
+{
+  "name": "A 56 ",
+  "cid": 1
+}
+
+
+###Rentals tests
+GET http://localhost:8080/rental/list/1

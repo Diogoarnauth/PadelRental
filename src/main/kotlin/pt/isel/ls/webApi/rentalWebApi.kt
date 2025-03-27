@@ -14,15 +14,6 @@ import org.http4k.routing.path
 import org.http4k.routing.routes
 import java.time.format.DateTimeParseException
 
-@Serializable
-data class NewRentalRequest(
-    val user: Int,
-    val cid: Int,
-    val crid: Int,
-    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")  // Formato esperado
-    val date: LocalDateTime,
-    val duration: Int
-)
 
 annotation class JsonFormat(val pattern: String)
 
@@ -46,7 +37,13 @@ class RentalWebApi(private val rentalService: RentalService) {
 
         return try {
             val rental = rentalService.getRental(rentalId)
-            Response(OK).body(rental.toString())
+
+            val response = Json.encodeToString<RentalResponse>(toRentalResponse(rental))
+
+            Response(OK)
+                .header("content-type", "application/json")
+                .body(response)
+
         } catch (e: ServiceException) {
             Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
                 .header("content-type", "application/json")
@@ -63,9 +60,13 @@ class RentalWebApi(private val rentalService: RentalService) {
 
         return try {
             val newRent = rentalService.newRental(rentalReq.cid,rentalReq.crid,rentalReq.date,rentalReq.duration, token)
+
+            val response = Json.encodeToString<NewRentalResponse>(toNewRentalResponse(newRent))
+
             Response(OK)
                 .header("Content-Type", "application/json")
-                .body("Your rent was created $newRent")
+                .body(response)
+
         }catch (e: ServiceException) {
             Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
                 .header("content-type", "application/json")
@@ -79,11 +80,15 @@ class RentalWebApi(private val rentalService: RentalService) {
         val userId = req.path("userId")?.toIntOrNull() ?: return Response(BAD_REQUEST).body("Missing or invalid rental ID")
 
         return try {
-            val ListOfRents = rentalService.getListOfRentalsByUser(userId)
-            println("ListOfRents $ListOfRents")
+
+            val listOfRents = rentalService.getListOfRentalsByUser(userId)
+
+            val response = Json.encodeToString<List<RentalResponse>>(toRentalsResponse(listOfRents))
+
+            println("ListOfRents $listOfRents")
             Response(OK)
                 .header("Content-Type", "application/json")
-                .body("This are the rents: $ListOfRents")
+                .body(response)
         }
         catch(e: ServiceException) {
             Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
@@ -112,10 +117,14 @@ class RentalWebApi(private val rentalService: RentalService) {
         }
 
         return try {
-            val RentalsByDate = rentalService.getRentalsByDate(cid, crid, date)
+
+            val rentalsByDate = rentalService.getRentalsByDate(cid, crid, date)
+
+            val response = Json.encodeToString<List<RentalResponse>>(toRentalsResponse(rentalsByDate))
+
             Response(OK)
                 .header("Content-Type", "application/json")
-                .body("List of Rents By Date :${RentalsByDate}")
+                .body(response)
 
         }catch(e: ServiceException){
 
@@ -149,9 +158,12 @@ class RentalWebApi(private val rentalService: RentalService) {
 
         return try {
             val availableHours = rentalService.getAvailableHours(cid, crid, date)
+
+            val response = Json.encodeToString<List<AvailableHourResponse>>(toAvailableHoursResponse(availableHours))
+
             Response(OK)
                 .header("Content-Type", "application/json")
-                .body("List of Rents By Date :${availableHours}")
+                .body(response)
 
         }catch(e: ServiceException){
 

@@ -1,14 +1,8 @@
-import kotlinx.serialization.json.Json
-import org.http4k.core.Request
-import org.http4k.core.Response
-import org.http4k.core.Status.Companion.BAD_REQUEST
-import org.http4k.core.Status.Companion.OK
 import pt.isel.ls.data.dataMem.IUserData
-import pt.isel.ls.data.dataMem.PadelDataMem
-import pt.isel.ls.webApi.model.USER
+import pt.isel.ls.webApi.model.User
 
 class UserService(private val userData: IUserData){
-    fun getUser(userId: Int?): USER {
+    fun getUser(userId: Int?): User {
         if (userId == null) throw MissingParameterException("Missing or invalid club ID")
 
         val user = userData.getUser(userId) ?: throw NotFoundException("User Not Found")

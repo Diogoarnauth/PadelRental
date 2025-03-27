@@ -10,9 +10,6 @@ import org.http4k.routing.bind
 import org.http4k.routing.path
 import org.http4k.routing.routes
 
-@Serializable
-data class CourtRequest(val name: String, val cid: Int) // Apenas os dados que vêm no b
-
 class CourtsWebApi(private val courtsService: CourtsService){
 
     val courtsRoutes =
@@ -25,14 +22,24 @@ class CourtsWebApi(private val courtsService: CourtsService){
 
     fun getCourt(req: Request): Response {
         println("getCourts")
+
         val crid = req.path("crid")?.toInt()
+
         return try {
             val court =courtsService.getCourt(crid)
-                Response(OK).body(court.toString())
+
+            val response = Json.encodeToString<CourtResponse>(toCourtResponse(court))
+
+                Response(OK)
+                    .header("content-type", "application/json")
+                    .body(response)
+
         }catch (e: ServiceException) {
+
             Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
                 .header("content-type", "application/json")
                 .body(Json.encodeToString(e.toErrorMessage()))
+
         }
     }
 
@@ -43,10 +50,14 @@ class CourtsWebApi(private val courtsService: CourtsService){
         val courtReq = Json.decodeFromString<CourtRequest>(req.bodyString())
         println(courtReq)
         return try {
-            val newCourt = courtsService.newCourt(courtReq.name, courtReq.cid, token)
+            val newCourtCrid = courtsService.newCourt(courtReq.name, courtReq.cid, token)
+
+            val response = Json.encodeToString<NewCourtResponse>(toNewCourtResponse(newCourtCrid))
+
             Response(OK)
                 .header("Content-Type", "application/json")
-                .body("The Court id is :${newCourt}")
+                .body(response)
+
         }catch (e: ServiceException) {
             Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
                 .header("content-type", "application/json")
@@ -58,9 +69,14 @@ class CourtsWebApi(private val courtsService: CourtsService){
         println("getTheCourtsInAGivenClub")
         val cid = req.path("cid")?.toInt()
         return try {
-            val courtOfTheClub =courtsService.getTheCourtsInAGivenClub(cid)
+            val courtsOfTheClub =courtsService.getTheCourtsInAGivenClub(cid)
+
+            val response = Json.encodeToString<List<CourtResponse>>(toCourtsResponse(courtsOfTheClub))
+
             Response(OK)
-                .body("The Courts are:${courtOfTheClub}")
+                .header("content-type", "application/json")
+                .body(response)
+
         } catch (e: ServiceException) {
             Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
                 .header("content-type", "application/json")
