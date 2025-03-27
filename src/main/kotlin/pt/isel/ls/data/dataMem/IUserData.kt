@@ -2,7 +2,6 @@ package pt.isel.ls.data.dataMem
 
 
 import pt.isel.ls.webApi.model.USER
-import java.util.*
 
 interface IUserData {
 

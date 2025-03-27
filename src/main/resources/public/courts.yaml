@@ -181,6 +181,8 @@ paths:
                     example: 3
         400:
           $ref: "#/components/responses/400AlreadyExists"
+        401:
+          $ref: "#/components/responses/401Unauthorized"
   /courts/{crid}:
     description: Resource that contains information of a Court
     get:
@@ -235,6 +237,7 @@ paths:
           $ref: "#/components/responses/400InvalidParameter"
         404:
           $ref: "#/components/responses/404NotFound"
+  #RENTALS
   /rental:
     description: Resource that creates a new rental
     post:
@@ -598,6 +601,18 @@ components:
         description:
           type: string
           example: "User with id 1 not found"
+    Unauthorized:
+      type: object
+      properties:
+        status:
+          type: integer
+          example: 401
+        name:
+          type: string
+          example: "Unauthorized"
+        message:
+          type: string
+          example: "Authentication token is missing or invalid."
     InternalServerError:
       type: object
       properties:
@@ -640,6 +655,12 @@ components:
           schema:
             oneOf:
               - $ref: "#/components/schemas/NotFound"
+    401Unauthorized:
+      description: Unauthorized access – authentication failed or not provided
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Unauthorized"
     500InternalServerError:
       description: "Internal server error"
       content:

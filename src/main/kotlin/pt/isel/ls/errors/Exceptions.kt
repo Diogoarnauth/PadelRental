@@ -28,6 +28,6 @@ class AlreadyExistsException(message: String) : ServiceException(Status.BAD_REQU
 
 class TokenNotValidException(message: String): ServiceException(Status.BAD_REQUEST.code, "Invalid Token", message)
 
-class Unauthorized(message: String): ServiceException(Status.UNAUTHORIZED.code, "Invalid Token", message)
+class UnauthorizedException(message: String): ServiceException(Status.UNAUTHORIZED.code, "Invalid Token", message)
 
-class InternalServerError(message: String): ServiceException(Status.INTERNAL_SERVER_ERROR.code, "Internal Server Error", message)
+class InternalServerErrorException(message: String): ServiceException(Status.INTERNAL_SERVER_ERROR.code, "Internal Server Error", message)

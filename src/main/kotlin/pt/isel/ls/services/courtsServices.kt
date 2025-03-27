@@ -19,7 +19,7 @@ class CourtsService(private val courtsData: ICourtsData, private val clubData: I
 
         val userOfThatToken = userData.validateToken(token) ?: throw TokenNotValidException("Token Not Valid")
 
-        if(userOfThatToken.uid != club.owner) throw  Unauthorized("You are not the owner")
+        if(userOfThatToken.uid != club.owner) throw  UnauthorizedException("You are not the owner")
 
             val crid = courtsData.newCourt(name, cid)
             return crid
