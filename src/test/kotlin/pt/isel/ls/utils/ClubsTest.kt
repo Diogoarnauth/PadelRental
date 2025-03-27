@@ -1,68 +1,85 @@
 package pt.isel.ls.utils
 
-import org.http4k.core.Response
-import org.http4k.core.Status
-import pt.isel.ls.data.dataMem.IClubData
-import pt.isel.ls.data.dataMem.PadelDataMem
-import kotlin.test.*
+import AlreadyExistsException
+import ClubService
+import MissingParameterException
+import NotFoundException
+import TokenNotValidException
+import org.junit.Test
+import pt.isel.ls.data.dataMem.*
+import pt.isel.ls.webApi.model.CLUB
+import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 
-class ClubsTest {
+class ClubTest {
 
-    private fun clubDataMem(): IClubData = PadelDataMem()
-
-    @Test
-    fun createClubSuccess() {
-        val clubsData = clubDataMem()
-        val newClubId = clubsData.newClub("NewClub", 4)
-
-        assertTrue(newClubId is Int, "O ID retornado deveria ser um número inteiro")
-
-        val clubCreated = clubsData.getClub(newClubId as Int)
-        assertNotNull(clubCreated, "O clube devia ter sido criado")
-        assertEquals("NewClub", clubCreated.name)
-        assertEquals(4, clubCreated.owner)
-    }
-
-    @Test
-    fun createClubFailure() {
-        val clubsData = clubDataMem()
-
-        clubsData.newClub("Macaquinhos", 5) // Nome já existente
-
-        val response = clubsData.newClub("Macaquinhos", 6)
-        println("response ${response}")
-
-        assertTrue(response is Response, "O retorno deveria ser um Response indicando erro")
-        assertEquals(Status.BAD_REQUEST, response.status, "O status deveria ser BAD_REQUEST")
-    }
+    private val clubData = PadelDataMem() as IClubData
+    private val usersData = PadelDataMem() as IUserData
+    private val clubService = ClubService(clubData, usersData)
 
     @Test
     fun getClubSuccess() {
-        val clubsData = clubDataMem()
-        val club = clubsData.getClub(2)
+        val club = clubService.getClub(1)
+        println("club $club")
 
-        assertNotNull(club, "O clube deveria existir")
-        assertEquals("ClubeDosBenfiquistas", club?.name)
-        assertEquals(2, club?.owner)
+        assert(club is CLUB)
+        assertEquals(club, CLUB(1, "Macaquinhos", 1))
+
     }
 
     @Test
-    fun getClubFailure() {
-        val clubsData = clubDataMem()
-        val club = clubsData.getClub(99) // ID que não existe
+    fun getClubFailureByInvalidId() {
+        val exception = assertFailsWith<NotFoundException> {
+            clubService.getClub(14)
+        }
+        assertEquals("Club Not Found", exception.message)
+    }
 
-        assertNull(club, "O retorno deveria ser null para um clube inexistente")
+
+    @Test
+    fun getClubFailureByNullId() {
+        val exception = assertFailsWith<MissingParameterException> {
+            clubService.getClub(null)
+        }
+        assertEquals("Missing or invalid club ID", exception.message)
     }
 
     @Test
-    fun getAllClubs() {
-        val clubsData = clubDataMem()
-        val clubs = clubsData.getAllClubs()
-
-        assertEquals(3, clubs.size, "Inicialmente deveria haver 3 clubes")
-
-        clubsData.newClub("NovoClube", 10)
-        assertEquals(4, clubsData.getAllClubs().size, "Agora deveria haver 4 clubes")
+    fun getAllClubsSuccess() {
+        val clubs = clubService.getClubs()
+        assert(clubs is List<*>)
+        assert((clubs as List<*>).isNotEmpty())
     }
 
+    @Test
+    fun newClubSuccess() {
+        val club= clubService.newClub("New Padel Club","51454620-c5f7-4a03-9661-b8c3a3af5afc")
+
+        assert(club is Int)
+        assertEquals(clubs.last().cid, club)
+    }
+
+    @Test
+    fun newClubFailureByInvalidToken() {
+        val exception = assertFailsWith<TokenNotValidException> {
+            clubService.newClub("Invalid Token Club","invalid-token")
+        }
+        assertEquals("Token Not Valid", exception.message)
+    }
+
+    @Test
+    fun newClubFailureByEmptyName() {
+        val exception = assertFailsWith<MissingParameterException> {
+            clubService.newClub("", "51454620-c5f7-4a03-9661-b8c3a3af5afc")
+        }
+        assertEquals("Missing club name", exception.message)
+    }
+
+    @Test
+    fun newClubFailureByNameAlreadyExists() {
+        val exception = assertFailsWith<AlreadyExistsException> {
+            clubService.newClub("Macaquinhos", "51454620-c5f7-4a03-9661-b8c3a3af5afc")
+        }
+        assertEquals("Club already exists", exception.message)
+    }
 }
