@@ -1,5 +1,5 @@
 import kotlinx.serialization.Serializable
-import pt.isel.ls.webApi.model.COURT
+import pt.isel.ls.webApi.model.Court
 
 @Serializable
 data class CourtRequest(val name: String, val cid: Int) // Apenas os dados que vêm no b
@@ -10,7 +10,7 @@ data class CourtResponse(val crid: Int, val name: String, val cid:Int) //apenas 
 @Serializable
 data class NewCourtResponse(val crid: Int) // apenas para os posts
 
-fun toCourtResponse(court: COURT) = CourtResponse(
+fun toCourtResponse(court: Court) = CourtResponse(
     court.crid,court.name,court.cid
 )
 
@@ -18,6 +18,6 @@ fun toNewCourtResponse(crid: Int) = NewCourtResponse(
     crid
 )
 
-fun toCourtsResponse (courts: List<COURT>): List<CourtResponse> {
+fun toCourtsResponse (courts: List<Court>): List<CourtResponse> {
     return courts.map { toCourtResponse(it) }
 }
