@@ -62,7 +62,7 @@ class RentalWebApi(private val rentalService: RentalService) {
         println(rentalReq)
 
         return try {
-            val newRent = rentalService.newRental(rentalReq.user, rentalReq.cid,rentalReq.crid,rentalReq.date,rentalReq.duration, token)
+            val newRent = rentalService.newRental(rentalReq.cid,rentalReq.crid,rentalReq.date,rentalReq.duration, token)
             Response(OK)
                 .header("Content-Type", "application/json")
                 .body("Your rent was created $newRent")

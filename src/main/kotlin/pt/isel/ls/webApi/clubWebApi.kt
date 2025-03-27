@@ -55,7 +55,7 @@ class ClubWebApi(private val clubService: ClubService) {
         val clubName = Json.decodeFromString<ClubRequest>(req.bodyString())
         println("clubName: ${clubName.name}")
         return try {
-            val newClub = clubService.newClub(clubName.name, clubName.owner, token)
+            val newClub = clubService.newClub(clubName.name, token)
             Response(OK)
                 .header("Content-Type", "application/json")
                 .body("Your club id is :${newClub}")

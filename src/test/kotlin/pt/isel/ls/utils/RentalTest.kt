@@ -47,7 +47,6 @@ class RentalTest {
         val rental = rentalServices.newRental(
             1,
             1,
-            1,
             LocalDateTime(2029, 3, 27, 2, 16, 20),
             2,
             "51454620-c5f7-4a03-9661-b8c3a3af5afc"
@@ -63,7 +62,6 @@ class RentalTest {
 
         val exception = assertFailsWith<AlreadyExistsException> {
             rentalServices.newRental(
-                1,
                 1,
                 1,
                 LocalDateTime(2025, 4, 12, 15, 0),
@@ -84,7 +82,6 @@ class RentalTest {
             rentalServices.newRental(
                 1,
                 1,
-                1,
                 LocalDateTime(2025, 4, 12, 13, 0),
                 2,
                 "51454620-c5f7-4a03-9661-b8c3a3af5afc"
@@ -102,7 +99,6 @@ class RentalTest {
             rentalServices.newRental(
                 1,
                 1,
-                1,
                 LocalDateTime(2025, 4, 12, 13, 0),
                 5,
                 "51454620-c5f7-4a03-9661-b8c3a3af5afc"
@@ -116,7 +112,7 @@ class RentalTest {
     fun newRentalFailureByInvalidToken() {
 
         val exception = assertFailsWith<TokenNotValidException> {
-            rentalServices.newRental(1, 1, 1, LocalDateTime(2025, 3, 12, 14, 0), 2, "Invalid Token")
+            rentalServices.newRental(1, 1, LocalDateTime(2025, 3, 12, 14, 0), 2, "Invalid Token")
         }
         assertEquals("Token Not Valid", exception.message)
 
@@ -129,7 +125,6 @@ class RentalTest {
             rentalServices.newRental(
                 1,
                 1,
-                1,
                 LocalDateTime(2025, 5, 12, 14, 0),
                 -10,
                 "51454620-c5f7-4a03-9661-b8c3a3af5afc"
@@ -140,28 +135,10 @@ class RentalTest {
     }
 
     @Test
-    fun newRentalFailureByInvalidUserId() {
-
-        val exception = assertFailsWith<InvalidParameterException> {
-            rentalServices.newRental(
-                10,
-                1,
-                1,
-                LocalDateTime(2025, 3, 12, 14, 0),
-                1,
-                "51454620-c5f7-4a03-9661-b8c3a3af5afc"
-            )
-        }
-        assertEquals("User not Valid", exception.message)
-
-    }
-
-    @Test
     fun newRentalFailureByInvalidCourt() {
 
         val exception = assertFailsWith<InvalidParameterException> {
             rentalServices.newRental(
-                1,
                 1,
                 10,
                 LocalDateTime(2025, 3, 12, 14, 0),
@@ -178,7 +155,6 @@ class RentalTest {
 
         val exception = assertFailsWith<InvalidParameterException> {
             rentalServices.newRental(
-                1,
                 10,
                 1,
                 LocalDateTime(2025, 3, 12, 14, 0),
@@ -195,7 +171,6 @@ class RentalTest {
 
         val exception = assertFailsWith<InvalidParameterException> {
             rentalServices.newRental(
-                1,
                 1,
                 1,
                 LocalDateTime(2022, 3, 12, 14, 0),
