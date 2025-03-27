@@ -27,7 +27,7 @@ paths:
     description: Resource that contains all users
     post:
       tags:
-      - Users
+        - Users
       summary: Create a new User
       description: Adds a user to the system
       requestBody:
@@ -52,14 +52,386 @@ paths:
                     format: uuid
                     example: "c176eafd-25eb-45d3-a8cb-7218f3d63b3b"
         400:
-
+          $ref: "#/components/responses/400InvalidParameter"
+  /user/{id}:
+    description: Resource that contains information of a User
+    get:
+      tags:
+        - Users
+      summary: List a information of a User
+      description: Get the information of a User
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID of the user
+          schema:
+            type: integer
+            example: 1
+      responses:
+        200:
+          description: User found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        400:
+          $ref: "#/components/responses/400InvalidParameter"
+        404:
+          $ref: "#/components/responses/404NotFound"
+  #CLUBS
+  /clubs:
+    description: Resource that contains all clubs
+    post:
+      tags:
+        - Clubs
+      summary: Create a new Club
+      description: Adds a new club to the system
+      requestBody:
+        description: Club to add
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewClub'
+        required: true
+      responses:
+        200:
+          description: Club successfully created
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - cid
+                properties:
+                  cid:
+                    type: integer
+                    example: 4
+        400:
+          $ref: "#/components/responses/400AlreadyExists"
+    get:
+      tags:
+        - Clubs
+      summary: List all clubs
+      description: Returns all registered padel clubs
+      responses:
+        200:
+          description: List of all clubs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Club"
+        404:
+          $ref: "#/components/responses/404NotFound"
+  /club/{id}:
+    description: Resource that contains information of a Club
+    get:
+      tags:
+        - Clubs
+      summary: Get information of a specific Club
+      description: Returns the details of a club by its ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID of the club
+          schema:
+            type: integer
+            example: 1
+      responses:
+        200:
+          description: Club found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Club'
+        400:
+          $ref: "#/components/responses/400InvalidParameter"
+        404:
+          $ref: "#/components/responses/404NotFound"
+  #COURTS
+  /courts:
+    description: Resource that allows creating a new court
+    post:
+      tags:
+        - Courts
+      summary: Create a new Court
+      description: Adds a court to a club
+      requestBody:
+        description: Court to add
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewCourt'
+      responses:
+        200:
+          description: Court created
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - crid
+                properties:
+                  crid:
+                    type: integer
+                    example: 3
+        400:
+          $ref: "#/components/responses/400AlreadyExists"
+  /courts/{crid}:
+    description: Resource that contains information of a Court
+    get:
+      tags:
+        - Courts
+      summary: Get information of a specific Court
+      description: Returns the details of a court by its ID
+      parameters:
+        - name: crid
+          in: path
+          required: true
+          description: ID of the court
+          schema:
+            type: integer
+            example: 2
+      responses:
+        200:
+          description: Court found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Court'
+        400:
+          $ref: "#/components/responses/400InvalidParameter"
+        404:
+          $ref: "#/components/responses/404NotFound"
+  /courts/club/{cid}:
+    description: Resource that contains all courts for a specific club
+    get:
+      tags:
+        - Courts
+      summary: Get all courts in a specific club
+      description: Returns the list of courts for a given club by its ID
+      parameters:
+        - name: cid
+          in: path
+          required: true
+          description: ID of the club
+          schema:
+            type: integer
+            example: 1
+      responses:
+        200:
+          description: List of courts found
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Court'
+        400:
+          $ref: "#/components/responses/400InvalidParameter"
+        404:
+          $ref: "#/components/responses/404NotFound"
+  /rental:
+    description: Resource that creates a new rental
+    post:
+      tags:
+        - Rentals
+      summary: Create a new rental
+      description: Books a court for a user at a specific time and duration
+      requestBody:
+        description: Rental to create
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewRental'
+      responses:
+        200:
+          description: Rental created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - id
+                properties:
+                  id:
+                    type: integer
+                    example: 4
+        400:
+          $ref: "#/components/responses/400AlreadyExists"
+  /rental/{id}:
+    description: Resource that retrieves information about a specific rental
+    get:
+      tags:
+        - Rentals
+      summary: Get rental by ID
+      description: Returns details of a rental given its ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID of the rental
+          schema:
+            type: integer
+            example: 1
+      responses:
+        200:
+          description: Rental found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Rental'
+        400:
+          $ref: "#/components/responses/400InvalidParameter"
+        404:
+          $ref: "#/components/responses/404NotFound"
+  /rental/list/{userId}:
+    description: Resource that lists all rentals by a specific user
+    get:
+      tags:
+        - Rentals
+      summary: Get all rentals for a user
+      description: Returns a list of all rentals made by a user
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          description: ID of the user
+          schema:
+            type: integer
+            example: 1
+      responses:
+        200:
+          description: List of rentals found
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Rental'
+        400:
+          $ref: "#/components/responses/400InvalidParameter"
+        404:
+          $ref: "#/components/responses/404NotFound"
+  /rental/{cid}/{crid}:
+    description: Resource that lists all rentals for a specific court in a specific club, optionally filtered by date
+    get:
+      tags:
+        - Rentals
+      summary: Get rentals by court and club, optionally by date
+      description: Returns all rentals for a given court in a club. Optionally filter by date using the query parameter.
+      parameters:
+        - name: cid
+          in: path
+          required: true
+          description: Club ID
+          schema:
+            type: integer
+            example: 1
+        - name: crid
+          in: path
+          required: true
+          description: Court ID
+          schema:
+            type: integer
+            example: 2
+        - name: date
+          in: query
+          required: false
+          description: Optional filter by date
+          schema:
+            type: string
+            format: date
+            example: "2025-03-26"
+      responses:
+        200:
+          description: List of rentals found
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Rental'
+        400:
+          $ref: "#/components/responses/400InvalidParameter"
+        404:
+          $ref: "#/components/responses/404NotFound"
+  /rental/{cid}/{crid/{data}:
+    description: Resource that provides available hours for a court on a given date
+    get:
+      tags:
+        - Rentals
+      summary: Get available hours for a court
+      description: Returns a list of available hours (0-23) for a specific court in a club on a given date
+      parameters:
+        - name: cid
+          in: path
+          required: true
+          description: Club ID
+          schema:
+            type: integer
+            example: 1
+        - name: crid
+          in: path
+          required: true
+          description: Court ID
+          schema:
+            type: integer
+            example: 2
+        - name: date
+          in: path
+          required: true
+          description: Date to check availability
+          schema:
+            type: string
+            format: date
+            example: "2025-03-26"
+      responses:
+        200:
+          description: List of available hours
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: integer
+                  example: 14
+        400:
+          $ref: "#/components/responses/400InvalidParameter"
 components:
   schemas:
+    User:
+      type: object
+      required:
+        - uid
+        - name
+        - email
+        - token
+      properties:
+        uid:
+          type: integer
+          example: 1
+        token:
+          type: string
+          format: uuid
+          example: "51454620-c5f7-4a03-9661-b8c3a3af5afc"
+        name:
+          type: string
+          example: "Carolina"
+        email:
+          type: string
+          format: email
+          example: "carolcoelho@gmail.com"
     NewUser:
       type: object
       required:
-      - name
-      - email
+        - name
+        - email
       properties:
         name:
           type: string
@@ -68,3 +440,209 @@ components:
           type: string
           format: email
           example: "carolbrazete10@gmail.com"
+    Club:
+      type: object
+      required:
+        - cid
+        - name
+        - owner
+      properties:
+        cid:
+          type: integer
+          example: 1
+        name:
+          type: string
+          example: "Macaquinhos"
+        owner:
+          type: integer
+          example: 1
+    NewClub:
+      type: object
+      required:
+        - name
+        - owner
+      properties:
+        name:
+          type: string
+          example: "Macaquinhos"
+        owner:
+          type: integer
+          example: 1
+    Court:
+      type: object
+      required:
+        - crid
+        - name
+        - cid
+      properties:
+        crid:
+          type: integer
+          example: 2
+        name:
+          type: string
+          example: "A90"
+        cid:
+          type: integer
+          example: 1
+    NewCourt:
+      type: object
+      required:
+        - name
+        - cid
+      properties:
+        name:
+          type: string
+          example: "A91"
+        cid:
+          type: integer
+          example: 1
+    Rental:
+      type: object
+      required:
+        - id
+        - user
+        - cid
+        - crid
+        - date
+        - duration
+      properties:
+        id:
+          type: integer
+          example: 1
+        user:
+          type: integer
+          example: 1
+        cid:
+          type: integer
+          example: 1
+        crid:
+          type: integer
+          example: 1
+        date:
+          type: string
+          format: date-time
+          example: "2025-03-12T14:00:00"
+        duration:
+          type: integer
+          description: Duration in hours
+          example: 2
+    NewRental:
+      type: object
+      required:
+        - user
+        - cid
+        - crid
+        - date
+        - duration
+      properties:
+        user:
+          type: integer
+          example: 1
+        cid:
+          type: integer
+          example: 1
+        crid:
+          type: integer
+          example: 2
+        date:
+          type: string
+          format: date-time
+          example: "2025-03-26T10:00:00"
+        duration:
+          type: integer
+          description: Duration in hours
+          example: 2
+    MissingParameter:
+      type: object
+      properties:
+        status:
+          type: integer
+          example: 1
+        body:
+          type: string
+          example: "Missing parameter"
+    InvalidParameter:
+      type: object
+      properties:
+        status:
+          type: integer
+          example: 1
+        body:
+          type: string
+          example: "Invalid parameter"
+    AlreadyExists:
+      type: object
+      properties:
+        status:
+          type: integer
+          example: 1
+        body:
+          type: string
+          example: "Already exists"
+    TokenNotValid:
+      type: object
+      properties:
+        status:
+          type: integer
+          example: 1
+        body:
+          type: string
+          example: "Token not Valid"
+    NotFound:
+      type: object
+      properties:
+        uri:
+          type: string
+          format: uri
+          example: "/users/1"
+        description:
+          type: string
+          example: "User with id 1 not found"
+    InternalServerError:
+      type: object
+      properties:
+        message:
+          type: string
+          example: "Unexpected error. Contact your administrator"
+  responses:
+    400MissingParameter:
+      description: Required parameter is missing
+      content:
+        application/json:
+          schema:
+            oneOf:
+              - $ref: "#/components/schemas/MissingParameter"
+    400InvalidParameter:
+      description: Parameter provided is invalid
+      content:
+        application/json:
+          schema:
+            oneOf:
+              - $ref: "#/components/schemas/InvalidParameter"
+    400AlreadyExists:
+      description: Resource already exists
+      content:
+        application/json:
+          schema:
+            oneOf:
+              - $ref: "#/components/schemas/AlreadyExists"
+    400TokenNotValid:
+      description: Provided token is not valid
+      content:
+        application/json:
+          schema:
+            oneOf:
+              - $ref: "#/components/schemas/TokenNotValid"
+    404NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            oneOf:
+              - $ref: "#/components/schemas/NotFound"
+    500InternalServerError:
+      description: "Internal server error"
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/InternalServerError"
