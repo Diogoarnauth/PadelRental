@@ -22,7 +22,7 @@ class RentalService(private val rentalData: IRentalData,
         //validações
         if(!userData.validateToken(token)) throw TokenNotValidException("Token Not Valid")
 
-        if(duration <= 0 ) throw InvalidParameterException("User not Valid")
+        if(duration <= 0 ) throw InvalidParameterException("duration not Valid")
 
         userData.getUser(user) ?: throw InvalidParameterException("User not Valid")
 

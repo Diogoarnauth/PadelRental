@@ -21,7 +21,7 @@ class CourtsService(private val courtsData: ICourtsData, private val clubData: I
 
         clubData.getClub(cid) ?: throw NotFoundException("Club Not Found")
 
-        if(!userData.validateToken(token)) throw TokenNotValidException("Token Not Valid")
+       if(!userData.validateToken(token)) throw TokenNotValidException("Token Not Valid")
 
         try {
 
