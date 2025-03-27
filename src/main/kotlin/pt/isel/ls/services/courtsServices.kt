@@ -14,23 +14,15 @@ class CourtsService(private val courtsData: ICourtsData, private val clubData: I
     }
 
     fun newCourt(name: String, cid: Int, token : String?): Any{
-        println("services")
-        if (name.isBlank() || cid == null){
-            throw MissingParameterException("Name and club identifier are required")
-        }
 
-        clubData.getClub(cid) ?: throw NotFoundException("Club Not Found")
+        val club = clubData.getClub(cid) ?: throw NotFoundException("Club Not Found")
 
-       if(!userData.validateToken(token)) throw TokenNotValidException("Token Not Valid")
+        val userOfThatToken = userData.validateToken(token) ?: throw TokenNotValidException("Token Not Valid")
 
-        try {
+        if(userOfThatToken.uid != club.owner) throw  Unauthorized("You are not the owner")
 
             val crid = courtsData.newCourt(name, cid)
             return crid
-
-        }catch(e : ServiceException){
-            throw e
-        }
 
     }
 

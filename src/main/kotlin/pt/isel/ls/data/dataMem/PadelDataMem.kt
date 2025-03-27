@@ -31,9 +31,9 @@ var courts = mutableListOf(
 
 val rentals =
     mutableListOf(
-        RENTAL(1, 1,1, 1, LocalDateTime(2025, 3, 12, 14, 0), 2),
-        RENTAL(2, 2,1, 1, LocalDateTime(2025, 3, 12, 14, 0), 2),
-        RENTAL(3, 1,10, 10, LocalDateTime(2025, 3, 12, 14, 0), 10),
+        RENTAL(1, 1,1, 1, LocalDateTime(2025, 4, 12, 14, 0), 2),
+        RENTAL(2, 2,1, 1, LocalDateTime(2026, 3, 12, 14, 0), 2),
+        RENTAL(3, 1,1, 1, LocalDateTime(2026, 3, 12, 17, 0), 2),
     )
 
 class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
@@ -63,14 +63,9 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
 
     }
 
-    override fun validateToken(token: String?): Boolean {
-        if(users.find {it.token == token} == null) return false
-        else{return true}
-    }
+    override fun validateToken(token: String?): USER? {
+        return users.find {it.token == token}
 
-    override fun validateEmail(email: String?): Boolean {
-        val emailRegex = "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"
-        return Pattern.compile(emailRegex).matcher(email).matches()
     }
 
     override fun getClub(clubId: Int): CLUB? {
@@ -124,9 +119,20 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
     }
 
     override fun newRental(user: Int, cid: Int, crid: Int, date: LocalDateTime, duration: Int): Int {
-//LocalDateTime(2025, 3, 12, 14, 0),
+
+        val finalDate =  LocalDateTime(date.year, date.monthNumber, date.dayOfMonth,date.hour + duration, date.minute)
         // apenas verifica se já existe alguma rental para um dado campo de um certo clube áquela hora, sem interessar o user e a duration
-        if(rentals.find {it.cid == cid && it.crid == crid && it.date < date && date < LocalDateTime(it.date.year, it.date.monthNumber, it.date.dayOfMonth,it.date.hour + duration, it.date.minute) } != null) throw AlreadyExistsException("Court Already reserved")
+        if(rentals.find {
+                (it.cid == cid && it.crid == crid &&
+                        it.date < date &&  date < LocalDateTime(it.date.year, it.date.monthNumber, it.date.dayOfMonth,it.date.hour + duration, it.date.minute))
+                        ||
+                (it.cid == cid && it.crid == crid &&
+                        it.date > date && it.date < finalDate)
+                        ||
+                (it.cid == cid && it.crid == crid &&
+                        it.date > date && finalDate > LocalDateTime(it.date.year, it.date.monthNumber, it.date.dayOfMonth,it.date.hour + duration, it.date.minute))
+
+        } != null) throw AlreadyExistsException("Court Already reserved")
 
 
         val rental = RENTAL(rentals.last().id +1, user ,cid, crid, date, duration)
@@ -139,7 +145,10 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
     }
 
     override fun getAvailableHours(cid: Int, crid: Int, date: LocalDate): List<Int> {
-        val nonAvailableHours = rentals.filter {it.cid == cid && it.crid == crid && it.date.dayOfMonth == date.dayOfMonth && it.date.monthNumber == date.monthNumber && it.date.year == date.year }.map{it.date.hour}
+        val rentalsFiltered = rentals.filter {it.cid == cid && it.crid == crid && it.date.dayOfMonth == date.dayOfMonth && it.date.monthNumber == date.monthNumber && it.date.year == date.year }
+        val nonAvailableHours = rentalsFiltered.flatMap { rental ->
+            (rental.date.hour until rental.date.hour + rental.duration).toList()
+        }.toSet()
         val allHours = (0..23).toList()
         return allHours.filterNot { it in nonAvailableHours }
     }

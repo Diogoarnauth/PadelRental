@@ -10,8 +10,8 @@ interface IUserData {
 
     fun newUser(name: String, email: String): Any
 
-    fun validateToken(token: String?): Boolean
+    fun validateToken(token: String?): USER?
 
-    fun validateEmail(email: String?): Boolean
+    //fun validateEmail(email: String?): Boolean //não se precisa disto pq o require do user já vai verificar isto
 
 }

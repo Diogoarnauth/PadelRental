@@ -56,7 +56,7 @@ class RentalWebApi(private val rentalService: RentalService) {
 
     fun newRental(req: Request): Response {
         println("newRental")
-        val token = req.header("Authorization")?.removePrefix("Basic ")?.trim()
+        val token = req.header("Authorization")?.removePrefix("Bearer ")?.trim()
         println("Token: $token")
         val rentalReq = Json.decodeFromString<NewRentalRequest>(req.bodyString())
         println(rentalReq)

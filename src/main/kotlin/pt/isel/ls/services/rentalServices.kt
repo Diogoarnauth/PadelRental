@@ -1,10 +1,10 @@
-import kotlinx.datetime.LocalDate
-import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.*
 import pt.isel.ls.data.dataMem.IClubData
 import pt.isel.ls.data.dataMem.ICourtsData
 import pt.isel.ls.data.dataMem.IRentalData
 import pt.isel.ls.data.dataMem.IUserData
 import pt.isel.ls.webApi.model.RENTAL
+import java.util.Calendar
 
 class RentalService(private val rentalData: IRentalData,
                     private val userData: IUserData,
@@ -17,26 +17,19 @@ class RentalService(private val rentalData: IRentalData,
         return rental
     }
 
-    fun newRental(user :Int,cid : Int, crid : Int, date : LocalDateTime, duration : Int, token: String?): Any{
+    fun newRental(cid : Int, crid : Int, date : LocalDateTime, duration : Int, token: String?): Any{
 
         //validações
-        if(!userData.validateToken(token)) throw TokenNotValidException("Token Not Valid")
+        val user = userData.validateToken(token) ?: throw TokenNotValidException("Token Not Valid")
 
-        if(duration <= 0 ) throw InvalidParameterException("duration not Valid")
-
-        userData.getUser(user) ?: throw InvalidParameterException("User not Valid")
+        userData.getUser(user.uid) ?: throw InvalidParameterException("User not Valid")
 
         courtsData.getInfoOfACourt(crid) ?: throw InvalidParameterException("Court not Valid")
 
         clubData.getClub(cid) ?: throw InvalidParameterException("Club not Valid")
 
-
-        try {
-            val newRental = rentalData.newRental(user, cid, crid, date, duration)
+            val newRental = rentalData.newRental(user.uid, cid, crid, date, duration)
             return newRental
-        } catch(e : ServiceException){
-            throw e
-        }
 
     }
 

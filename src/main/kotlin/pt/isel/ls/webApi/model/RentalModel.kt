@@ -1,6 +1,11 @@
 package pt.isel.ls.webApi.model
 
+import AlreadyExistsException
+import InvalidParameterException
+import kotlinx.datetime.Clock
 import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -10,4 +15,10 @@ data class RENTAL(val id : Int,
                   val crid: Int, //court
                   val date : LocalDateTime, //só precisa até á hora
                   val duration : Int
-)
+){
+    init {
+        if (duration !in 1..5) throw InvalidParameterException("duration not Valid")
+        else if(date  <= Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()) ) throw InvalidParameterException("Date must be in the future")
+    }
+
+}

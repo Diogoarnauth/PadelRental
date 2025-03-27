@@ -18,15 +18,13 @@ class ClubService(private val clubData: IClubData, private val usersData: IUserD
         return clubs
     }
 
-    fun newClub (name:String, owner:Int, token : String?):Any{
+    fun newClub (name:String, token : String?):Any{ //verificar se o token pertence ao owner
 
-        if(!usersData.validateToken(token)) throw TokenNotValidException("Token Not Valid")
+        val owner = usersData.validateToken(token) ?: throw TokenNotValidException("Token Not Valid")
 
-        if (name.trim().isEmpty()) throw MissingParameterException("Missing club name") //mudei para esta exceção
+        usersData.getUser(owner.uid) ?: throw  InvalidParameterException("Invalid user")
 
-        usersData.getUser(owner) ?: throw  InvalidParameterException("Invalid user")
-
-        return clubData.newClub(name, owner) //sqe .toString()
+        return clubData.newClub(name, owner.uid)
     }
 }
 

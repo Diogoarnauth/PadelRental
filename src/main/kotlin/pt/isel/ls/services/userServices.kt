@@ -17,14 +17,8 @@ class UserService(private val userData: IUserData){
 
     fun newUser(name: String, email: String): Any {
         println("services")
-        if (name.isBlank() || email.isBlank()) throw MissingParameterException("Missing or invalid club ID")
-        if (!userData.validateEmail(email))throw MissingParameterException("Invalid email")
-        try {
             val newUser = userData.newUser(name, email)
             return newUser
-        } catch(e : ServiceException){
-            throw e
-        }
     }
 
 
