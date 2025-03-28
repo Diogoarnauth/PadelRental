@@ -8,9 +8,8 @@ import TokenNotValidException
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import pt.isel.ls.data.dataMem.*
-import pt.isel.ls.webApi.model.RENTAL
+import pt.isel.ls.webApi.model.Rental
 import kotlin.test.*
-import kotlin.time.Duration
 
 class RentalTest {
 
@@ -27,8 +26,8 @@ class RentalTest {
         val rental = rentalServices.getRental(2)
         println("rental $rental")
 
-        assert(rental is RENTAL)
-        assertEquals(rental, RENTAL(2, 2, 1, 1, LocalDateTime(2026, 3, 12, 14, 0), 2))
+        assert(rental is Rental)
+        assertEquals(rental, Rental(2, 2, 1, 1, LocalDateTime(2026, 3, 12, 14, 0), 2))
 
     }
 
@@ -186,8 +185,8 @@ class RentalTest {
     fun getListOfRentalsByUserSucess() {
 
         val ResultList = listOf(
-            RENTAL(1, 1, 1, 1, LocalDateTime(2025, 4, 12, 14, 0), 2),
-            RENTAL(3, 1, 1, 1, LocalDateTime(2026, 3, 12, 17, 0), 2)
+            Rental(1, 1, 1, 1, LocalDateTime(2025, 4, 12, 14, 0), 2),
+            Rental(3, 1, 1, 1, LocalDateTime(2026, 3, 12, 17, 0), 2)
         )
 
         assertEquals(ResultList, rentalServices.getListOfRentalsByUser(1))
@@ -234,7 +233,8 @@ class RentalTest {
     fun getRentalsByDateSucess() {
 
         val listRentals = rentalServices.getRentalsByDate(1, 1, LocalDate(2026, 3, 12))
-        val forcedList =  listOf(RENTAL(2, 2,1, 1, LocalDateTime(2026, 3, 12, 14, 0), 2), RENTAL(3, 1,1, 1, LocalDateTime(2026, 3, 12, 17, 0), 2))
+        val forcedList =  listOf(Rental(2, 2,1, 1, LocalDateTime(2026, 3, 12, 14, 0), 2),
+            Rental(3, 1,1, 1, LocalDateTime(2026, 3, 12, 17, 0), 2))
 
         assertEquals(listRentals, forcedList)
 

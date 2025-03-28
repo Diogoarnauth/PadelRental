@@ -7,7 +7,7 @@ import NotFoundException
 import TokenNotValidException
 import org.junit.Test
 import pt.isel.ls.data.dataMem.*
-import pt.isel.ls.webApi.model.CLUB
+import pt.isel.ls.webApi.model.Club
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 
@@ -22,8 +22,8 @@ class ClubTest {
         val club = clubService.getClub(1)
         println("club $club")
 
-        assert(club is CLUB)
-        assertEquals(club, CLUB(1, "Macaquinhos", 1))
+        assert(club is Club)
+        assertEquals(club, Club(1, "Macaquinhos", 1))
 
     }
 

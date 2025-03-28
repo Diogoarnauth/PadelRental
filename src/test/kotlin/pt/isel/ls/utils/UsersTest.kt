@@ -1,78 +1,71 @@
 package pt.isel.ls.utils
 
 import AlreadyExistsException
-import pt.isel.ls.data.dataMem.IUserData
-import pt.isel.ls.data.dataMem.PadelDataMem
-import pt.isel.ls.webApi.model.USER
+import MissingParameterException
+import NotFoundException
+import UserService
+import pt.isel.ls.data.dataMem.*
+import pt.isel.ls.webApi.model.User
 import kotlin.test.*
 
-class UsersTest {
+class UserTest {
 
-
+    private val usersData = PadelDataMem() as IUserData
+    private val userService = UserService(usersData)
 
     @Test
-    fun createUserSuccess() {
-        val usersData = PadelDataMem() as IUserData
-
-        usersData.newUser("João Silva", "joao.silva@example.com")
-
-        val userCreated = (usersData as PadelDataMem).getUser(4)
-
-        assertNotNull(userCreated, "O utilizador deveria ter sido criado.")
-        assertEquals("João Silva", userCreated?.name, "O nome do utilizador está incorreto.")
-        assertEquals("joao.silva@example.com", userCreated?.email, "O email do utilizador está incorreto.")
+    fun getUserSuccess() {
+        val user = userService.getUser(1)
+        assert(user is User)
+        assertEquals("Carolina", user.name)
+        assertEquals("carolcoelho@gmail.com", user.email)
     }
 
     @Test
-    fun createUserFailure() {
-        val usersData = PadelDataMem() as IUserData
-
-        usersData.newUser("Ana Souza", "ana.souza@example.com")
-
-        assertFailsWith<AlreadyExistsException> {
-            usersData.newUser("Ana Souza", "ana.souza@example.com")
+    fun getUserFailureByNullId() {
+        val exception = assertFailsWith<MissingParameterException> {
+            userService.getUser(null)
         }
+        assertEquals("Missing or invalid club ID", exception.message)
     }
 
     @Test
-    fun getExistingUser() {
-        val usersData = PadelDataMem() as IUserData
-        val existingUser = (usersData as PadelDataMem).getUser(1) // Obtém o primeiro usuário cadastrado
-
-        val userFound = usersData.getUser(existingUser!!.uid)
-
-        assertEquals(existingUser.uid, userFound?.uid)
-        assertEquals(existingUser.name, userFound?.name)
-        assertEquals(existingUser.email, userFound?.email)
+    fun getUserFailureByInvalidId() {
+        val exception = assertFailsWith<NotFoundException> {
+            userService.getUser(20)
+        }
+        assertEquals("User Not Found", exception.message)
     }
 
     @Test
-    fun getNonExistingUser() {
-        val usersData = PadelDataMem() as IUserData
-        val userFound = usersData.getUser(999)
-
-        assertNull(userFound, "O retorno deveria ser null para um utilizador inexistente.")
+    fun newUserSuccess() {
+        val result = userService.newUser("Joana", "joana.exemplo@gmail.com")
+        assertEquals(2, result.size)
+        assertTrue(result[0].isNotBlank()) // token
+        assertEquals((users.last().uid).toString(), result[1]) // user id
     }
 
     @Test
-    fun checkUniqueTokens() {
-        val usersData = PadelDataMem() as IUserData
+    fun newUserFailureByExistingEmail() {
+        val exception = assertFailsWith<AlreadyExistsException> {
+            userService.newUser("Roberta", "carolcoelho@gmail.com")
+        }
+        assertEquals("User already exists", exception.message)
+    }
 
-        usersData.newUser("Lucas Mendes", "lucas.mendes@example.com")
-        usersData.newUser("Sofia Lima", "sofia.lima@example.com")
-        usersData.newUser("Carlos Ferreira", "carlos.ferreira@example.com")
+    @Test
+    fun newUserFailureByInvalidEmailFormat() {
+        val exception = assertFailsWith<MissingParameterException> {
+            userService.newUser("Invalido", "joana.com.pt")
+        }
+        assertEquals("Invalid email", exception.message)
+    }
 
-        val allUsers = listOfNotNull(
-            (usersData as PadelDataMem).getUser(1),
-            usersData.getUser(2),
-            usersData.getUser(3),
-            usersData.getUser(4),
-            usersData.getUser(5),
-            usersData.getUser(6)
-        )
-
-        val tokens = allUsers.map { it.token }.toSet()
-
-        assertEquals(allUsers.size, tokens.size, "Os tokens não são únicos!")
+    @Test
+    fun newUserFailureByBlankFields() {
+        val exception = assertFailsWith<MissingParameterException> {
+            userService.newUser("", "")
+        }
+        assertEquals("Missing or invalid club ID", exception.message)
     }
 }

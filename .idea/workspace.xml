@@ -5,26 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="df89dff7-cec8-496f-9e42-5c49ec3339bf" name="Changes" comment="DTOs do User">
-      <change afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/DTOs/ClubsDTOs.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/DTOs/CourtsDTOs.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/DTOs/RentalsDTOs.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/data/dataMem/IClubData.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/data/dataMem/IClubData.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/data/dataMem/ICourtsData.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/data/dataMem/ICourtsData.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/data/dataMem/IRentalData.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/data/dataMem/IRentalData.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/data/dataMem/IUserData.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/data/dataMem/IUserData.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/data/dataMem/PadelDataMem.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/data/dataMem/PadelDataMem.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/services/clubServices.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/services/clubServices.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/services/courtsServices.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/services/courtsServices.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/services/rentalServices.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/services/rentalServices.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/services/userServices.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/services/userServices.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/webApi/clubWebApi.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/webApi/clubWebApi.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/webApi/courtsWebApi.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/webApi/courtsWebApi.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/webApi/model/ClubModel.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/webApi/model/ClubModel.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/webApi/model/CourtsModel.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/webApi/model/CourtsModel.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/webApi/model/RentalModel.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/webApi/model/RentalModel.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/webApi/model/UserModel.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/webApi/model/UserModel.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/webApi/rentalWebApi.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/webApi/rentalWebApi.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/kotlin/pt/isel/ls/utils/ClubsTest.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/kotlin/pt/isel/ls/utils/ClubsTest.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/kotlin/pt/isel/ls/utils/CourtsTest.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/kotlin/pt/isel/ls/utils/CourtsTest.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/kotlin/pt/isel/ls/utils/RentalTest.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/kotlin/pt/isel/ls/utils/RentalTest.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/kotlin/pt/isel/ls/utils/UsersTest.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/kotlin/pt/isel/ls/utils/UsersTest.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -72,12 +57,12 @@
   <component name="GitToolBoxStore">
     <option name="projectConfigVersion" value="5" />
   </component>
-  <component name="GithubPullRequestsUISettings">{
-  &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/isel-leic-ls/2425-2-LEIC41N-G06.git&quot;,
-    &quot;accountId&quot;: &quot;0ea5a386-f90f-4944-92ef-db1b0e9db8d8&quot;
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/isel-leic-ls/2425-2-LEIC41N-G06.git",
+    "accountId": "8cc3a009-3650-4c7b-8816-12650067548e"
   }
-}</component>
+}]]></component>
   <component name="MarkdownSettingsMigration">
     <option name="stateVersion" value="1" />
   </component>
@@ -90,52 +75,67 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ASKED_SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;Gradle.Build 2425-2-LEIC41N-G06.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ClubsTest.createClubFailureByExistingName.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ClubsTest.createClubFailureByOwnerNotExisting.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ClubsTest.createClubFailureByToken.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ClubsTest.createClubSuccess.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ClubsTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.RentalTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.RentalTest.getClubSuccess.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.RentalTest.getListOfRentalsByUserSucess.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.RentalTest.getRentalsByDateFailureByInvalidCid.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.RentalTest.getRentalsByDateFailureByInvalidCrid.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.RentalTest.getRentalsByDateSucess.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.UsersTest.createUserSuccess.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.UsersTest.executor&quot;: &quot;Run&quot;,
-    &quot;Kotlin.CourtsServerKt.executor&quot;: &quot;Run&quot;,
-    &quot;Kotlin.TESTESKt.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/LEIC2425/2_semestre/LS/fase0/2425-2-LEIC41N-G06&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "Gradle.Build 2425-2-LEIC41N-G06.executor": "Run",
+    "JUnit.ClubTest.executor": "Run",
+    "JUnit.ClubsTest.createClubFailureByExistingName.executor": "Run",
+    "JUnit.ClubsTest.createClubFailureByOwnerNotExisting.executor": "Run",
+    "JUnit.ClubsTest.createClubFailureByToken.executor": "Run",
+    "JUnit.ClubsTest.createClubSuccess.executor": "Run",
+    "JUnit.ClubsTest.executor": "Run",
+    "JUnit.CourtsTest.getCourtFailureByInvalidCrid.executor": "Run",
+    "JUnit.CourtsTest.getCourtFailureByNullCrid.executor": "Run",
+    "JUnit.CourtsTest.getCourtSuccess.executor": "Run",
+    "JUnit.CourtsTest.getTheCourtsInAGivenClubFailureByInvalidCid.executor": "Run",
+    "JUnit.CourtsTest.getTheCourtsInAGivenClubFailureByNullCid.executor": "Run",
+    "JUnit.CourtsTest.getTheCourtsInAGivenClubSuccess.executor": "Run",
+    "JUnit.CourtsTest.newCourtFailureByCourtAlreadyExists.executor": "Run",
+    "JUnit.CourtsTest.newCourtFailureByInvalidClub.executor": "Run",
+    "JUnit.CourtsTest.newCourtFailureByInvalidToken.executor": "Run",
+    "JUnit.CourtsTest.newCourtFailureByUnauthorizedUser.executor": "Run",
+    "JUnit.CourtsTest.newCourtSuccess.executor": "Run",
+    "JUnit.RentalTest.executor": "Run",
+    "JUnit.RentalTest.getClubSuccess.executor": "Run",
+    "JUnit.RentalTest.getListOfRentalsByUserSucess.executor": "Run",
+    "JUnit.RentalTest.getRentalsByDateFailureByInvalidCid.executor": "Run",
+    "JUnit.RentalTest.getRentalsByDateFailureByInvalidCrid.executor": "Run",
+    "JUnit.RentalTest.getRentalsByDateSucess.executor": "Run",
+    "JUnit.UserTest.getUserFailureByInvalidId.executor": "Run",
+    "JUnit.UserTest.getUserFailureByNullId.executor": "Run",
+    "JUnit.UserTest.getUserSuccess.executor": "Run",
+    "JUnit.UsersTest.createUserSuccess.executor": "Run",
+    "JUnit.UsersTest.executor": "Run",
+    "Kotlin.CourtsServerKt.executor": "Run",
+    "Kotlin.TESTESKt.executor": "Run",
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/LEIC2425/2_semestre/LS/fase0/2425-2-LEIC41N-G06",
+    "node.js.detected.package.eslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.0",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\Giga\Documents\PadelLS\src\main\kotlin\pt\isel\ls\lixo" />
       <recent name="C:\LEIC2425\2_semestre\LS\fase0\2425-2-LEIC41N-G06\src\main\kotlin\pt\isel\ls\server" />
     </key>
   </component>
-  <component name="RunManager">
-    <configuration name="RentalTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+  <component name="RunManager" selected="JUnit.UserTest.newUserFailureByBlankFields">
+    <configuration name="UserTest.getUserFailureByInvalidId" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="2425-2-LEIC41N-G06.test" />
       <extension name="coverage">
         <pattern>
@@ -144,29 +144,14 @@
         </pattern>
       </extension>
       <option name="PACKAGE_NAME" value="pt.isel.ls.utils" />
-      <option name="MAIN_CLASS_NAME" value="pt.isel.ls.utils.RentalTest" />
-      <option name="TEST_OBJECT" value="class" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="RentalTest.getListOfRentalsByUserSucess" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="2425-2-LEIC41N-G06.test" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="pt.isel.ls.utils.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="pt.isel.ls.utils" />
-      <option name="MAIN_CLASS_NAME" value="pt.isel.ls.utils.RentalTest" />
-      <option name="METHOD_NAME" value="getListOfRentalsByUserSucess" />
+      <option name="MAIN_CLASS_NAME" value="pt.isel.ls.utils.UserTest" />
+      <option name="METHOD_NAME" value="getUserFailureByInvalidId" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="RentalTest.getRentalsByDateFailureByInvalidCid" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="UserTest.newUserFailureByBlankFields" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="2425-2-LEIC41N-G06.test" />
       <extension name="coverage">
         <pattern>
@@ -175,14 +160,14 @@
         </pattern>
       </extension>
       <option name="PACKAGE_NAME" value="pt.isel.ls.utils" />
-      <option name="MAIN_CLASS_NAME" value="pt.isel.ls.utils.RentalTest" />
-      <option name="METHOD_NAME" value="getRentalsByDateFailureByInvalidCid" />
+      <option name="MAIN_CLASS_NAME" value="pt.isel.ls.utils.UserTest" />
+      <option name="METHOD_NAME" value="newUserFailureByBlankFields" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="RentalTest.getRentalsByDateFailureByInvalidCrid" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="UserTest.newUserFailureByExistingEmail" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="2425-2-LEIC41N-G06.test" />
       <extension name="coverage">
         <pattern>
@@ -191,14 +176,14 @@
         </pattern>
       </extension>
       <option name="PACKAGE_NAME" value="pt.isel.ls.utils" />
-      <option name="MAIN_CLASS_NAME" value="pt.isel.ls.utils.RentalTest" />
-      <option name="METHOD_NAME" value="getRentalsByDateFailureByInvalidCrid" />
+      <option name="MAIN_CLASS_NAME" value="pt.isel.ls.utils.UserTest" />
+      <option name="METHOD_NAME" value="newUserFailureByExistingEmail" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="RentalTest.getRentalsByDateSucess" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="UserTest.newUserFailureByInvalidEmailFormat" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="2425-2-LEIC41N-G06.test" />
       <extension name="coverage">
         <pattern>
@@ -207,8 +192,24 @@
         </pattern>
       </extension>
       <option name="PACKAGE_NAME" value="pt.isel.ls.utils" />
-      <option name="MAIN_CLASS_NAME" value="pt.isel.ls.utils.RentalTest" />
-      <option name="METHOD_NAME" value="getRentalsByDateSucess" />
+      <option name="MAIN_CLASS_NAME" value="pt.isel.ls.utils.UserTest" />
+      <option name="METHOD_NAME" value="newUserFailureByInvalidEmailFormat" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="UserTest.newUserSuccess" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="2425-2-LEIC41N-G06.test" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="pt.isel.ls.utils.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="pt.isel.ls.utils" />
+      <option name="MAIN_CLASS_NAME" value="pt.isel.ls.utils.UserTest" />
+      <option name="METHOD_NAME" value="newUserSuccess" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -216,21 +217,13 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="JUnit.RentalTest" />
-        <item itemvalue="JUnit.RentalTest.getRentalsByDateSucess" />
-        <item itemvalue="JUnit.RentalTest.getListOfRentalsByUserSucess" />
-        <item itemvalue="JUnit.RentalTest.getRentalsByDateFailureByInvalidCid" />
-        <item itemvalue="JUnit.RentalTest.getRentalsByDateFailureByInvalidCrid" />
+        <item itemvalue="JUnit.UserTest.newUserFailureByBlankFields" />
+        <item itemvalue="JUnit.UserTest.newUserFailureByInvalidEmailFormat" />
+        <item itemvalue="JUnit.UserTest.newUserFailureByExistingEmail" />
+        <item itemvalue="JUnit.UserTest.newUserSuccess" />
+        <item itemvalue="JUnit.UserTest.getUserFailureByInvalidId" />
       </list>
     </recent_temporary>
-  </component>
-  <component name="SharedIndexes">
-    <attachedChunks>
-      <set>
-        <option value="bundled-jdk-9823dce3aa75-fdfe4dae3a2d-intellij.indexing.shared.core-IU-243.22562.218" />
-        <option value="bundled-js-predefined-d6986cc7102b-deb605915726-JavaScript-IU-243.22562.218" />
-      </set>
-    </attachedChunks>
   </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
@@ -458,20 +451,5 @@
     <MESSAGE value="Mais testes e rentalTest" />
     <MESSAGE value="DTOs do User" />
     <option name="LAST_COMMIT_MESSAGE" value="DTOs do User" />
-  </component>
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" type="kotlin-function">
-          <url>file://$PROJECT_DIR$/src/test/kotlin/pt/isel/ls/utils/UsersTest.kt</url>
-          <line>13</line>
-          <properties class="pt.isel.ls.utils.UsersTest" method="createUserSuccess">
-            <option name="EMULATED" value="true" />
-            <option name="WATCH_EXIT" value="false" />
-          </properties>
-          <option name="timeStamp" value="1" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
   </component>
 </project>
