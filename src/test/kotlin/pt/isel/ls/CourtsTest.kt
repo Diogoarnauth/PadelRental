@@ -1,4 +1,4 @@
-package pt.isel.ls.utils
+package pt.isel.ls
 
 import AlreadyExistsException
 import CourtsService
@@ -7,10 +7,8 @@ import MissingParameterException
 import NotFoundException
 import TokenNotValidException
 import UnauthorizedException
-import kotlinx.datetime.LocalDateTime
 import pt.isel.ls.data.dataMem.*
 import pt.isel.ls.webApi.model.Court
-import pt.isel.ls.webApi.model.Rental
 import kotlin.test.*
 
 class CourtsTest {

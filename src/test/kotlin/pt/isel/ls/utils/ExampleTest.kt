@@ -1,4 +1,4 @@
-package pt.isel.ls
+package pt.isel.ls.utils
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
