@@ -1,6 +1,7 @@
 package pt.isel.ls.data.dataMem
 
 import AlreadyExistsException
+import InvalidParameterException
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import pt.isel.ls.webApi.model.*
@@ -72,8 +73,16 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
 
     }
 
-    override fun getAllClubs(): MutableList<Club> {
-        return clubs
+    override fun getAllClubs(skip: Int, limit: Int): MutableList<Club> {
+
+        if(skip < 0 || skip !in 0 until clubs.size) throw InvalidParameterException("Skip not valid")
+        if(limit <= 0 || clubs.size - skip < limit) throw InvalidParameterException("Limit not valid")
+
+        val mList = mutableListOf(clubs[skip]) //cria já com o inicial
+
+        for(i in 1 until limit) mList.add(clubs[skip + i])
+
+        return mList
     }
 
     override fun newClub(name: String, owner: Int): Int {
@@ -106,9 +115,17 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
         return court
     }
 
-    override fun getTheCourtsInAGivenClub(cid: Int): List<Court>? {
+    override fun getTheCourtsInAGivenClub(cid: Int, skip: Int, limit: Int): List<Court>? {
         val courts = courts.filter { it.cid == cid }
-        return courts
+
+        if(skip < 0 || skip !in 0 until courts.size) throw InvalidParameterException("Skip not valid")
+        if(limit <= 0 || courts.size - skip < limit) throw InvalidParameterException("Limit not valid")
+
+        val mList = mutableListOf(courts[skip]) //cria já com o inicial
+
+        for(i in 1 until limit) mList.add(courts[skip + i])
+
+        return mList
     }
 
     override fun getRental(rentalId: Int): Rental? {
@@ -137,7 +154,7 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
         return rentals.last().id
     }
 
-    override fun getListOfRentalsByUser(userId: Int): List<Rental> {
+    override fun getListOfRentalsByUser(userId: Int, skip:Int, limit: Int): List<Rental> {
         return rentals.filter { it.user == userId }
     }
 
@@ -150,7 +167,7 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
         return allHours.filterNot { it in nonAvailableHours }
     }
 
-    override fun getRentalsByDate(cid: Int, crid: Int, date: LocalDate?): List<Rental> {
+    override fun getRentalsByDate(cid: Int, crid: Int, date: LocalDate?, skip: Int, limit: Int): List<Rental> {
         if (date != null) return rentals.filter {it.cid == cid && it.crid == crid && it.date.dayOfMonth == date.dayOfMonth && it.date.monthNumber == date.monthNumber && it.date.year == date.year }
         return rentals.filter {it.cid == cid && it.crid == crid }
     }

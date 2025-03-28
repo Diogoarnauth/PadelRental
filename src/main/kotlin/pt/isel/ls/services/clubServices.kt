@@ -11,8 +11,8 @@ class ClubService(private val clubData: IClubData, private val usersData: IUserD
         return club
     }
 
-    fun getClubs():List<Club> {
-        val clubs =  clubData.getAllClubs()
+    fun getClubs(skip: Int, limit: Int):List<Club> {
+        val clubs =  clubData.getAllClubs(skip, limit)
 
         if (clubs == null) throw NotFoundException("There are no clubs in memory")
 

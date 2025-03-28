@@ -33,11 +33,11 @@ class RentalService(private val rentalData: IRentalData,
 
     }
 
-    fun getListOfRentalsByUser(userId: Int): List<Rental>{
+    fun getListOfRentalsByUser(userId: Int, skip:Int, limit: Int): List<Rental>{
 
         userData.getUser(userId) ?: throw InvalidParameterException("User not Valid")
 
-        return rentalData.getListOfRentalsByUser(userId)
+        return rentalData.getListOfRentalsByUser(userId, skip, limit)
     }
 
     fun getAvailableHours(cid: Int, crid: Int, date: LocalDate): List<Int>{
@@ -50,13 +50,13 @@ class RentalService(private val rentalData: IRentalData,
 
     }
 
-    fun getRentalsByDate(cid: Int, crid: Int, date: LocalDate?) : List<Rental> { // perguntar ao professor a questão do uri
+    fun getRentalsByDate(cid: Int, crid: Int, date: LocalDate?, skip: Int, limit: Int) : List<Rental> { // perguntar ao professor a questão do uri
 
         courtsData.getInfoOfACourt(crid) ?: throw InvalidParameterException("Court not Valid")
 
         clubData.getClub(cid) ?: throw InvalidParameterException("Club not Valid")
 
-        return rentalData.getRentalsByDate(cid, crid,date)
+        return rentalData.getRentalsByDate(cid, crid,date, skip, limit)
 
     }
 

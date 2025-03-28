@@ -7,7 +7,7 @@ interface IClubData {
 
     fun getClub(clubId: Int): Club?
 
-    fun getAllClubs(): MutableList<Club>
+    fun getAllClubs(skip: Int, limit: Int): MutableList<Club>
 
     fun newClub(name: String, owner: Int ): Int
 

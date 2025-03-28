@@ -1,3 +1,4 @@
+import org.eclipse.jetty.server.ConnectionLimit
 import pt.isel.ls.data.dataMem.IClubData
 import pt.isel.ls.data.dataMem.ICourtsData
 import pt.isel.ls.data.dataMem.IUserData
@@ -27,13 +28,13 @@ class CourtsService(private val courtsData: ICourtsData, private val clubData: I
 
     }
 
-    fun getTheCourtsInAGivenClub(cid:Int?): List<Court> {
+    fun getTheCourtsInAGivenClub(cid:Int?, skip:Int, limit: Int): List<Court> {
         println("courtServices")
         if (cid == null) throw MissingParameterException("Missing or invalid club identifier")
 
         clubData.getClub(cid) ?: throw InvalidParameterException("Club not Valid")
 
-        val courts = courtsData.getTheCourtsInAGivenClub(cid)
+        val courts = courtsData.getTheCourtsInAGivenClub(cid, skip, limit)
 
         if (courts == null) throw NotFoundException("There are no courts in the that you gave.")
 

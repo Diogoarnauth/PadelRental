@@ -79,9 +79,12 @@ class RentalWebApi(private val rentalService: RentalService) {
 
         val userId = req.path("userId")?.toIntOrNull() ?: return Response(BAD_REQUEST).body("Missing or invalid rental ID")
 
+        val limit = req.query("limit")?.toInt() ?: 1
+        val skip = req.query("skip")?.toInt() ?: 0
+
         return try {
 
-            val listOfRents = rentalService.getListOfRentalsByUser(userId)
+            val listOfRents = rentalService.getListOfRentalsByUser(userId, skip, limit)
 
             val response = Json.encodeToString<List<RentalResponse>>(toRentalsResponse(listOfRents))
 
@@ -116,9 +119,12 @@ class RentalWebApi(private val rentalService: RentalService) {
             null
         }
 
+        val limit = req.query("limit")?.toInt() ?: 1
+        val skip = req.query("skip")?.toInt() ?: 0
+
         return try {
 
-            val rentalsByDate = rentalService.getRentalsByDate(cid, crid, date)
+            val rentalsByDate = rentalService.getRentalsByDate(cid, crid, date, skip, limit)
 
             val response = Json.encodeToString<List<RentalResponse>>(toRentalsResponse(rentalsByDate))
 

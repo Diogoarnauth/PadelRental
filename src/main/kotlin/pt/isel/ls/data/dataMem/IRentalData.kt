@@ -10,11 +10,11 @@ interface IRentalData {
 
     fun newRental(user:Int, cid: Int, crid: Int, date : LocalDateTime, duration : Int ): Int
 
-    fun getListOfRentalsByUser(userId: Int): List<Rental>
+    fun getListOfRentalsByUser(userId: Int, skip: Int, limit: Int): List<Rental>
 
     fun getAvailableHours(cid: Int, crid: Int, date: LocalDate): List<Int>
 
-    fun getRentalsByDate(cid: Int, crid: Int, date: LocalDate?): List<Rental>
+    fun getRentalsByDate(cid: Int, crid: Int, date: LocalDate?, skip:Int, limit:Int): List<Rental>
 
 
 

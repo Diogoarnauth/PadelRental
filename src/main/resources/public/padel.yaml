@@ -114,6 +114,23 @@ paths:
         - Clubs
       summary: List all clubs
       description: Returns all registered padel clubs
+      parameters:
+        - name: skip
+          in: query
+          description: Number of items to skip before starting to collect the result set
+          required: false
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+        - name: limit
+          in: query
+          description: Maximum number of items to return
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            default: 2
       responses:
         200:
           description: List of all clubs
@@ -224,6 +241,22 @@ paths:
           schema:
             type: integer
             example: 1
+        - name: skip
+          in: query
+          description: Number of items to skip before starting to collect the result set
+          required: false
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+        - name: limit
+          in: query
+          description: Maximum number of items to return
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            default: 2
       responses:
         200:
           description: List of courts found
@@ -308,6 +341,22 @@ paths:
           schema:
             type: integer
             example: 1
+        - name: skip
+          in: query
+          description: Number of items to skip before starting to collect the result set
+          required: false
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+        - name: limit
+          in: query
+          description: Maximum number of items to return
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            default: 2
       responses:
         200:
           description: List of rentals found
@@ -351,6 +400,22 @@ paths:
             type: string
             format: date
             example: "2025-03-26"
+        - name: skip
+          in: query
+          description: Number of items to skip before starting to collect the result set
+          required: false
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+        - name: limit
+          in: query
+          description: Maximum number of items to return
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            default: 2
       responses:
         200:
           description: List of rentals found

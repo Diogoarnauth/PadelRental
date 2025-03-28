@@ -45,7 +45,7 @@ class CourtsWebApi(private val courtsService: CourtsService){
 
     fun newCourt(req: Request):Response{
         println("newCourt")
-        val token = req.header("Authorization")?.removePrefix("Basic ")?.trim()
+        val token = req.header("Authorization")?.removePrefix("Bearer ")?.trim()
         println("Token: $token")
         val courtReq = Json.decodeFromString<CourtRequest>(req.bodyString())
         println(courtReq)
@@ -69,7 +69,10 @@ class CourtsWebApi(private val courtsService: CourtsService){
         println("getTheCourtsInAGivenClub")
         val cid = req.path("cid")?.toInt()
         return try {
-            val courtsOfTheClub =courtsService.getTheCourtsInAGivenClub(cid)
+            val limit = req.query("limit")?.toInt() ?: 1
+            val skip = req.query("skip")?.toInt() ?: 0
+
+            val courtsOfTheClub =courtsService.getTheCourtsInAGivenClub(cid, skip, limit)
 
             val response = Json.encodeToString<List<CourtResponse>>(toCourtsResponse(courtsOfTheClub))
 
