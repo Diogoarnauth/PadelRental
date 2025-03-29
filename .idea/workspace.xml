@@ -4,9 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="df89dff7-cec8-496f-9e42-5c49ec3339bf" name="Changes" comment="testes de requests">
+    <list default="true" id="df89dff7-cec8-496f-9e42-5c49ec3339bf" name="Changes" comment="postgresData e connectionDB">
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources.local.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources.local.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/sql/createSchema.sql" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/sql/createSchema.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/data/postgres/PostgresData.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/data/postgres/PostgresData.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -417,23 +419,7 @@
       <option name="project" value="LOCAL" />
       <updated>1743250977682</updated>
     </task>
-    <task id="LOCAL-00025" summary="melhora da paginação, ainda se pode otimizar">
-      <option name="closed" value="true" />
-      <created>1743258952454</created>
-      <option name="number" value="00025" />
-      <option name="presentableId" value="LOCAL-00025" />
-      <option name="project" value="LOCAL" />
-      <updated>1743258952454</updated>
-    </task>
-    <task id="LOCAL-00026" summary="testes de requests">
-      <option name="closed" value="true" />
-      <created>1743260717866</created>
-      <option name="number" value="00026" />
-      <option name="presentableId" value="LOCAL-00026" />
-      <option name="project" value="LOCAL" />
-      <updated>1743260717866</updated>
-    </task>
-    <option name="localTasksCounter" value="27" />
+    <option name="localTasksCounter" value="25" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -472,8 +458,6 @@
     <MESSAGE value="DTOs do User" />
     <MESSAGE value="Paginação e yaml com as queries skip e limit" />
     <MESSAGE value="postgresData e connectionDB" />
-    <MESSAGE value="melhora da paginação, ainda se pode otimizar" />
-    <MESSAGE value="testes de requests" />
-    <option name="LAST_COMMIT_MESSAGE" value="testes de requests" />
+    <option name="LAST_COMMIT_MESSAGE" value="postgresData e connectionDB" />
   </component>
 </project>
