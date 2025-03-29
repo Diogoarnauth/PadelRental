@@ -22,7 +22,7 @@ create table courts (
   cid int references clubs(cid)
 );
 
-CREATE TABLE rentals (
+create table rentals (
   rid serial PRIMARY KEY,
   date timestamp,
   duration int, -- in hours

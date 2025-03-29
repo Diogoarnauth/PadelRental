@@ -1,12 +1,10 @@
 package pt.isel.ls.data.postgres
 
 
-
 import AlreadyExistsException
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.toJavaLocalDateTime
-import org.postgresql.jdbc.EscapedFunctions.USER
 import pt.isel.ls.data.dataMem.IClubData
 import pt.isel.ls.data.dataMem.ICourtsData
 import pt.isel.ls.data.dataMem.IRentalData
@@ -18,7 +16,6 @@ import pt.isel.ls.webApi.model.User
 import java.sql.Connection
 import java.sql.ResultSet
 import java.sql.SQLException
-import java.sql.Timestamp
 import java.util.*
 
 class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
@@ -227,15 +224,20 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
 
     override fun getListOfRentalsByUser(userId: Int, skip: Int, limit: Int): List<Rental> =
         dbOperation {
-            val rs = executeQuery(it, "SELECT * FROM rentals WHERE user_id = ? OFFSET ? LIMIT ?", userId, skip, limit)
+            val rs = executeQuery(it, "SELECT * FROM rentals WHERE uid = ? OFFSET ? LIMIT ?", userId, skip, limit)
             val list = mutableListOf<Rental>()
+
             while (rs.next()) {
+                val rawDate = rs.getString("date").replace(" ", "T")
+                val date = LocalDateTime.parse(rawDate)
+
                 list.add(
-                    Rental(rs.getInt("rid"),
+                    Rental(
+                        rs.getInt("rid"),
                         rs.getInt("uid"),
-                        0,
+                        rs.getInt("crid"),
                         rs.getInt("cid"),
-                        LocalDateTime.parse(rs.getString("date")),
+                        date,
                         rs.getInt("duration")
                     )
                 )
@@ -243,9 +245,10 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
             list
         }
 
+
     override fun getAvailableHours(cid: Int, crid: Int, date: LocalDate): List<Int> =
         dbOperation {
-            val rs = executeQuery(it, "SELECT EXTRACT(HOUR FROM date) as hour FROM rentals WHERE court_id = ? AND DATE(date) = ?", crid, date.toString())
+            val rs = executeQuery(it, "SELECT EXTRACT(HOUR FROM date) as hour FROM rentals WHERE crid = ? AND DATE(date) = ?", crid, date.toString())
             val bookedHours = mutableListOf<Int>()
             while (rs.next()) {
                 bookedHours.add(rs.getInt("hour"))
@@ -256,7 +259,7 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
 
     override fun getRentalsByDate(cid: Int, crid: Int, date: LocalDate?, skip: Int, limit: Int): List<Rental> =
         dbOperation {
-            val query = if (date != null) "SELECT * FROM rentals WHERE court_id = ? AND DATE(date) = ? OFFSET ? LIMIT ?" else "SELECT * FROM rentals WHERE court_id = ? OFFSET ? LIMIT ?"
+            val query = if (date != null) "SELECT * FROM rentals WHERE crid = ? AND DATE(date) = ? OFFSET ? LIMIT ?" else "SELECT * FROM rentals WHERE crid = ? OFFSET ? LIMIT ?"
             val rs = if (date != null)
                 executeQuery(it, query, crid, date.toString(), skip, limit)
             else
@@ -264,12 +267,16 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
 
             val list = mutableListOf<Rental>()
             while (rs.next()) {
+                val rawDate = rs.getString("date").replace(" ", "T")
+                val date = LocalDateTime.parse(rawDate)
+
+
                 list.add(
                     Rental(rs.getInt("rid"),
                         rs.getInt("uid"),
                         0,
                         rs.getInt("cid"),
-                        LocalDateTime.parse(rs.getString("date")),
+                        date,
                         rs.getInt("duration")
                     )
                 )
