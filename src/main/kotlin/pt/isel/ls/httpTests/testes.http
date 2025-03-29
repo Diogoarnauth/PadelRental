@@ -67,15 +67,14 @@ GET http://localhost:8080/rental/1
 
 ###
 POST http://localhost:8080/rental
-Authorization: Basic {{token}}
+Authorization: Bearer {{token}}
 Content-Type: application/json
-
 
 {
   "user" : 1,
   "cid" : 1,
   "crid" : 1,
-  "date": "2025-03-12T14:30:00",
+  "date": "2025-04-29T14:30:00",
   "duration" : 1
 }
 
