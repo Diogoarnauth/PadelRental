@@ -44,7 +44,7 @@ class CourtsTest {
 
     @Test
     fun getTheCourtsInAGivenClubSuccess() {
-        val courts = courtsService.getTheCourtsInAGivenClub(1)
+        val courts = courtsService.getTheCourtsInAGivenClub(1,0,5)
         assertTrue(courts.isNotEmpty())
         assertEquals(Court("A24", 1, 1), courts.first())
     }
@@ -52,7 +52,7 @@ class CourtsTest {
     @Test
     fun getTheCourtsInAGivenClubFailureByNullCid() {
         val exception = assertFailsWith<MissingParameterException> {
-            courtsService.getTheCourtsInAGivenClub(null)
+            courtsService.getTheCourtsInAGivenClub(null, 0, 5)
         }
         assertEquals("Missing or invalid club identifier", exception.message)
     }
@@ -60,7 +60,7 @@ class CourtsTest {
     @Test
     fun getTheCourtsInAGivenClubFailureByInvalidCid() {
         val exception = assertFailsWith<InvalidParameterException> {
-            courtsService.getTheCourtsInAGivenClub(999)
+            courtsService.getTheCourtsInAGivenClub(30, 0, 5)
         }
         assertEquals("Club not Valid", exception.message)
     }
@@ -68,7 +68,7 @@ class CourtsTest {
     @Test
     fun newCourtSuccess() {
         val crid = courtsService.newCourt("A36", 1, "51454620-c5f7-4a03-9661-b8c3a3af5afc")
-        assertEquals(3, crid)
+        assertEquals(7, crid)
     }
 
     @Test

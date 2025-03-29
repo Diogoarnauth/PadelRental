@@ -46,7 +46,7 @@ class ClubTest {
 
     @Test
     fun getAllClubsSuccess() {
-        val clubs = clubService.getClubs()
+        val clubs = clubService.getClubs(0, 5)
         assert(clubs is List<*>)
         assert((clubs as List<*>).isNotEmpty())
     }

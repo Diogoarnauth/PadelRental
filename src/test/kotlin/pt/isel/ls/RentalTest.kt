@@ -189,14 +189,14 @@ class RentalTest {
             Rental(3, 1, 1, 1, LocalDateTime(2026, 3, 12, 17, 0), 2)
         )
 
-        assertEquals(ResultList, rentalServices.getListOfRentalsByUser(1))
+        assertEquals(ResultList, rentalServices.getListOfRentalsByUser(1, 0, 5))
     }
 
 
     @Test
     fun getListOfRentalsByUserFailureByInvalidUserId() {
         val exception = assertFailsWith<InvalidParameterException> {
-            rentalServices.getListOfRentalsByUser(10)
+            rentalServices.getListOfRentalsByUser(10, 0, 5)
         }
         assertEquals("User not Valid", exception.message)
 
@@ -232,7 +232,7 @@ class RentalTest {
     @Test
     fun getRentalsByDateSucess() {
 
-        val listRentals = rentalServices.getRentalsByDate(1, 1, LocalDate(2026, 3, 12))
+        val listRentals = rentalServices.getRentalsByDate(1, 1, LocalDate(2026, 3, 12), 0, 5)
         val forcedList =  listOf(Rental(2, 2,1, 1, LocalDateTime(2026, 3, 12, 14, 0), 2),
             Rental(3, 1,1, 1, LocalDateTime(2026, 3, 12, 17, 0), 2))
 
@@ -256,5 +256,75 @@ class RentalTest {
         }
         assertEquals("Club not Valid", exception.message)
 
+    }
+
+    @Test
+    fun getListOfRentalsByUserWithSkipAndLimitSuccess() {
+        val fullList = rentalServices.getListOfRentalsByUser(1, 0, 10)
+        assertEquals(2, fullList.size)
+
+        val firstRental = rentalServices.getListOfRentalsByUser(1, 0, 1)
+        assertEquals(1, firstRental.size)
+        assertEquals(fullList[0], firstRental[0])
+
+        val secondRental = rentalServices.getListOfRentalsByUser(1, 1, 1)
+        assertEquals(1, secondRental.size)
+        assertEquals(fullList[1], secondRental[0])
+    }
+
+    @Test
+    fun getListOfRentalsByUserWithSkipBeyondSizeReturnsEmpty() {
+        val result = rentalServices.getListOfRentalsByUser(1, 10, 5)
+        assertTrue(result.isEmpty())
+    }
+
+    @Test
+    fun getListOfRentalsByUserWithInvalidLimit() {
+        val exception = assertFailsWith<InvalidParameterException> {
+            rentalServices.getListOfRentalsByUser(1, 0, 0)
+        }
+        assertEquals("Limit not valid", exception.message)
+    }
+
+    @Test
+    fun getListOfRentalsByUserWithInvalidSkip() {
+        val exception = assertFailsWith<InvalidParameterException> {
+            rentalServices.getListOfRentalsByUser(1, -1, 1)
+        }
+        assertEquals("Skip not valid", exception.message)
+    }
+
+    @Test
+    fun getRentalsByDateWithSkipAndLimitSuccess() {
+        val fullList = rentalServices.getRentalsByDate(1, 1, LocalDate(2026, 3, 12), 0, 10)
+        assertEquals(2, fullList.size)
+
+        val first = rentalServices.getRentalsByDate(1, 1, LocalDate(2026, 3, 12), 0, 1)
+        val second = rentalServices.getRentalsByDate(1, 1, LocalDate(2026, 3, 12), 1, 1)
+
+        assertEquals(fullList[0], first[0])
+        assertEquals(fullList[1], second[0])
+    }
+
+    @Test
+    fun getRentalsByDateWithSkipBeyondSizeReturnsEmpty() {
+        val result = rentalServices.getRentalsByDate(1, 1, LocalDate(2026, 3, 12), 10, 5)
+        assertTrue(result.isEmpty())
+    }
+
+    @Test
+    fun getRentalsByDateWithInvalidLimit() {
+        val exception = assertFailsWith<InvalidParameterException> {
+            rentalServices.getRentalsByDate(1, 1, LocalDate(2026, 3, 12), 0, 0)
+        }
+        assertEquals("Limit not valid", exception.message)
+    }
+
+    @Test
+    fun getRentalsByDateWithInvalidSkip() {
+        val exception = assertFailsWith<InvalidParameterException> {
+            rentalServices.getRentalsByDate(1, 1, LocalDate(2026, 3, 12), -1, 1)
+        }
+        assertEquals("Skip not valid", exception.message)
     }
 }

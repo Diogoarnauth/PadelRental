@@ -4,10 +4,42 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="df89dff7-cec8-496f-9e42-5c49ec3339bf" name="Changes" comment="update dos schemas">
+    <list default="true" id="df89dff7-cec8-496f-9e42-5c49ec3339bf" name="Changes" comment="DTOs do User">
+      <change afterPath="$PROJECT_DIR$/.idea/git_toolbox_blame.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/git_toolbox_prj.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/Gradle__junit_junit_4_13_2.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/Gradle__org_checkerframework_checker_qual_3_48_3.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/Gradle__org_eclipse_jetty_jetty_http_12_0_16.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/Gradle__org_eclipse_jetty_jetty_io_12_0_16.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/Gradle__org_eclipse_jetty_jetty_server_12_0_16.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/Gradle__org_eclipse_jetty_jetty_util_12_0_16.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/Gradle__org_eclipse_jetty_websocket_jetty_websocket_core_common_12_0_16.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/Gradle__org_eclipse_jetty_websocket_jetty_websocket_core_server_12_0_16.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/Gradle__org_eclipse_jetty_websocket_jetty_websocket_jetty_api_12_0_16.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/Gradle__org_eclipse_jetty_websocket_jetty_websocket_jetty_common_12_0_16.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/Gradle__org_eclipse_jetty_websocket_jetty_websocket_jetty_server_12_0_16.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/Gradle__org_hamcrest_hamcrest_core_1_3.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/Gradle__org_http4k_http4k_core_6_1_0_1.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/Gradle__org_http4k_http4k_realtime_core_6_1_0_1.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/Gradle__org_http4k_http4k_server_jetty_6_1_0_1.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/Gradle__org_jetbrains_annotations_13_0.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/Gradle__org_jetbrains_kotlin_kotlin_stdlib_2_1_10.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/Gradle__org_jetbrains_kotlin_kotlin_test_2_1_10.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/Gradle__org_jetbrains_kotlin_kotlin_test_junit_2_1_10.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/Gradle__org_jetbrains_kotlinx_kotlinx_datetime_jvm_0_6_2.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/Gradle__org_jetbrains_kotlinx_kotlinx_serialization_core_jvm_1_8_0.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/Gradle__org_jetbrains_kotlinx_kotlinx_serialization_json_jvm_1_8_0.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/Gradle__org_postgresql_postgresql_42_7_5.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/Gradle__org_slf4j_slf4j_api_2_0_16.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/Gradle__org_slf4j_slf4j_simple_2_0_9.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules/2425-2-LEIC41N-G06.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules/2425-2-LEIC41N-G06.main.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules/2425-2-LEIC41N-G06.test.iml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/data/dataMem/PadelDataMem.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/data/dataMem/PadelDataMem.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/webApi/courtsWebApi.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/webApi/courtsWebApi.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/kotlin/pt/isel/ls/ClubsTest.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/kotlin/pt/isel/ls/ClubsTest.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/kotlin/pt/isel/ls/CourtsTest.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/kotlin/pt/isel/ls/CourtsTest.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/kotlin/pt/isel/ls/RentalTest.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/kotlin/pt/isel/ls/RentalTest.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -83,6 +115,7 @@
     "JUnit.ClubsTest.createClubFailureByToken.executor": "Run",
     "JUnit.ClubsTest.createClubSuccess.executor": "Run",
     "JUnit.ClubsTest.executor": "Run",
+    "JUnit.CourtsTest.executor": "Run",
     "JUnit.CourtsTest.getCourtFailureByInvalidCrid.executor": "Run",
     "JUnit.CourtsTest.getCourtFailureByNullCrid.executor": "Run",
     "JUnit.CourtsTest.getCourtSuccess.executor": "Run",
@@ -100,6 +133,7 @@
     "JUnit.RentalTest.getRentalsByDateFailureByInvalidCid.executor": "Run",
     "JUnit.RentalTest.getRentalsByDateFailureByInvalidCrid.executor": "Run",
     "JUnit.RentalTest.getRentalsByDateSucess.executor": "Run",
+    "JUnit.UserTest.executor": "Run",
     "JUnit.UserTest.getUserFailureByInvalidId.executor": "Run",
     "JUnit.UserTest.getUserFailureByNullId.executor": "Run",
     "JUnit.UserTest.getUserSuccess.executor": "Run",
@@ -132,85 +166,90 @@
       <recent name="C:\LEIC2425\2_semestre\LS\fase0\2425-2-LEIC41N-G06\src\main\kotlin\pt\isel\ls\server" />
     </key>
   </component>
-  <component name="RunManager" selected="Kotlin.CourtsServerKt">
-    <configuration name="UserTest.newUserFailureByBlankFields" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+  <component name="RunManager" selected="JUnit.RentalTest">
+    <configuration name="ClubTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="2425-2-LEIC41N-G06.test" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="pt.isel.ls.utils.*" />
+          <option name="PATTERN" value="pt.isel.ls.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
-      <option name="PACKAGE_NAME" value="pt.isel.ls.utils" />
-      <option name="MAIN_CLASS_NAME" value="pt.isel.ls.utils.UserTest" />
-      <option name="METHOD_NAME" value="newUserFailureByBlankFields" />
+      <option name="PACKAGE_NAME" value="pt.isel.ls" />
+      <option name="MAIN_CLASS_NAME" value="pt.isel.ls.ClubTest" />
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="CourtsTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="2425-2-LEIC41N-G06.test" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="pt.isel.ls.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="pt.isel.ls" />
+      <option name="MAIN_CLASS_NAME" value="pt.isel.ls.CourtsTest" />
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="CourtsTest.newCourtSuccess" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="2425-2-LEIC41N-G06.test" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="pt.isel.ls.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="pt.isel.ls" />
+      <option name="MAIN_CLASS_NAME" value="pt.isel.ls.CourtsTest" />
+      <option name="METHOD_NAME" value="newCourtSuccess" />
       <option name="TEST_OBJECT" value="method" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="UserTest.newUserFailureByExistingEmail" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="RentalTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="2425-2-LEIC41N-G06.test" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="pt.isel.ls.utils.*" />
+          <option name="PATTERN" value="pt.isel.ls.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
-      <option name="PACKAGE_NAME" value="pt.isel.ls.utils" />
-      <option name="MAIN_CLASS_NAME" value="pt.isel.ls.utils.UserTest" />
-      <option name="METHOD_NAME" value="newUserFailureByExistingEmail" />
-      <option name="TEST_OBJECT" value="method" />
+      <option name="PACKAGE_NAME" value="pt.isel.ls" />
+      <option name="MAIN_CLASS_NAME" value="pt.isel.ls.RentalTest" />
+      <option name="TEST_OBJECT" value="class" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="UserTest.newUserFailureByInvalidEmailFormat" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="UserTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="2425-2-LEIC41N-G06.test" />
       <extension name="coverage">
         <pattern>
-          <option name="PATTERN" value="pt.isel.ls.utils.*" />
+          <option name="PATTERN" value="pt.isel.ls.*" />
           <option name="ENABLED" value="true" />
         </pattern>
       </extension>
-      <option name="PACKAGE_NAME" value="pt.isel.ls.utils" />
-      <option name="MAIN_CLASS_NAME" value="pt.isel.ls.utils.UserTest" />
-      <option name="METHOD_NAME" value="newUserFailureByInvalidEmailFormat" />
-      <option name="TEST_OBJECT" value="method" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="UserTest.newUserSuccess" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="2425-2-LEIC41N-G06.test" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="pt.isel.ls.utils.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="pt.isel.ls.utils" />
-      <option name="MAIN_CLASS_NAME" value="pt.isel.ls.utils.UserTest" />
-      <option name="METHOD_NAME" value="newUserSuccess" />
-      <option name="TEST_OBJECT" value="method" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-    <configuration name="CourtsServerKt" type="JetRunConfigurationType" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="pt.isel.ls.http.CourtsServerKt" />
-      <module name="2425-2-LEIC41N-G06.main" />
+      <option name="PACKAGE_NAME" value="pt.isel.ls" />
+      <option name="MAIN_CLASS_NAME" value="pt.isel.ls.UserTest" />
+      <option name="TEST_OBJECT" value="class" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Kotlin.CourtsServerKt" />
-        <item itemvalue="JUnit.UserTest.newUserFailureByBlankFields" />
-        <item itemvalue="JUnit.UserTest.newUserFailureByInvalidEmailFormat" />
-        <item itemvalue="JUnit.UserTest.newUserFailureByExistingEmail" />
-        <item itemvalue="JUnit.UserTest.newUserSuccess" />
+        <item itemvalue="JUnit.RentalTest" />
+        <item itemvalue="JUnit.UserTest" />
+        <item itemvalue="JUnit.CourtsTest.newCourtSuccess" />
+        <item itemvalue="JUnit.CourtsTest" />
+        <item itemvalue="JUnit.ClubTest" />
       </list>
     </recent_temporary>
   </component>
@@ -402,39 +441,7 @@
       <option name="project" value="LOCAL" />
       <updated>1743074387205</updated>
     </task>
-    <task id="LOCAL-00023" summary="Paginação e yaml com as queries skip e limit">
-      <option name="closed" value="true" />
-      <created>1743179200200</created>
-      <option name="number" value="00023" />
-      <option name="presentableId" value="LOCAL-00023" />
-      <option name="project" value="LOCAL" />
-      <updated>1743179200200</updated>
-    </task>
-    <task id="LOCAL-00024" summary="postgresData e connectionDB">
-      <option name="closed" value="true" />
-      <created>1743250977682</created>
-      <option name="number" value="00024" />
-      <option name="presentableId" value="LOCAL-00024" />
-      <option name="project" value="LOCAL" />
-      <updated>1743250977682</updated>
-    </task>
-    <task id="LOCAL-00025" summary="melhora da paginação, ainda se pode otimizar">
-      <option name="closed" value="true" />
-      <created>1743258952454</created>
-      <option name="number" value="00025" />
-      <option name="presentableId" value="LOCAL-00025" />
-      <option name="project" value="LOCAL" />
-      <updated>1743258952454</updated>
-    </task>
-    <task id="LOCAL-00026" summary="testes de requests">
-      <option name="closed" value="true" />
-      <created>1743260717866</created>
-      <option name="number" value="00026" />
-      <option name="presentableId" value="LOCAL-00026" />
-      <option name="project" value="LOCAL" />
-      <updated>1743260717866</updated>
-    </task>
-    <option name="localTasksCounter" value="27" />
+    <option name="localTasksCounter" value="23" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -471,10 +478,6 @@
     <MESSAGE value="minimas alterações" />
     <MESSAGE value="Mais testes e rentalTest" />
     <MESSAGE value="DTOs do User" />
-    <MESSAGE value="Paginação e yaml com as queries skip e limit" />
-    <MESSAGE value="postgresData e connectionDB" />
-    <MESSAGE value="melhora da paginação, ainda se pode otimizar" />
-    <MESSAGE value="testes de requests" />
-    <option name="LAST_COMMIT_MESSAGE" value="testes de requests" />
+    <option name="LAST_COMMIT_MESSAGE" value="DTOs do User" />
   </component>
 </project>
