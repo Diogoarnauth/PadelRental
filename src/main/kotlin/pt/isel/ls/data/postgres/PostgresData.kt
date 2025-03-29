@@ -141,7 +141,7 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
             val rs = executeQuery(it, "SELECT * FROM courts WHERE crid = ?", crid)
             if (rs.next())
                 Court(rs.getString("name"),
-                    rs.getInt("club"),
+                    rs.getInt("cid"),
                     rs.getInt("crid")
                 )
             else null
@@ -156,7 +156,7 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
             while (rs.next()) {
                 list.add(
                     Court(rs.getString("name"),
-                        rs.getInt("club"),
+                        rs.getInt("cid"),
                         rs.getInt("crid")
                     )
                 )
