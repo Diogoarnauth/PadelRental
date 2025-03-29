@@ -157,7 +157,7 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
         // apenas verifica se já existe alguma rental para um dado campo de um certo clube áquela hora, sem interessar o user e a duration
         if (rentals.find {
                 (it.cid == cid && it.crid == crid &&
-                        it.date < date && date < LocalDateTime(
+                        it.date <= date && date <= LocalDateTime(
                     it.date.year,
                     it.date.monthNumber,
                     it.date.dayOfMonth,
@@ -166,10 +166,10 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
                 ))
                         ||
                         (it.cid == cid && it.crid == crid &&
-                                it.date > date && it.date < finalDate)
+                                it.date >= date && it.date <= finalDate)
                         ||
                         (it.cid == cid && it.crid == crid &&
-                                it.date > date && finalDate > LocalDateTime(
+                                it.date >= date && finalDate >= LocalDateTime(
                             it.date.year,
                             it.date.monthNumber,
                             it.date.dayOfMonth,
