@@ -14,7 +14,12 @@ Content-Type: application/json
 }
 
 
+
+
+
+
 ###clubs tests
+
 GET http://localhost:8080/club/4
 
 GET http://localhost:8080/clubs
@@ -28,6 +33,9 @@ Content-Type: application/json
     "name": "PADLE CLUB",
     "owner": 1
 }
+
+
+
 
 
 ###courts tests
@@ -44,6 +52,44 @@ Content-Type: application/json
   "cid": 1
 }
 
+###
+GET http://localhost:8080/courts/club/1
+
+
+
+
+
+        "rental/{cid}/{crid/{data}" bind GET to ::getAvailableHours
+
 
 ###Rentals tests
+GET http://localhost:8080/rental/1
+
+###
+POST http://localhost:8080/rental
+Authorization: Basic {{token}}
+Content-Type: application/json
+
+
+{
+  "user" : 1,
+  "cid" : 1,
+  "crid" : 1,
+  "date": "2025-03-12T14:30:00",
+  "duration" : 1
+}
+
+###
 GET http://localhost:8080/rental/list/1
+
+###
+GET http://localhost:8080/rental/1/1
+
+###
+GET http://localhost:8080/rental/1/2/2025-04-01
+
+
+
+
+
+
