@@ -69,8 +69,8 @@ class CourtsWebApi(private val courtsService: CourtsService){
         println("getTheCourtsInAGivenClub")
         val cid = req.path("cid")?.toInt()
         return try {
-            val limit = req.query("limit")?.toInt() ?: 2
-            val skip = req.query("skip")?.toInt() ?: 0
+            val limit = req.query("limit")?.toInt() ?: 1
+            val skip = req.query("skip")?.toInt() ?: 2
 
             val courtsOfTheClub =courtsService.getTheCourtsInAGivenClub(cid, skip, limit)
 

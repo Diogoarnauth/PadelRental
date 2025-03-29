@@ -125,21 +125,25 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
 
     override fun getTheCourtsInAGivenClub(cid: Int, skip: Int, limit: Int): List<Court>? {
 
-        val courts = courts.filter { it.cid == cid }
-
         if (skip < 0 || skip !in 0 until courts.size) throw InvalidParameterException("Skip not valid")
-        if (limit <= 0 ) throw InvalidParameterException("Limit not valid")
+        if (limit <= 0) throw InvalidParameterException("Limit not valid")
 
-        val mList = mutableListOf(courts[skip]) //cria já com o inicial
+        var list = emptyList<Court>() //cria já com o inicial
 
-        for (i in 1 until limit) {
-            if (skip + i >= courts.size) {
-                break
-            }
-            mList.add(courts[skip + i])
+        for (i in 0 until courts.size) {
+
+            if (list.size == skip + limit) break
+
+
+            if (courts[i].cid == cid) list = list + courts[i]
+
         }
+        if (list.size < skip) return null
 
-        return mList
+        println("list $list")
+
+        return list.drop(skip)
+
     }
 
 
@@ -149,48 +153,64 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
 
     override fun newRental(user: Int, cid: Int, crid: Int, date: LocalDateTime, duration: Int): Int {
 
-        val finalDate =  LocalDateTime(date.year, date.monthNumber, date.dayOfMonth,date.hour + duration, date.minute)
+        val finalDate = LocalDateTime(date.year, date.monthNumber, date.dayOfMonth, date.hour + duration, date.minute)
         // apenas verifica se já existe alguma rental para um dado campo de um certo clube áquela hora, sem interessar o user e a duration
-        if(rentals.find {
+        if (rentals.find {
                 (it.cid == cid && it.crid == crid &&
-                        it.date < date &&  date < LocalDateTime(it.date.year, it.date.monthNumber, it.date.dayOfMonth,it.date.hour + duration, it.date.minute))
+                        it.date < date && date < LocalDateTime(
+                    it.date.year,
+                    it.date.monthNumber,
+                    it.date.dayOfMonth,
+                    it.date.hour + duration,
+                    it.date.minute
+                ))
                         ||
-                (it.cid == cid && it.crid == crid &&
-                        it.date > date && it.date < finalDate)
+                        (it.cid == cid && it.crid == crid &&
+                                it.date > date && it.date < finalDate)
                         ||
-                (it.cid == cid && it.crid == crid &&
-                        it.date > date && finalDate > LocalDateTime(it.date.year, it.date.monthNumber, it.date.dayOfMonth,it.date.hour + duration, it.date.minute))
+                        (it.cid == cid && it.crid == crid &&
+                                it.date > date && finalDate > LocalDateTime(
+                            it.date.year,
+                            it.date.monthNumber,
+                            it.date.dayOfMonth,
+                            it.date.hour + duration,
+                            it.date.minute
+                        ))
 
-        } != null) throw AlreadyExistsException("Court Already reserved")
+            } != null) throw AlreadyExistsException("Court Already reserved")
 
 
-        val rental = Rental(rentals.last().id +1, user ,cid, crid, date, duration)
+        val rental = Rental(rentals.last().id + 1, user, cid, crid, date, duration)
         rentals.add(rental)
         return rentals.last().id
     }
 
-    override fun getListOfRentalsByUser(userId: Int, skip:Int, limit: Int): List<Rental> {
+    override fun getListOfRentalsByUser(userId: Int, skip: Int, limit: Int): List<Rental> {
+        if (skip < 0) throw InvalidParameterException("Skip not valid")
+        if (limit <= 0) throw InvalidParameterException("Limit not valid")
 
-        val rentals = rentals.filter { it.user == userId }
+        val result = mutableListOf<Rental>()
+        var count = 0
 
-        if (skip < 0 || skip !in 0 until rentals.size) throw InvalidParameterException("Skip not valid")
-        if (limit <= 0 ) throw InvalidParameterException("Limit not valid")
-
-        val mList = mutableListOf(rentals[skip]) //cria já com o inicial
-
-        for (i in 1 until limit) {
-            if (skip + i >= rentals.size) {
-                break
+        for (rental in rentals) {
+            if (rental.user == userId) {
+                if (count >= skip && result.size < limit) {
+                    result.add(rental)
+                }
+                count++
+                if (result.size == limit) break
             }
-            mList.add(rentals[skip + i])
         }
 
-        return mList
+        if (count <= skip) return emptyList()
 
+        return result
     }
 
+
     override fun getAvailableHours(cid: Int, crid: Int, date: LocalDate): List<Int> {
-        val rentalsFiltered = rentals.filter {it.cid == cid && it.crid == crid && it.date.dayOfMonth == date.dayOfMonth && it.date.monthNumber == date.monthNumber && it.date.year == date.year }
+        val rentalsFiltered =
+            rentals.filter { it.cid == cid && it.crid == crid && it.date.dayOfMonth == date.dayOfMonth && it.date.monthNumber == date.monthNumber && it.date.year == date.year }
         val nonAvailableHours = rentalsFiltered.flatMap { rental ->
             (rental.date.hour until rental.date.hour + rental.duration).toList()
         }.toSet()
@@ -200,12 +220,36 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
 
     override fun getRentalsByDate(cid: Int, crid: Int, date: LocalDate?, skip: Int, limit: Int): List<Rental> {
 
+        if (skip < 0) throw InvalidParameterException("Skip not valid")
+        if (limit <= 0) throw InvalidParameterException("Limit not valid")
+
         if (date != null) {
 
-            val rentals = rentals.filter { it.cid == cid && it.crid == crid && it.date.dayOfMonth == date.dayOfMonth && it.date.monthNumber == date.monthNumber && it.date.year == date.year  }
+            val result = mutableListOf<Rental>()
+            var count = 0
 
-            if (skip < 0 || skip !in 0 until rentals.size) throw InvalidParameterException("Skip not valid")
-            if (limit <= 0 ) throw InvalidParameterException("Limit not valid")
+            for (rental in rentals) {
+                if (rental.cid == cid &&
+                    rental.crid == crid &&
+                    rental.date.dayOfMonth == date.dayOfMonth &&
+                    rental.date.monthNumber == date.monthNumber &&
+                    rental.date.year == date.year
+                ) {
+
+
+                    if (count >= skip && result.size < limit) {
+                        result.add(rental)
+                    }
+                    count++
+                    if (result.size == limit) break
+                }
+            }
+
+            if (count <= skip) return emptyList()
+
+            return result
+
+            /* val rentals = rentals.filter { it.cid == cid && it.crid == crid && it.date.dayOfMonth == date.dayOfMonth && it.date.monthNumber == date.monthNumber && it.date.year == date.year  }
 
             val mList = mutableListOf(rentals[skip]) //cria já com o inicial
 
@@ -216,9 +260,30 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
                 mList.add(rentals[skip + i])
             }
 
-            return mList
+            return mList*/
 
-        }else {
+        } else {
+
+
+            val result = mutableListOf<Rental>()
+            var count = 0
+
+            for (rental in rentals) {
+                if (rental.cid == cid && rental.crid == crid) {
+                    if (count >= skip && result.size < limit) {
+                        result.add(rental)
+                    }
+                    count++
+                    if (result.size == limit) break
+                }
+            }
+
+            if (count <= skip) return emptyList()
+
+            return result
+
+
+            /*
             val rentals = rentals.filter { it.cid == cid && it.crid == crid  }
 
             if (skip < 0 || skip !in 0 until rentals.size) throw InvalidParameterException("Skip not valid")
@@ -235,8 +300,7 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
 
             return mList
         }
-
+*/
+        }
     }
-
-
 }
