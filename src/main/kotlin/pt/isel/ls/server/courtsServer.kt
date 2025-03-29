@@ -16,12 +16,14 @@ import org.slf4j.LoggerFactory
 import pt.isel.ls.data.dataMem.*
 import org.http4k.routing.static
 import org.http4k.routing.bind
+import pt.isel.ls.data.postgres.PostgresData
+
 private val docsRoute = "/docs" bind static(Classpath("public"))
 
 private val logger = LoggerFactory.getLogger("pt.isel.ls.server.courtsServer")
 
 fun main() {
-    val padelData = PadelDataMem()//Postgrees()
+    val padelData = PostgresData()//Postgrees()
 
     val userService = UserService(padelData as IUserData)
     val userWebApi = UserWebApi(userService)
