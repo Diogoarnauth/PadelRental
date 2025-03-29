@@ -61,10 +61,10 @@ class ClubWebApi(private val clubService: ClubService) {
 
     fun newClub(req: Request ): Response {
         println("newClubWAPI")
-        val token = req.header("Authorization")?.removePrefix("Bearer ")?.trim()
+        val token = req.header("Authorization")?.removePrefix("Bearer")?.trim()
         println("Token: $token")
         val clubName = Json.decodeFromString<ClubRequest>(req.bodyString())
-        println("clubName: ${clubName.name}")
+        println("clubName: ${clubName}")
         return try {
             val cid = clubService.newClub(clubName.name, token)
 

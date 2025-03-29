@@ -63,6 +63,8 @@ GET http://localhost:8080/courts/club/1
 
 
 ###Rentals tests
+
+
 GET http://localhost:8080/rental/1
 
 ###
@@ -86,8 +88,6 @@ GET http://localhost:8080/rental/1/1
 
 ###
 GET http://localhost:8080/rental/1/2/2025-04-01
-
-
 
 
 

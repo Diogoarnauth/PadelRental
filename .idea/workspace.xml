@@ -4,12 +4,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="df89dff7-cec8-496f-9e42-5c49ec3339bf" name="Changes" comment="correção teste http">
-      <change afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/gradle.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/kotlinc.xml" afterDir="false" />
+    <list default="true" id="df89dff7-cec8-496f-9e42-5c49ec3339bf" name="Changes" comment="otimização da paginação">
+      <change beforePath="$PROJECT_DIR$/.idea/gradle.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/gradle.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/DTOs/ClubsDTOs.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/DTOs/ClubsDTOs.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/data/postgres/ConnectionDB.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/data/postgres/ConnectionDB.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/data/postgres/PostgresData.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/data/postgres/PostgresData.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/httpTests/testes.http" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/httpTests/testes.http" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/services/clubServices.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/services/clubServices.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/webApi/clubWebApi.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/webApi/clubWebApi.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -29,12 +32,7 @@
         </task>
         <projects_view>
           <tree_state>
-            <expand>
-              <path>
-                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
-                <item name="phase1" type="f1a62948:ProjectNode" />
-              </path>
-            </expand>
+            <expand />
             <select />
           </tree_state>
         </projects_view>
@@ -62,16 +60,12 @@
   <component name="GitToolBoxStore">
     <option name="projectConfigVersion" value="5" />
   </component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/isel-leic-ls/2425-2-LEIC41N-G06.git",
-    "accountId": "0ea5a386-f90f-4944-92ef-db1b0e9db8d8"
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/isel-leic-ls/2425-2-LEIC41N-G06.git&quot;,
+    &quot;accountId&quot;: &quot;a9cd5bc9-0c44-48a2-8e26-0ab48d549262&quot;
   }
-}]]></component>
-  <component name="KubernetesApiPersistence"><![CDATA[{}]]></component>
-  <component name="KubernetesApiProvider"><![CDATA[{
-  "isMigrated": true
-}]]></component>
+}</component>
   <component name="MarkdownSettingsMigration">
     <option name="stateVersion" value="1" />
   </component>
@@ -88,8 +82,6 @@
   "keyToString": {
     "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "Gradle.Build 2425-2-LEIC41N-G06.executor": "Run",
-    "Gradle.Build phase1.executor": "Run",
-    "HTTP Request.testes | #9.executor": "Run",
     "JUnit.ClubTest.executor": "Run",
     "JUnit.ClubsTest.createClubFailureByExistingName.executor": "Run",
     "JUnit.ClubsTest.createClubFailureByOwnerNotExisting.executor": "Run",
@@ -145,10 +137,7 @@
       <recent name="C:\LEIC2425\2_semestre\LS\fase0\2425-2-LEIC41N-G06\src\main\kotlin\pt\isel\ls\server" />
     </key>
   </component>
-  <component name="RunManager" selected="HTTP Request.testes | #9">
-    <configuration name="testes | #9" type="HttpClient.HttpRequestRunConfigurationType" factoryName="HTTP Request" temporary="true" nameIsGenerated="true" path="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/httpTests/testes.http" executionIdentifier="#9" index="9" runType="Run single request">
-      <method v="2" />
-    </configuration>
+  <component name="RunManager" selected="Kotlin.CourtsServerKt">
     <configuration name="UserTest.newUserFailureByBlankFields" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="2425-2-LEIC41N-G06.test" />
       <extension name="coverage">
@@ -197,30 +186,38 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="UserTest.newUserSuccess" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="2425-2-LEIC41N-G06.test" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="pt.isel.ls.utils.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="pt.isel.ls.utils" />
+      <option name="MAIN_CLASS_NAME" value="pt.isel.ls.utils.UserTest" />
+      <option name="METHOD_NAME" value="newUserSuccess" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="CourtsServerKt" type="JetRunConfigurationType" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="pt.isel.ls.http.CourtsServerKt" />
-      <shortenClasspath name="NONE" />
+      <module name="2425-2-LEIC41N-G06.main" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="HTTP Request.testes | #9" />
         <item itemvalue="Kotlin.CourtsServerKt" />
         <item itemvalue="JUnit.UserTest.newUserFailureByBlankFields" />
         <item itemvalue="JUnit.UserTest.newUserFailureByInvalidEmailFormat" />
         <item itemvalue="JUnit.UserTest.newUserFailureByExistingEmail" />
+        <item itemvalue="JUnit.UserTest.newUserSuccess" />
       </list>
     </recent_temporary>
-  </component>
-  <component name="SharedIndexes">
-    <attachedChunks>
-      <set>
-        <option value="bundled-jdk-9823dce3aa75-a94e463ab2e7-intellij.indexing.shared.core-IU-243.26053.27" />
-        <option value="bundled-js-predefined-d6986cc7102b-1632447f56bf-JavaScript-IU-243.26053.27" />
-      </set>
-    </attachedChunks>
   </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
@@ -233,7 +230,6 @@
       <workItem from="1742413486106" duration="3481000" />
       <workItem from="1743072977530" duration="1419000" />
       <workItem from="1743111355399" duration="4589000" />
-      <workItem from="1743278869604" duration="834000" />
     </task>
     <task id="LOCAL-00001" summary="Inicialização da dataMem users">
       <option name="closed" value="true" />
@@ -451,15 +447,7 @@
       <option name="project" value="LOCAL" />
       <updated>1743277943671</updated>
     </task>
-    <task id="LOCAL-00028" summary="correção teste http">
-      <option name="closed" value="true" />
-      <created>1743278973078</created>
-      <option name="number" value="00028" />
-      <option name="presentableId" value="LOCAL-00028" />
-      <option name="project" value="LOCAL" />
-      <updated>1743278973078</updated>
-    </task>
-    <option name="localTasksCounter" value="29" />
+    <option name="localTasksCounter" value="28" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -501,7 +489,58 @@
     <MESSAGE value="melhora da paginação, ainda se pode otimizar" />
     <MESSAGE value="testes de requests" />
     <MESSAGE value="otimização da paginação" />
-    <MESSAGE value="correção teste http" />
-    <option name="LAST_COMMIT_MESSAGE" value="correção teste http" />
+    <option name="LAST_COMMIT_MESSAGE" value="otimização da paginação" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="kotlin-line">
+          <url>file://$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/services/clubServices.kt</url>
+          <line>22</line>
+          <option name="timeStamp" value="4" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="kotlin-line">
+          <url>file://$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/data/postgres/PostgresData.kt</url>
+          <line>133</line>
+          <properties>
+            <option name="lambda-ordinal" value="-1" />
+          </properties>
+          <option name="timeStamp" value="7" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="kotlin-line">
+          <url>file://$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/webApi/clubWebApi.kt</url>
+          <line>65</line>
+          <option name="timeStamp" value="9" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="kotlin-line">
+          <url>file://$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/webApi/courtsWebApi.kt</url>
+          <line>46</line>
+          <option name="timeStamp" value="14" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="kotlin-line">
+          <url>file://$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/services/courtsServices.kt</url>
+          <line>19</line>
+          <option name="timeStamp" value="15" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="kotlin-line">
+          <url>file://$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/data/dataMem/PadelDataMem.kt</url>
+          <line>112</line>
+          <properties>
+            <option name="lambda-ordinal" value="-1" />
+          </properties>
+          <option name="timeStamp" value="16" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="kotlin-line">
+          <url>file://$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/webApi/rentalWebApi.kt</url>
+          <line>38</line>
+          <option name="timeStamp" value="20" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="kotlin-line">
+          <url>file://$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/services/rentalServices.kt</url>
+          <line>15</line>
+          <option name="timeStamp" value="21" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
 </project>

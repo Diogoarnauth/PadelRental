@@ -2,8 +2,10 @@ package pt.isel.ls.data.postgres
 
 
 
+import AlreadyExistsException
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.toJavaLocalDateTime
 import org.postgresql.jdbc.EscapedFunctions.USER
 import pt.isel.ls.data.dataMem.IClubData
 import pt.isel.ls.data.dataMem.ICourtsData
@@ -16,6 +18,7 @@ import pt.isel.ls.webApi.model.User
 import java.sql.Connection
 import java.sql.ResultSet
 import java.sql.SQLException
+import java.sql.Timestamp
 import java.util.*
 
 class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
@@ -38,65 +41,81 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
     }
 
 
-    override fun getUser(userId: Int): User =
+    override fun getUser(userId: Int): User? = //feito
         dbOperation {
             val rs = executeQuery(it, "SELECT * FROM users WHERE uid = ?", userId)
-            rs.next()
-            val user =
-                User(rs.getInt("uid"),
+            return@dbOperation if (rs.next()) {
+                User(
+                    rs.getInt("uid"),
                     rs.getString("token"),
                     rs.getString("name"),
                     rs.getString("email")
                 )
-            user
+            } else {
+                null
+            }
         }
 
 
-    override fun newUser(name: String, email: String): List<String> =
+    override fun newUser(name: String, email: String): List<String> =  //feito
         dbOperation {
+
+            val rsCheck = executeQuery(it, "SELECT COUNT(*) FROM users WHERE email = ?", email)
+            rsCheck.next()
+            if (rsCheck.getInt(1) > 0) {
+                throw AlreadyExistsException("User already exists")
+            }
+
+
             val token = UUID.randomUUID().toString()
-            val  rs = executeQuery(it,
-                "INSERT INTO users (token, name, email) VALUES (?, ?, ?) RETURNING uid", // por conta do RETURNING, rs vai guardar o valor de uid criado ao ser inserido um novo utilizador na tabela
+            val rs = executeQuery(
+                it,
+                "INSERT INTO users (token, name, email) VALUES (?, ?, ?) RETURNING uid",
                 token,
                 name,
                 email
-                )
+            )
             rs.next()
             val newId = rs.getInt(1)
-            val idAndToken = listOf(token, newId.toString())
-            idAndToken
+            listOf(token, newId.toString())
         }
+
 
 
 
     override fun validateToken(token: String?): User? =
         dbOperation {
-            if (token == null)  null
             val rs = executeQuery(it, "SELECT * FROM users WHERE token = ?", token!!)
-            if (rs.next())
-                User(rs.getInt("uid"),
+            return@dbOperation if (rs.next()) {
+                User(
+                    rs.getInt("uid"),
                     rs.getString("token"),
                     rs.getString("name"),
                     rs.getString("email")
                 )
-            else null
+            } else {
+                null
+            }
         }
 
 
 
-    override fun getClub(clubId: Int): Club? =
+    override fun getClub(clubId: Int): Club? =  //feito
         dbOperation {
             val rs = executeQuery(it, "SELECT * FROM clubs WHERE cid = ?", clubId)
-            rs.next()
-            val club =
-                Club(rs.getInt("cid"),
+            return@dbOperation if (rs.next()) {
+                Club(
+                    rs.getInt("cid"),
                     rs.getString("name"),
                     rs.getInt("owner")
                 )
-             club
+            } else {
+                null
+            }
         }
 
-    override fun getAllClubs(skip: Int, limit: Int): MutableList<Club> =
+
+    override fun getAllClubs(skip: Int, limit: Int): MutableList<Club> =  //feito
         dbOperation {
             val rs = executeQuery(it, "SELECT * FROM clubs OFFSET ? LIMIT ?", skip, limit)
             val list = mutableListOf<Club>()
@@ -127,7 +146,7 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
     override fun newCourt(name: String, cid: Int): Int =
         dbOperation {
             val  rs = executeQuery(it,
-                "INSERT INTO courts ( name, club) VALUES ( ?, ?) RETURNING crid",
+                "INSERT INTO courts ( name, cid) VALUES ( ?, ?) RETURNING crid",
                 name,
                 cid
             )
@@ -151,7 +170,7 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
 
     override fun getTheCourtsInAGivenClub(cid: Int, skip: Int, limit: Int): List<Court>? =
         dbOperation {
-            val rs = executeQuery(it, "SELECT * FROM courts WHERE club = ? OFFSET ? LIMIT ?", cid, skip, limit)
+            val rs = executeQuery(it, "SELECT * FROM courts WHERE cid = ? OFFSET ? LIMIT ?", cid, skip, limit)
             val list = mutableListOf<Court>()
             while (rs.next()) {
                 list.add(
@@ -166,25 +185,45 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
 
     override fun getRental(rentalId: Int): Rental? =
         dbOperation {
-            val rs = executeQuery(it,"SELECT * FROM rentals WHERE rid = ?", rentalId)
-            if (rs.next())
-                Rental(rs.getInt("rid"),
+            val rs = executeQuery(it, "SELECT * FROM rentals WHERE rid = ?", rentalId)
+            if (rs.next()) {
+                val rawDate = rs.getString("date").replace(" ", "T")
+                val date = LocalDateTime.parse(rawDate)
+
+                Rental(
+                    rs.getInt("rid"),
                     rs.getInt("uid"),
-                    0,
                     rs.getInt("cid"),
-                    LocalDateTime.parse(rs.getString("date")),
+                    rs.getInt("crid"),
+                    date,
                     rs.getInt("duration")
                 )
-            else null
+            } else {
+                null
+            }
         }
+
 
     override fun newRental(user: Int, cid: Int, crid: Int, date: LocalDateTime, duration: Int): Int =
         dbOperation {
-            val rs = executeQuery(it, "INSERT INTO rentals (user_id, court_id, date, duration) VALUES (?, ?, ?, ?) RETURNING rid", user, crid, date.toString(), duration)
+            val javaDate = date.toJavaLocalDateTime()
+
+            val rs = executeQuery(
+                it,
+                "INSERT INTO rentals (uid, cid, crid, date, duration) VALUES (?, ?, ?, ?, ?) RETURNING rid",
+                user,
+                cid,
+                crid,
+                javaDate,
+                duration
+            )
+
             rs.next()
-            val rid = rs.getInt("rid")
-            rid
+            rs.getInt("rid")
         }
+
+
+
 
     override fun getListOfRentalsByUser(userId: Int, skip: Int, limit: Int): List<Rental> =
         dbOperation {

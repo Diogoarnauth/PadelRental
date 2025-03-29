@@ -20,8 +20,10 @@ class ClubService(private val clubData: IClubData, private val usersData: IUserD
     }
 
     fun newClub (name:String, token : String?):Int{ //verificar se o token pertence ao owner
-
+        println("entrou no newClub")
         val owner = usersData.validateToken(token) ?: throw TokenNotValidException("Token Not Valid")
+
+        println("owner $owner")
 
         usersData.getUser(owner.uid) ?: throw  InvalidParameterException("Invalid user")
 
