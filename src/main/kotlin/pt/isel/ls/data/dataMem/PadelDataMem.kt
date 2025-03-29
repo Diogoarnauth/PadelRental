@@ -24,7 +24,11 @@ val clubs =
 
 var courts = mutableListOf(
     Court("A24", 1,1),
-    Court("A90", 1,2)
+    Court("A90", 1,2),
+    Court("ahhh", 2,3),
+    Court("bhhhh", 1,4),
+    Court("A24ahah", 1,5),
+    Court("A9hahaha0", 1,6)
 )
 
 val rentals =
@@ -45,13 +49,13 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
 
     override fun newUser(name: String, email: String): List<String> { //
 
-        val searchEmail = users.filter {it.email == email}
-        if(searchEmail.isNotEmpty()){
+        val searchEmail = users.filter { it.email == email }
+        if (searchEmail.isNotEmpty()) {
             throw AlreadyExistsException("User already exists")
         }
 
-        val token =  UUID.randomUUID().toString()
-        val user = User(users.last().uid +1,token, name, email)
+        val token = UUID.randomUUID().toString()
+        val user = User(users.last().uid + 1, token, name, email)
 
         users.add(user)
 
@@ -62,7 +66,7 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
     }
 
     override fun validateToken(token: String?): User? {
-        return users.find {it.token == token}
+        return users.find { it.token == token }
 
     }
 
@@ -75,25 +79,29 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
 
     override fun getAllClubs(skip: Int, limit: Int): MutableList<Club> {
 
-        if(skip < 0 || skip !in 0 until clubs.size) throw InvalidParameterException("Skip not valid")
-        if(limit <= 0 || clubs.size - skip < limit) throw InvalidParameterException("Limit not valid")
+        if (skip < 0 || skip !in 0 until clubs.size) throw InvalidParameterException("Skip not valid")
+        if (limit <= 0) throw InvalidParameterException("Limit not valid")
 
         val mList = mutableListOf(clubs[skip]) //cria já com o inicial
 
-        for(i in 1 until limit) mList.add(clubs[skip + i])
-
+        for (i in 1 until limit) {
+            if (skip + i >= clubs.size) {
+                break
+            }
+            mList.add(clubs[skip + i])
+        }
         return mList
     }
 
     override fun newClub(name: String, owner: Int): Int {
 
-        val club = Club(clubs.last().cid +1, name, owner)
+        val club = Club(clubs.last().cid + 1, name, owner)
 
-        val searchClubs = clubs.filter {it.name == club.name}
+        val searchClubs = clubs.filter { it.name == club.name }
         val searchIfClubALreadyExists = courts.filter { it.name == name }
 
-        if(searchClubs.isNotEmpty()) throw AlreadyExistsException("Club already exists")
-        if(searchIfClubALreadyExists.isNotEmpty()) throw AlreadyExistsException("Club already exists")
+        if (searchClubs.isNotEmpty()) throw AlreadyExistsException("Club already exists")
+        if (searchIfClubALreadyExists.isNotEmpty()) throw AlreadyExistsException("Club already exists")
 
         clubs.add(club)
 
@@ -106,8 +114,8 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
 
         if (searchForEqualCrid.isNotEmpty()) throw AlreadyExistsException("Court already exists")
 
-        courts.add(Court(name,cid,courts.last().crid + 1))
-        return  courts.last().crid
+        courts.add(Court(name, cid, courts.last().crid + 1))
+        return courts.last().crid
     }
 
     override fun getInfoOfACourt(crid: Int): Court? {
@@ -116,17 +124,24 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
     }
 
     override fun getTheCourtsInAGivenClub(cid: Int, skip: Int, limit: Int): List<Court>? {
+
         val courts = courts.filter { it.cid == cid }
 
-        if(skip < 0 || skip !in 0 until courts.size) throw InvalidParameterException("Skip not valid")
-        if(limit <= 0 || courts.size - skip < limit) throw InvalidParameterException("Limit not valid")
+        if (skip < 0 || skip !in 0 until courts.size) throw InvalidParameterException("Skip not valid")
+        if (limit <= 0 ) throw InvalidParameterException("Limit not valid")
 
         val mList = mutableListOf(courts[skip]) //cria já com o inicial
 
-        for(i in 1 until limit) mList.add(courts[skip + i])
+        for (i in 1 until limit) {
+            if (skip + i >= courts.size) {
+                break
+            }
+            mList.add(courts[skip + i])
+        }
 
         return mList
     }
+
 
     override fun getRental(rentalId: Int): Rental? {
         return rentals.find { it.id == rentalId } // se ñ houver é null
@@ -155,7 +170,23 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
     }
 
     override fun getListOfRentalsByUser(userId: Int, skip:Int, limit: Int): List<Rental> {
-        return rentals.filter { it.user == userId }
+
+        val rentals = rentals.filter { it.user == userId }
+
+        if (skip < 0 || skip !in 0 until rentals.size) throw InvalidParameterException("Skip not valid")
+        if (limit <= 0 ) throw InvalidParameterException("Limit not valid")
+
+        val mList = mutableListOf(rentals[skip]) //cria já com o inicial
+
+        for (i in 1 until limit) {
+            if (skip + i >= rentals.size) {
+                break
+            }
+            mList.add(rentals[skip + i])
+        }
+
+        return mList
+
     }
 
     override fun getAvailableHours(cid: Int, crid: Int, date: LocalDate): List<Int> {
@@ -168,8 +199,43 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
     }
 
     override fun getRentalsByDate(cid: Int, crid: Int, date: LocalDate?, skip: Int, limit: Int): List<Rental> {
-        if (date != null) return rentals.filter {it.cid == cid && it.crid == crid && it.date.dayOfMonth == date.dayOfMonth && it.date.monthNumber == date.monthNumber && it.date.year == date.year }
-        return rentals.filter {it.cid == cid && it.crid == crid }
+
+        if (date != null) {
+
+            val rentals = rentals.filter { it.cid == cid && it.crid == crid && it.date.dayOfMonth == date.dayOfMonth && it.date.monthNumber == date.monthNumber && it.date.year == date.year  }
+
+            if (skip < 0 || skip !in 0 until rentals.size) throw InvalidParameterException("Skip not valid")
+            if (limit <= 0 ) throw InvalidParameterException("Limit not valid")
+
+            val mList = mutableListOf(rentals[skip]) //cria já com o inicial
+
+            for (i in 1 until limit) {
+                if (skip + i >= rentals.size) {
+                    break
+                }
+                mList.add(rentals[skip + i])
+            }
+
+            return mList
+
+        }else {
+            val rentals = rentals.filter { it.cid == cid && it.crid == crid  }
+
+            if (skip < 0 || skip !in 0 until rentals.size) throw InvalidParameterException("Skip not valid")
+            if (limit <= 0) throw InvalidParameterException("Limit not valid")
+
+            val mList = mutableListOf(rentals[skip]) //cria já com o inicial
+
+            for (i in 1 until limit) {
+                if (skip + i >= rentals.size) {
+                    break
+                }
+                mList.add(rentals[skip + i])
+            }
+
+            return mList
+        }
+
     }
 
 
