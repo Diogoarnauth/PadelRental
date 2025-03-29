@@ -249,21 +249,7 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
 
             return result
 
-            /* val rentals = rentals.filter { it.cid == cid && it.crid == crid && it.date.dayOfMonth == date.dayOfMonth && it.date.monthNumber == date.monthNumber && it.date.year == date.year  }
-
-            val mList = mutableListOf(rentals[skip]) //cria já com o inicial
-
-            for (i in 1 until limit) {
-                if (skip + i >= rentals.size) {
-                    break
-                }
-                mList.add(rentals[skip + i])
-            }
-
-            return mList*/
-
         } else {
-
 
             val result = mutableListOf<Rental>()
             var count = 0
@@ -282,25 +268,6 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
 
             return result
 
-
-            /*
-            val rentals = rentals.filter { it.cid == cid && it.crid == crid  }
-
-            if (skip < 0 || skip !in 0 until rentals.size) throw InvalidParameterException("Skip not valid")
-            if (limit <= 0) throw InvalidParameterException("Limit not valid")
-
-            val mList = mutableListOf(rentals[skip]) //cria já com o inicial
-
-            for (i in 1 until limit) {
-                if (skip + i >= rentals.size) {
-                    break
-                }
-                mList.add(rentals[skip + i])
-            }
-
-            return mList
-        }
-*/
         }
     }
 }
