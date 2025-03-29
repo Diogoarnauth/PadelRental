@@ -22,12 +22,13 @@ create table courts (
   club int references clubs(cid)
 );
 
-create table rentals (
-  rid serial primary key,
+CREATE TABLE rentals (
+  rid serial PRIMARY KEY,
   date date,
   duration int, -- in hours
-  club_id int references clubs(cid)
-  user_id int references users(uid),
-  court_id int references courts(crid)
+  club_id int REFERENCES clubs(cid),
+  user_id int REFERENCES users(uid),
+  court_id int REFERENCES courts(crid)
 );
+
 
