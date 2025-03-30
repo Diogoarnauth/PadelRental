@@ -8,7 +8,7 @@ A etapa inicial do projeto teve como foco a conceção, modelação e desenvolvi
 Os diagramas abaixo ilustram o modelo Entidade-Relacionamento que representa os dados tratados pelo sistema.
 
 <p align="center">
-    <img src="./DiagramaDiagramaEntidadeRelacao.png" alt="Fig1" width="600" />
+    <img src="./DiagramaEntidadeRelacao.png" alt="Fig1" width="600" />
 </p>
 <p align="center">
   <em>Figura 1- Entity-Relationship Diagram</em>
