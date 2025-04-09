@@ -42,6 +42,8 @@ Content-Type: application/json
 ###courts tests
 GET http://localhost:8080/courts/2
 
+
+
 ###
 POST http://localhost:8080/courts
 Authorization: Bearer {{token}} 
