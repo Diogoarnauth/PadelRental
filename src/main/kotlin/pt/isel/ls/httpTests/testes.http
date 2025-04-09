@@ -20,7 +20,7 @@ Content-Type: application/json
 
 ###clubs tests
 
-GET http://localhost:8080/club/4
+GET http://localhost:8080/club/1
 
 GET http://localhost:8080/clubs
 
@@ -33,6 +33,7 @@ Content-Type: application/json
     "name": "PADLE CLUB",
     "owner": 1
 }
+
 
 
 
