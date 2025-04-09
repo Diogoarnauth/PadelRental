@@ -25,7 +25,7 @@ class UserWebApi(private val userService: UserService) {
 
         return try {
             val user = userService.getUser(userId)
-            val userRes = Json.encodeToString<UserResponse>(toUserResponse(user.uid,user.name,user.email))
+            val userRes = Json.encodeToString<UserResponse>(toUserResponse(user.uid,user.name,user.email,user.token))
 
             Response(OK)
                 .header("content-type", "application/json")

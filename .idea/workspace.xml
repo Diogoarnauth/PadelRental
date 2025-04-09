@@ -4,10 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="df89dff7-cec8-496f-9e42-5c49ec3339bf" name="Changes" comment="já aparece a imagem no relatorio">
+    <list default="true" id="df89dff7-cec8-496f-9e42-5c49ec3339bf" name="Changes" comment="aparecer id no get dos clubs">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/DTOs/ClubsDTOs.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/DTOs/ClubsDTOs.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/DTOs/UsersDTOs.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/DTOs/UsersDTOs.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/httpTests/testes.http" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/httpTests/testes.http" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/webApi/userWebApi.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/webApi/userWebApi.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -202,7 +203,7 @@
       <workItem from="1743111355399" duration="4589000" />
       <workItem from="1743278869604" duration="834000" />
       <workItem from="1743330654288" duration="164000" />
-      <workItem from="1744222694728" duration="3824000" />
+      <workItem from="1744222694728" duration="5617000" />
     </task>
     <task id="LOCAL-00001" summary="Inicialização da dataMem users">
       <option name="closed" value="true" />
@@ -436,7 +437,23 @@
       <option name="project" value="LOCAL" />
       <updated>1743330730504</updated>
     </task>
-    <option name="localTasksCounter" value="30" />
+    <task id="LOCAL-00030" summary="aparecer id no get dos clubs">
+      <option name="closed" value="true" />
+      <created>1744228762396</created>
+      <option name="number" value="00030" />
+      <option name="presentableId" value="LOCAL-00030" />
+      <option name="project" value="LOCAL" />
+      <updated>1744228762396</updated>
+    </task>
+    <task id="LOCAL-00031" summary="aparecer id no get dos clubs">
+      <option name="closed" value="true" />
+      <created>1744228785393</created>
+      <option name="number" value="00031" />
+      <option name="presentableId" value="LOCAL-00031" />
+      <option name="project" value="LOCAL" />
+      <updated>1744228785393</updated>
+    </task>
+    <option name="localTasksCounter" value="32" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -480,6 +497,7 @@
     <MESSAGE value="otimização da paginação" />
     <MESSAGE value="correção teste http" />
     <MESSAGE value="já aparece a imagem no relatorio" />
-    <option name="LAST_COMMIT_MESSAGE" value="já aparece a imagem no relatorio" />
+    <MESSAGE value="aparecer id no get dos clubs" />
+    <option name="LAST_COMMIT_MESSAGE" value="aparecer id no get dos clubs" />
   </component>
 </project>
