@@ -162,7 +162,6 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
     override fun updateRental(rentalId: Int, date: LocalDateTime?, duration: Int?): Rental? {
         // Encontra o índice do aluguel com o rentalId na lista
         val indice = rentals.indexOfFirst { it.id == rentalId }
-
         // Se o aluguel foi encontrado
         if (indice != -1) {
 

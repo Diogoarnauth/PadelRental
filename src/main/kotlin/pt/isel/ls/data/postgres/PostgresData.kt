@@ -78,8 +78,6 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
         }
 
 
-
-
     override fun validateToken(token: String?): User? =
         dbOperation {
             val rs = executeQuery(it, "SELECT * FROM users WHERE token = ?", token!!)
@@ -94,7 +92,6 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
                 null
             }
         }
-
 
 
     override fun getClub(clubId: Int): Club? =  //feito
@@ -118,7 +115,8 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
             val list = mutableListOf<Club>()
             while (rs.next()) {
                 list.add(
-                    Club(rs.getInt("cid"),
+                    Club(
+                        rs.getInt("cid"),
                         rs.getString("name"),
                         rs.getInt("owner")
                     )
@@ -129,40 +127,42 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
 
     override fun newClub(name: String, owner: Int): Int =
         dbOperation {
-            val  rs = executeQuery(it,
+            val rs = executeQuery(
+                it,
                 "INSERT INTO clubs ( name, owner) VALUES ( ?, ?) RETURNING cid",
                 name,
                 owner
             )
             rs.next()
             val cid = rs.getInt(1)
-             cid
+            cid
 
         }
 
     override fun newCourt(name: String, cid: Int): Int =
         dbOperation {
-            val  rs = executeQuery(it,
+            val rs = executeQuery(
+                it,
                 "INSERT INTO courts ( name, cid) VALUES ( ?, ?) RETURNING crid",
                 name,
                 cid
             )
             rs.next()
             val crid = rs.getInt(1)
-             crid
+            crid
         }
 
     override fun getInfoOfACourt(crid: Int): Court? =
         dbOperation {
             val rs = executeQuery(it, "SELECT * FROM courts WHERE crid = ?", crid)
             if (rs.next())
-                Court(rs.getString("name"),
+                Court(
+                    rs.getString("name"),
                     rs.getInt("cid"),
                     rs.getInt("crid")
                 )
             else null
         }
-
 
 
     override fun getTheCourtsInAGivenClub(cid: Int, skip: Int, limit: Int): List<Court>? =
@@ -171,7 +171,8 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
             val list = mutableListOf<Court>()
             while (rs.next()) {
                 list.add(
-                    Court(rs.getString("name"),
+                    Court(
+                        rs.getString("name"),
                         rs.getInt("cid"),
                         rs.getInt("crid")
                     )
@@ -215,9 +216,55 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
             }
         }
 
-    override fun updateRental(rentalId: Int, date: LocalDateTime?, duration: Int?): Rental? {
-        TODO("Not yet implemented")
-    }
+    override fun updateRental(rentalId: Int, date: LocalDateTime?, duration: Int?): Rental? =
+        dbOperation {
+            // Prepara a consulta SQL para atualização
+            val query = buildString {
+                append("UPDATE rentals SET ")
+                var fields = mutableListOf<String>()
+                var params = mutableListOf<Any>()
+
+                // Se a data for fornecida, adiciona a cláusula SET para 'date'
+                if (date != null) {
+                    fields.add("date = ?")
+                    params.add(date.toJavaLocalDateTime())
+                }
+
+                // Se a duração for fornecida, adiciona a cláusula SET para 'duration'
+                if (duration != null) {
+                    fields.add("duration = ?")
+                    params.add(duration)
+                }
+
+                // Se não houver campos para atualizar, retorna null
+                if (fields.isEmpty()) {
+                    return@dbOperation null
+                }
+
+                // Junta os campos para atualizar e adiciona a condição WHERE
+                append(fields.joinToString(", "))
+                append(" WHERE rid = ? RETURNING rid, uid, cid, crid, date, duration")
+                params.add(rentalId)  // Adiciona o parâmetro 'rentalId' para o WHERE
+            }
+
+            // Executa a query com os parâmetros fornecidos
+            val rs = executeQuery(it, query, *params.toTypedArray())
+
+            // Se a consulta retornar um resultado, construa e retorne o objeto Rental atualizado
+            return@dbOperation if (rs.next()) {
+                Rental(
+                    rs.getInt("rid"),
+                    rs.getInt("uid"),
+                    rs.getInt("cid"),
+                    rs.getInt("crid"),
+                    rs.getObject("date", LocalDateTime::class.java),
+                    rs.getInt("duration")
+                )
+            } else {
+                null  // Se não encontrar o aluguel, retorna null
+            }
+        }
+
 
 
     override fun newRental(user: Int, cid: Int, crid: Int, date: LocalDateTime, duration: Int): Int =
@@ -237,8 +284,6 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
             rs.next()
             rs.getInt("rid")
         }
-
-
 
 
     override fun getListOfRentalsByUser(userId: Int, skip: Int, limit: Int): List<Rental> =
@@ -267,18 +312,24 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
 
     override fun getAvailableHours(cid: Int, crid: Int, date: LocalDate): List<Int> =
         dbOperation {
-            val rs = executeQuery(it, "SELECT EXTRACT(HOUR FROM date) as hour FROM rentals WHERE crid = ? AND DATE(date) = ?", crid, date.toString())
+            val rs = executeQuery(
+                it,
+                "SELECT EXTRACT(HOUR FROM date) as hour FROM rentals WHERE crid = ? AND DATE(date) = ?",
+                crid,
+                date.toString()
+            )
             val bookedHours = mutableListOf<Int>()
             while (rs.next()) {
                 bookedHours.add(rs.getInt("hour"))
             }
-           val hours = (0..23).filterNot { it in bookedHours }
+            val hours = (0..23).filterNot { it in bookedHours }
             hours
         }
 
     override fun getRentalsByDate(cid: Int, crid: Int, date: LocalDate?, skip: Int, limit: Int): List<Rental> =
         dbOperation {
-            val query = if (date != null) "SELECT * FROM rentals WHERE crid = ? AND DATE(date) = ? OFFSET ? LIMIT ?" else "SELECT * FROM rentals WHERE crid = ? OFFSET ? LIMIT ?"
+            val query =
+                if (date != null) "SELECT * FROM rentals WHERE crid = ? AND DATE(date) = ? OFFSET ? LIMIT ?" else "SELECT * FROM rentals WHERE crid = ? OFFSET ? LIMIT ?"
             val rs = if (date != null)
                 executeQuery(it, query, crid, date.toString(), skip, limit)
             else
@@ -291,7 +342,8 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
 
 
                 list.add(
-                    Rental(rs.getInt("rid"),
+                    Rental(
+                        rs.getInt("rid"),
                         rs.getInt("uid"),
                         0,
                         rs.getInt("cid"),
