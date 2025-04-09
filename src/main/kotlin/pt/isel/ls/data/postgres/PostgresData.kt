@@ -215,6 +215,10 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
             }
         }
 
+    override fun updateRental(rentalId: Int, date: LocalDateTime?, duration: Int?): Rental? {
+        TODO("Not yet implemented")
+    }
+
 
     override fun newRental(user: Int, cid: Int, crid: Int, date: LocalDateTime, duration: Int): Int =
         dbOperation {

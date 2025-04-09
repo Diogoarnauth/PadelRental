@@ -13,8 +13,8 @@ data class Rental(val id : Int,
                   val user: Int, //para a lista do user
                   val cid: Int, //club
                   val crid: Int, //court
-                  val date : LocalDateTime, //só precisa até á hora
-                  val duration : Int
+                  var date : LocalDateTime, //só precisa até á hora
+                  var duration : Int
 ){
     init {
         if (duration !in 1..5) throw InvalidParameterException("duration not Valid")

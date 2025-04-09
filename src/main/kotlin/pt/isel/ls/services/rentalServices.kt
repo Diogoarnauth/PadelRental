@@ -17,6 +17,11 @@ class RentalService(private val rentalData: IRentalData,
         return rental
     }
 
+    fun updateRental(rentalId: Int, date: LocalDateTime, duration: Int): Rental?{
+        val rental = rentalData.updateRental(rentalId, date, duration) ?: throw NotFoundException("Rental Not Found")
+        return rental
+    }
+
     fun getRental(rentalId: Int): Rental{
         val rental = rentalData.getRental(rentalId) ?: throw NotFoundException("Rental Not Found")
         return rental

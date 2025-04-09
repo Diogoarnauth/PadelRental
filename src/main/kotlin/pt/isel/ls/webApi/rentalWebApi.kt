@@ -22,14 +22,57 @@ class RentalWebApi(private val rentalService: RentalService) {
     val rentalRoutes = routes(
         "rental/{id}" bind GET to ::getRental,
         "rental/{id}" bind Method.DELETE to ::deleteRental,
+        "rental/{id}" bind Method.POST to ::updateRental,
         "rental" bind Method.POST to ::newRental,
         "rental/list/{userId}" bind GET to ::getListOfRentalsByUser,
         "rental/{cid}/{crid}" bind GET to ::getRentalsByDate,
         "rental/{cid}/{crid/{data}" bind GET to ::getAvailableHours
     )
 
+    fun updateRental(req: Request): Response {
+        println("updateRental")
+
+        val token = req.header("Authorization")?.removePrefix("Bearer ")?.trim()
+
+        val rentalId = req.path("id")?.toIntOrNull()
+            ?: return Response(BAD_REQUEST).body("Missing or invalid rental ID")
+
+        val dateString = req.query("date")
+
+        val date = if (!dateString.isNullOrBlank()) {
+            try {
+                // Usar LocalDate.parse diretamente com o padrão esperado "yyyy-MM-dd"
+                LocalDate.parse(dateString)
+            } catch (e: DateTimeParseException) {
+                return Response(BAD_REQUEST).body("Invalid date format. Expected yyyy-MM-dd")
+            }
+        } else {
+            null
+        }
+
+        val duration = req.query("duration")?.toIntOrNull()
+
+
+
+        return try {
+            val rental = rentalService.updateRental(rentalId, date, duration)
+
+            val response = rental.toString()
+            Response(OK)
+                .header("content-type", "application/json")//mudar texto
+                .body("Rental with Id: $response was deleted") // alterar
+
+        } catch (e: ServiceException) {
+            Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
+                .header("content-type", "application/json")
+                .body(Json.encodeToString(e.toErrorMessage()))
+        }
+    }
+
     fun deleteRental(req: Request): Response {
         println("deleteRental")
+
+        //adicionar token do authentication
 
         val rentalId = req.path("id")?.toIntOrNull()
             ?: return Response(BAD_REQUEST).body("Missing or invalid rental ID")
