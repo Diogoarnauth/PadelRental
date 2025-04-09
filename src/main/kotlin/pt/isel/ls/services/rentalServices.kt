@@ -12,6 +12,11 @@ class RentalService(private val rentalData: IRentalData,
                     private val courtsData: ICourtsData
 ){
 
+    fun deleteRental(rentalId: Int): Int{
+        val rental = rentalData.deleteRental(rentalId) ?: throw NotFoundException("Rental Not Found")
+        return rental
+    }
+
     fun getRental(rentalId: Int): Rental{
         val rental = rentalData.getRental(rentalId) ?: throw NotFoundException("Rental Not Found")
         return rental

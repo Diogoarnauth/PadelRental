@@ -8,6 +8,8 @@ interface IRentalData {
 
     fun getRental(rentalId: Int): Rental?
 
+    fun deleteRental(rentalId: Int): Int?
+
     fun newRental(user:Int, cid: Int, crid: Int, date : LocalDateTime, duration : Int ): Int
 
     fun getListOfRentalsByUser(userId: Int, skip: Int, limit: Int): List<Rental>

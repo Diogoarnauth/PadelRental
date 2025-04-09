@@ -21,12 +21,33 @@ class RentalWebApi(private val rentalService: RentalService) {
 
     val rentalRoutes = routes(
         "rental/{id}" bind GET to ::getRental,
+        "rental/{id}" bind Method.DELETE to ::deleteRental,
         "rental" bind Method.POST to ::newRental,
         "rental/list/{userId}" bind GET to ::getListOfRentalsByUser,
         "rental/{cid}/{crid}" bind GET to ::getRentalsByDate,
         "rental/{cid}/{crid/{data}" bind GET to ::getAvailableHours
     )
 
+    fun deleteRental(req: Request): Response {
+        println("deleteRental")
+
+        val rentalId = req.path("id")?.toIntOrNull()
+            ?: return Response(BAD_REQUEST).body("Missing or invalid rental ID")
+
+        return try {
+            val rental = rentalService.deleteRental(rentalId)
+
+            val response = rental.toString()
+            Response(OK)
+                .header("content-type", "application/json")//mudar texto
+                .body("Rental with Id: $response was deleted")
+
+        } catch (e: ServiceException) {
+            Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
+                .header("content-type", "application/json")
+                .body(Json.encodeToString(e.toErrorMessage()))
+        }
+    }
 
 
     fun getRental(req: Request): Response {

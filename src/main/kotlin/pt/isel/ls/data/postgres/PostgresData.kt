@@ -200,6 +200,21 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
             }
         }
 
+    override fun deleteRental(rentalId: Int): Int? =
+        dbOperation {
+            // Realiza a operação de DELETE na tabela 'rentals' onde 'rid' é igual ao rentalId
+            val rs = executeQuery(it, "DELETE FROM rentals WHERE rid = ? RETURNING rid", rentalId)
+
+            // Verifica se a exclusão foi bem-sucedida
+            return@dbOperation if (rs.next()) {
+                // Retorna o ID do aluguel excluído (rid)
+                rs.getInt("rid")
+            } else {
+                // Retorna null caso o aluguel não seja encontrado
+                null
+            }
+        }
+
 
     override fun newRental(user: Int, cid: Int, crid: Int, date: LocalDateTime, duration: Int): Int =
         dbOperation {

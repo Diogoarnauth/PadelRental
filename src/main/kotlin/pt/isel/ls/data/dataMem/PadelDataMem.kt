@@ -2,6 +2,7 @@ package pt.isel.ls.data.dataMem
 
 import AlreadyExistsException
 import InvalidParameterException
+import NotFoundException
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import pt.isel.ls.webApi.model.*
@@ -146,6 +147,17 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
 
     }
 
+
+    override fun deleteRental(rentalId: Int): Int? {
+
+        val indice = rentals.indexOfFirst { it.id == rentalId  }// se ñ houver é null
+
+        if(indice != -1){
+            rentals.removeAt(indice)
+            return indice
+        }
+         return null
+    }
 
     override fun getRental(rentalId: Int): Rental? {
         return rentals.find { it.id == rentalId } // se ñ houver é null
