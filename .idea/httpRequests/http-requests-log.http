@@ -1,0 +1,125 @@
+GET http://localhost:8080/club/1
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2024.3.5
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+content-length: 31
+
+GET http://localhost:8080/clubs
+
+<> 2025-04-09T205611.500.html
+
+###
+
+GET http://localhost:8080/club/1
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2024.3.5
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+content-length: 31
+
+GET http://localhost:8080/clubs
+
+<> 2025-04-09T205312.500.html
+
+###
+
+GET http://localhost:8080/club/1
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2024.3.5
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+content-length: 31
+
+GET http://localhost:8080/clubs
+
+<> 2025-04-09T205240.500.html
+
+###
+
+POST http://localhost:8080/clubs
+Authorization: Bearer 51454620-c5f7-4a03-9661-b8c3a3af5afc
+Content-Type: application/json
+Content-Length: 44
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2024.3.5
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+    "name": "PADLE CLUB",
+    "owner": 1
+}
+
+<> 2025-04-09T205213.500.html
+
+###
+
+GET http://localhost:8080/club/1
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2024.3.5
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+content-length: 31
+
+GET http://localhost:8080/clubs
+
+<> 2025-04-09T205140.500.html
+
+###
+
+POST http://localhost:8080/rental
+Authorization: Bearer 51454620-c5f7-4a03-9661-b8c3a3af5afc
+Content-Type: application/json
+Content-Length: 94
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2024.3.5
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "user" : 1,
+  "cid" : 1,
+  "crid" : 1,
+  "date": "2025-04-29T14:30:00",
+  "duration" : 1
+}
+
+<> 2025-03-29T200919.400.json
+
+###
+
+POST http://localhost:8080/rental
+Authorization: Bearer 51454620-c5f7-4a03-9661-b8c3a3af5afc
+Content-Type: application/json
+Content-Length: 94
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2024.3.5
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "user" : 1,
+  "cid" : 1,
+  "crid" : 1,
+  "date": "2025-04-29T14:30:00",
+  "duration" : 1
+}
+
+<> 2025-03-29T200916.200.json
+
+###
+
+POST http://localhost:8080/rental
+Authorization: Basic 51454620-c5f7-4a03-9661-b8c3a3af5afc
+Content-Type: application/json
+Content-Length: 94
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2024.3.5
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "user" : 1,
+  "cid" : 1,
+  "crid" : 1,
+  "date": "2025-03-12T14:30:00",
+  "duration" : 1
+}
+
+<> 2025-03-29T200848.400.json
+
+###
+

@@ -1,0 +1,5 @@
+{
+  "status": 400,
+  "name": "Already exists",
+  "message": "Court Already reserved"
+}
