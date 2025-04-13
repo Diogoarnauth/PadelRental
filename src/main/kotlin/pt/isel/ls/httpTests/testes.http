@@ -2,15 +2,15 @@
 @token = {{tokenUser1}}
 
 ###users tests
-GET http://localhost:8080/user/4
+GET http://localhost:8080/user/3
 
 ###
 POST http://localhost:8080/users
 Content-Type: application/json
 
 {
-  "name": "João G",
-  "email": "joao.silvaexample@gmail.com"
+  "name": "João ",
+  "email": "uudjv.com"
 }
 
 
@@ -20,7 +20,7 @@ Content-Type: application/json
 
 ###clubs tests
 
-GET http://localhost:8080/club/1
+GET http://localhost:8080/club/4
 
 ###
 GET http://localhost:8080/clubs
@@ -31,8 +31,7 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-    "name": "PADLE CLUB",
-    "owner": 1
+    "name": ""
 }
 
 
@@ -41,9 +40,7 @@ Content-Type: application/json
 
 
 ###courts tests
-GET http://localhost:8080/courts/2
-
-
+GET http://localhost:8080/courts/5
 
 ###
 POST http://localhost:8080/courts
@@ -53,18 +50,18 @@ Content-Type: application/json
 
 {
   "name": "A 56 ",
-  "cid": 1
+  "cid": 2
 }
 
 ###
-GET http://localhost:8080/courts/club/1
+GET http://localhost:8080/courts/club/1?skip=2&limit=0
 
 ###Rentals tests
 
+### getRental
+GET http://localhost:8080/rental/4
 
-GET http://localhost:8080/rental/1
-
-###
+### newRental
 POST http://localhost:8080/rental
 Authorization: Bearer {{token}}
 Content-Type: application/json
@@ -77,20 +74,20 @@ Content-Type: application/json
   "duration" : 1
 }
 
-###
-GET http://localhost:8080/rental/list/10
+### getListOfRentalsByUser
+GET http://localhost:8080/rental/list/1?skip=1&limit=1
 
-###
-GET http://localhost:8080/rental/1/1
+### getRentalsByDate
+GET http://localhost:8080/rental/1/1?skip=2&limit=1
 
-###
+### getAvailableHours
 GET http://localhost:8080/rental/1/2/2026-03-12
 
-### Update
+### updateRental
 POST http://localhost:8080/rental/1?date=2026-03-12T20:59:00&duration=2
 Authorization: Bearer {{token}}
 
-### Delete
+### deleteRental
 DELETE http://localhost:8080/rental/1
 Authorization: Bearer {{token}}
 

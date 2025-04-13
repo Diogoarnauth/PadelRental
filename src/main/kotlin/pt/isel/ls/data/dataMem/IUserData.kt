@@ -11,6 +11,4 @@ interface IUserData {
 
     fun validateToken(token: String?): User?
 
-    //fun validateEmail(email: String?): Boolean //não se precisa disto pq o require do user já vai verificar isto
-
 }

@@ -1,6 +1,5 @@
 package pt.isel.ls.webApi.model
 
-import AlreadyExistsException
 import InvalidParameterException
 import kotlinx.datetime.Clock
 import kotlinx.datetime.LocalDateTime

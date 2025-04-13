@@ -11,9 +11,8 @@ class UserService(private val userData: IUserData){
     }
 
     fun newUser(name: String, email: String): List<String> {
-        println("services")
-            val newUser = userData.newUser(name, email)
-            return newUser
+        val newUser = userData.newUser(name, email)
+        return newUser
     }
 
 
