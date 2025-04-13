@@ -327,4 +327,108 @@ class RentalTest {
         }
         assertEquals("Skip not valid", exception.message)
     }
+
+    @Test
+    fun deleteRentalSucess() {
+
+            val rental = rentalServices.getRental(2)
+            println("rental: $rental")
+
+            assertTrue(rental is Rental, "Expected rental to be of type Rental")
+
+            rentalServices.deleteRental(2, "51454620-c5f7-4a03-9661-b8c3a3af5afc")
+
+            val rentalAfterDelete = try {
+                rentalServices.getRental(2)
+            } catch (e: NotFoundException) {
+                e
+            }
+
+            assertTrue(rentalAfterDelete is NotFoundException, "Expected NotFoundException after deletion")
+            assertEquals((rentalAfterDelete as NotFoundException).message, "Rental Not Found")
+        }
+
+    @Test
+    fun deleteRentalFailureByInvalidId() {
+        // Tenta excluir o aluguel com um ID inválido (por exemplo, ID 20)
+        val exception = assertFailsWith<NotFoundException> {
+            rentalServices.deleteRental(20, "51454620-c5f7-4a03-9661-b8c3a3af5afc")
+        }
+
+        // Verifica se a mensagem da exceção é "Rental Not Found"
+        assertEquals(exception.message, "Rental Not Found")
+    }
+
+    @Test
+    fun updateRentalSucessWithDateAndDuration(){
+
+        val rentalYear = rentalServices.getRental(2).date.year
+
+        val rentalDuration = rentalServices.getRental(2).duration
+
+        val date = LocalDateTime(2031,12,5,12,12,12)
+
+        rentalServices.updateRental(2, date, 4, "51454620-c5f7-4a03-9661-b8c3a3af5afc")
+
+        val rentalAfterUpdate = rentalServices.getRental(2)
+
+        assertNotEquals(rentalYear, rentalAfterUpdate.date.year)
+        assertNotEquals(rentalDuration, rentalAfterUpdate.duration)
+
+    }
+
+    @Test
+    fun updateRentalSucessWithOnlyDate(){
+
+        val rentalYear = rentalServices.getRental(2).date.year
+
+        val rentalDuration = rentalServices.getRental(2).duration
+
+        val date = LocalDateTime(2031,12,5,12,12,12)
+
+        rentalServices.updateRental(2, date, null, "51454620-c5f7-4a03-9661-b8c3a3af5afc")
+
+        val rentalAfterUpdate = rentalServices.getRental(2)
+
+        assertNotEquals(rentalYear, rentalAfterUpdate.date.year)
+        assertEquals(rentalDuration, rentalAfterUpdate.duration)
+
+    }
+
+    @Test
+    fun updateRentalSucessWithOnlyDuration(){
+
+        val rentalYear = rentalServices.getRental(1).date.year
+
+        val rentalDuration = rentalServices.getRental(1).duration
+
+        rentalServices.updateRental(1, null, 5, "51454620-c5f7-4a03-9661-b8c3a3af5afc")
+
+        val rentalAfterUpdate = rentalServices.getRental(1)
+
+        assertEquals(rentalYear, rentalAfterUpdate.date.year)
+        assertNotEquals(rentalDuration, rentalAfterUpdate.duration)
+
+    }
+
+    @Test
+    fun updateRentalSucessWithoutDurationAndDate(){
+
+        val rentalYear = rentalServices.getRental(1).date.year
+
+        val rentalDuration = rentalServices.getRental(1).duration
+
+        rentalServices.updateRental(1, null, null, "51454620-c5f7-4a03-9661-b8c3a3af5afc")
+
+        val rentalAfterUpdate = rentalServices.getRental(1)
+
+        assertEquals(rentalYear, rentalAfterUpdate.date.year)
+        assertEquals(rentalDuration, rentalAfterUpdate.duration)
+
+    }
+
+
+
+
+
 }

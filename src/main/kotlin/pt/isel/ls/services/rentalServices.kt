@@ -27,6 +27,8 @@ class RentalService(private val rentalData: IRentalData,
 
         userData.getUser(user.uid) ?: throw InvalidParameterException("User not Valid")
 
+        if( duration != null && (duration < 1 || duration > 5)) throw InvalidParameterException("Invalid Duration")
+
         val rental = rentalData.updateRental(rentalId, date, duration) ?: throw NotFoundException("Rental Not Found")
         return rental
     }
