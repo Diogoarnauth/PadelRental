@@ -42,7 +42,7 @@ class RentalWebApi(private val rentalService: RentalService) {
         val date = if (!dateString.isNullOrBlank()) {
             try {
                 // Usar LocalDate.parse diretamente com o padrão esperado "yyyy-MM-dd"
-                LocalDate.parse(dateString)
+                LocalDateTime.parse(dateString)
             } catch (e: DateTimeParseException) {
                 return Response(BAD_REQUEST).body("Invalid date format. Expected yyyy-MM-dd")
             }
@@ -57,10 +57,10 @@ class RentalWebApi(private val rentalService: RentalService) {
         return try {
             val rental = rentalService.updateRental(rentalId, date, duration)
 
-            val response = rental.toString()
+            val response = Json.encodeToString<RentalResponse>(toRentalResponse(rental))
             Response(OK)
                 .header("content-type", "application/json")//mudar texto
-                .body("Rental with Id: $response was deleted") // alterar
+                .body(response)
 
         } catch (e: ServiceException) {
             Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)

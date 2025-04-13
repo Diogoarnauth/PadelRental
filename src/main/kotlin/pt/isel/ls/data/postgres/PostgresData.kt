@@ -216,41 +216,51 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
             }
         }
 
-    override fun updateRental(rentalId: Int, date: LocalDateTime?, duration: Int?): Rental? =
-        dbOperation {
-            // Prepara a consulta SQL para atualização
-            val query = buildString {
-                append("UPDATE rentals SET ")
-                var fields = mutableListOf<String>()
-                var params = mutableListOf<Any>()
+    override fun updateRental(rentalId: Int, date: LocalDateTime?, duration: Int?): Rental? {
+        return dbOperation { con ->
+            // Inicializa a query e a lista de parâmetros
+            val query = StringBuilder("UPDATE rentals SET ")
+            val params = mutableListOf<Any>()
 
-                // Se a data for fornecida, adiciona a cláusula SET para 'date'
-                if (date != null) {
-                    fields.add("date = ?")
-                    params.add(date.toJavaLocalDateTime())
-                }
-
-                // Se a duração for fornecida, adiciona a cláusula SET para 'duration'
-                if (duration != null) {
-                    fields.add("duration = ?")
-                    params.add(duration)
-                }
-
-                // Se não houver campos para atualizar, retorna null
-                if (fields.isEmpty()) {
-                    return@dbOperation null
-                }
-
-                // Junta os campos para atualizar e adiciona a condição WHERE
-                append(fields.joinToString(", "))
-                append(" WHERE rid = ? RETURNING rid, uid, cid, crid, date, duration")
-                params.add(rentalId)  // Adiciona o parâmetro 'rentalId' para o WHERE
+            // Adiciona 'date' à query se for fornecido
+            if (date != null) {
+                query.append("date = ?, ")
+                params.add(date.toJavaLocalDateTime())
             }
 
-            // Executa a query com os parâmetros fornecidos
-            val rs = executeQuery(it, query, *params.toTypedArray())
+            // Adiciona 'duration' à query se for fornecido
+            if (duration != null) {
+                query.append("duration = ?, ")
+                params.add(duration)
+            }
 
-            // Se a consulta retornar um resultado, construa e retorne o objeto Rental atualizado
+            // Verifica se há alguma atualização para fazer
+            if (params.isEmpty()) {
+                return@dbOperation null
+            }
+
+            // Remove a última vírgula e espaço, pois foi a última coluna
+            query.setLength(query.length - 2)
+
+            // Adiciona a cláusula WHERE
+            query.append(" WHERE rid = ? RETURNING rid, uid, cid, crid, date, duration")
+            params.add(rentalId)
+
+            // Prepara e executa a query
+            val stmt = con.prepareStatement(query.toString())
+
+            // Passa os parâmetros para o PreparedStatement
+            params.forEachIndexed { index, param ->
+                when (param) {
+                    is Int -> stmt.setInt(index + 1, param)
+                    is LocalDateTime -> stmt.setObject(index + 1, param)
+                }
+            }
+
+            // Executa a consulta e retorna o resultado
+            val rs = stmt.executeQuery()
+
+            // Se a consulta retornar resultados, cria o objeto Rental
             return@dbOperation if (rs.next()) {
                 Rental(
                     rs.getInt("rid"),
@@ -261,9 +271,13 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
                     rs.getInt("duration")
                 )
             } else {
-                null  // Se não encontrar o aluguel, retorna null
+                null
             }
         }
+    }
+
+
+
 
 
 
