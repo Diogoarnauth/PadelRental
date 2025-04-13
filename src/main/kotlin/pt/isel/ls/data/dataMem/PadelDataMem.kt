@@ -80,9 +80,6 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
 
     override fun getAllClubs(skip: Int, limit: Int): MutableList<Club> {
 
-        if (skip < 0 || skip !in 0 until clubs.size) throw InvalidParameterException("Skip not valid")
-        if (limit <= 0) throw InvalidParameterException("Limit not valid")
-
         val mList = mutableListOf(clubs[skip]) //cria já com o inicial
 
         for (i in 1 until limit) {
