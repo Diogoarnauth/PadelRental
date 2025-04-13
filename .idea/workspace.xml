@@ -5,9 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="df89dff7-cec8-496f-9e42-5c49ec3339bf" name="Changes" comment="já aparece a imagem no relatorio">
+      <change beforePath="$PROJECT_DIR$/.gradle/file-system.probe" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/file-system.probe" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/data/dataMem/PadelDataMem.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/data/dataMem/PadelDataMem.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/data/postgres/PostgresData.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/data/postgres/PostgresData.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/httpTests/testes.http" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/httpTests/testes.http" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/services/rentalServices.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/services/rentalServices.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/webApi/rentalWebApi.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/webApi/rentalWebApi.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -60,18 +62,21 @@
   <component name="GitToolBoxStore">
     <option name="projectConfigVersion" value="5" />
   </component>
-  <component name="GithubPullRequestsUISettings">{
-  &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/isel-leic-ls/2425-2-LEIC41N-G06.git&quot;,
-    &quot;accountId&quot;: &quot;a9cd5bc9-0c44-48a2-8e26-0ab48d549262&quot;
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/isel-leic-ls/2425-2-LEIC41N-G06.git",
+    "accountId": "8cc3a009-3650-4c7b-8816-12650067548e"
   }
-}</component>
+}]]></component>
   <component name="KubernetesApiPersistence">{}</component>
   <component name="KubernetesApiProvider">{
   &quot;isMigrated&quot;: true
 }</component>
   <component name="MarkdownSettingsMigration">
     <option name="stateVersion" value="1" />
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 8
@@ -82,77 +87,76 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ASKED_SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;Gradle.Build 2425-2-LEIC41N-G06.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Build TrabLS.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.Build phase1.executor&quot;: &quot;Run&quot;,
-    &quot;HTTP Request.All in testes.executor&quot;: &quot;Run&quot;,
-    &quot;HTTP Request.testes | #4.executor&quot;: &quot;Run&quot;,
-    &quot;HTTP Request.testes | #9.executor&quot;: &quot;Run&quot;,
-    &quot;HTTP Request.testes | clubs tests.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ClubTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ClubsTest.createClubFailureByExistingName.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ClubsTest.createClubFailureByOwnerNotExisting.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ClubsTest.createClubFailureByToken.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ClubsTest.createClubSuccess.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ClubsTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CourtsTest.getCourtFailureByInvalidCrid.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CourtsTest.getCourtFailureByNullCrid.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CourtsTest.getCourtSuccess.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CourtsTest.getTheCourtsInAGivenClubFailureByInvalidCid.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CourtsTest.getTheCourtsInAGivenClubFailureByNullCid.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CourtsTest.getTheCourtsInAGivenClubSuccess.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CourtsTest.newCourtFailureByCourtAlreadyExists.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CourtsTest.newCourtFailureByInvalidClub.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CourtsTest.newCourtFailureByInvalidToken.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CourtsTest.newCourtFailureByUnauthorizedUser.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CourtsTest.newCourtSuccess.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.RentalTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.RentalTest.getClubSuccess.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.RentalTest.getListOfRentalsByUserSucess.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.RentalTest.getRentalsByDateFailureByInvalidCid.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.RentalTest.getRentalsByDateFailureByInvalidCrid.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.RentalTest.getRentalsByDateSucess.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.UserTest.getUserFailureByInvalidId.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.UserTest.getUserFailureByNullId.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.UserTest.getUserSuccess.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.UsersTest.createUserSuccess.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.UsersTest.executor&quot;: &quot;Run&quot;,
-    &quot;Kotlin.CourtsServerKt (1).executor&quot;: &quot;Run&quot;,
-    &quot;Kotlin.CourtsServerKt (2).executor&quot;: &quot;Run&quot;,
-    &quot;Kotlin.CourtsServerKt.executor&quot;: &quot;Run&quot;,
-    &quot;Kotlin.TESTESKt.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/LEIC2425/2_semestre/LS/fase0/2425-2-LEIC41N-G06&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "Gradle.Build 2425-2-LEIC41N-G06.executor": "Run",
+    "Gradle.Build LSTrab.executor": "Run",
+    "Gradle.Build TrabLS.executor": "Run",
+    "Gradle.Build phase1.executor": "Run",
+    "HTTP Request.All in testes.executor": "Run",
+    "HTTP Request.testes | #4.executor": "Run",
+    "HTTP Request.testes | #9.executor": "Run",
+    "HTTP Request.testes | clubs tests.executor": "Run",
+    "JUnit.ClubTest.executor": "Run",
+    "JUnit.ClubsTest.createClubFailureByExistingName.executor": "Run",
+    "JUnit.ClubsTest.createClubFailureByOwnerNotExisting.executor": "Run",
+    "JUnit.ClubsTest.createClubFailureByToken.executor": "Run",
+    "JUnit.ClubsTest.createClubSuccess.executor": "Run",
+    "JUnit.ClubsTest.executor": "Run",
+    "JUnit.CourtsTest.getCourtFailureByInvalidCrid.executor": "Run",
+    "JUnit.CourtsTest.getCourtFailureByNullCrid.executor": "Run",
+    "JUnit.CourtsTest.getCourtSuccess.executor": "Run",
+    "JUnit.CourtsTest.getTheCourtsInAGivenClubFailureByInvalidCid.executor": "Run",
+    "JUnit.CourtsTest.getTheCourtsInAGivenClubFailureByNullCid.executor": "Run",
+    "JUnit.CourtsTest.getTheCourtsInAGivenClubSuccess.executor": "Run",
+    "JUnit.CourtsTest.newCourtFailureByCourtAlreadyExists.executor": "Run",
+    "JUnit.CourtsTest.newCourtFailureByInvalidClub.executor": "Run",
+    "JUnit.CourtsTest.newCourtFailureByInvalidToken.executor": "Run",
+    "JUnit.CourtsTest.newCourtFailureByUnauthorizedUser.executor": "Run",
+    "JUnit.CourtsTest.newCourtSuccess.executor": "Run",
+    "JUnit.RentalTest.executor": "Run",
+    "JUnit.RentalTest.getClubSuccess.executor": "Run",
+    "JUnit.RentalTest.getListOfRentalsByUserSucess.executor": "Run",
+    "JUnit.RentalTest.getRentalsByDateFailureByInvalidCid.executor": "Run",
+    "JUnit.RentalTest.getRentalsByDateFailureByInvalidCrid.executor": "Run",
+    "JUnit.RentalTest.getRentalsByDateSucess.executor": "Run",
+    "JUnit.UserTest.getUserFailureByInvalidId.executor": "Run",
+    "JUnit.UserTest.getUserFailureByNullId.executor": "Run",
+    "JUnit.UserTest.getUserSuccess.executor": "Run",
+    "JUnit.UsersTest.createUserSuccess.executor": "Run",
+    "JUnit.UsersTest.executor": "Run",
+    "Kotlin.CourtsServerKt (1).executor": "Run",
+    "Kotlin.CourtsServerKt (2).executor": "Run",
+    "Kotlin.CourtsServerKt (3).executor": "Run",
+    "Kotlin.CourtsServerKt.executor": "Run",
+    "Kotlin.TESTESKt.executor": "Run",
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/LEIC2425/2_semestre/LS/LSTrab",
+    "node.js.detected.package.eslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.0",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\Giga\Documents\PadelLS\src\main\kotlin\pt\isel\ls\lixo" />
       <recent name="C:\LEIC2425\2_semestre\LS\fase0\2425-2-LEIC41N-G06\src\main\kotlin\pt\isel\ls\server" />
     </key>
   </component>
-  <component name="RunManager" selected="Kotlin.CourtsServerKt (2)">
-    <configuration name="testes | #9" type="HttpClient.HttpRequestRunConfigurationType" factoryName="HTTP Request" temporary="true" nameIsGenerated="true" path="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/httpTests/testes.http" executionIdentifier="#9" index="9" runType="Run single request">
-      <method v="2" />
-    </configuration>
+  <component name="RunManager" selected="Kotlin.CourtsServerKt (3)">
     <configuration name="testes | clubs tests" type="HttpClient.HttpRequestRunConfigurationType" factoryName="HTTP Request" temporary="true" nameIsGenerated="true" path="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/httpTests/testes.http" executionIdentifier="clubs tests" index="3" runType="Run single request">
       <method v="2" />
     </configuration>
@@ -170,6 +174,13 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="CourtsServerKt (3)" type="JetRunConfigurationType" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="pt.isel.ls.http.CourtsServerKt" />
+      <module name="LSTrab.main" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="CourtsServerKt" type="JetRunConfigurationType" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="pt.isel.ls.http.CourtsServerKt" />
       <shortenClasspath name="NONE" />
@@ -179,6 +190,7 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Kotlin.CourtsServerKt (3)" />
         <item itemvalue="Kotlin.CourtsServerKt (2)" />
         <item itemvalue="Kotlin.CourtsServerKt (1)" />
         <item itemvalue="Kotlin.CourtsServerKt" />

@@ -55,7 +55,7 @@ class RentalWebApi(private val rentalService: RentalService) {
 
 
         return try {
-            val rental = rentalService.updateRental(rentalId, date, duration)
+            val rental = rentalService.updateRental(rentalId, date, duration, token)
 
             val response = Json.encodeToString<RentalResponse>(toRentalResponse(rental))
             Response(OK)
@@ -72,13 +72,15 @@ class RentalWebApi(private val rentalService: RentalService) {
     fun deleteRental(req: Request): Response {
         println("deleteRental")
 
-        //adicionar token do authentication
+        val token = req.header("Authorization")?.removePrefix("Bearer ")?.trim()
+
+        println("Token: $token")
 
         val rentalId = req.path("id")?.toIntOrNull()
             ?: return Response(BAD_REQUEST).body("Missing or invalid rental ID")
 
         return try {
-            val rental = rentalService.deleteRental(rentalId)
+            val rental = rentalService.deleteRental(rentalId, token)
 
             val response = rental.toString()
             Response(OK)

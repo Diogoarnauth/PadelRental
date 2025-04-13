@@ -12,12 +12,21 @@ class RentalService(private val rentalData: IRentalData,
                     private val courtsData: ICourtsData
 ){
 
-    fun deleteRental(rentalId: Int): Int{
+    fun deleteRental(rentalId: Int, token: String?): Int{
         val rental = rentalData.deleteRental(rentalId) ?: throw NotFoundException("Rental Not Found")
+
+        val user = userData.validateToken(token) ?: throw TokenNotValidException("Token Not Valid")
+
+        userData.getUser(user.uid) ?: throw InvalidParameterException("User not Valid")
+
         return rental
     }
 
-    fun updateRental(rentalId: Int, date: LocalDateTime?, duration: Int?): Rental{
+    fun updateRental(rentalId: Int, date: LocalDateTime?, duration: Int?, token: String?): Rental{
+        val user = userData.validateToken(token) ?: throw TokenNotValidException("Token Not Valid")
+
+        userData.getUser(user.uid) ?: throw InvalidParameterException("User not Valid")
+
         val rental = rentalData.updateRental(rentalId, date, duration) ?: throw NotFoundException("Rental Not Found")
         return rental
     }

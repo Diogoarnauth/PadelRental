@@ -22,6 +22,7 @@ Content-Type: application/json
 
 GET http://localhost:8080/club/1
 
+###
 GET http://localhost:8080/clubs
 
 ###
@@ -84,6 +85,14 @@ GET http://localhost:8080/rental/1/1
 
 ###
 GET http://localhost:8080/rental/1/2/2026-03-12
+
+### Update
+POST http://localhost:8080/rental/1?date=2026-03-12T20:59:00&duration=2
+Authorization: Bearer {{token}}
+
+### Delete
+DELETE http://localhost:8080/rental/1
+Authorization: Bearer {{token}}
 
 
 
