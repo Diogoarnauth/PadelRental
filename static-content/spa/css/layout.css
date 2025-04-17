@@ -1,0 +1,8 @@
+.dropdown {
+    position: relative;
+    display: inline-block;
+    float: right;
+    color: white;
+    font-family: 'Arial Rounded MT Bold', sans-serif;
+    font-size: 18px;
+}
