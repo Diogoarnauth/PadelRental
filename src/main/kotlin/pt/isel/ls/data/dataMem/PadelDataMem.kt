@@ -74,6 +74,9 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
 
     override fun getAllClubs(skip: Int, limit: Int): MutableList<Club> {
 
+        if (skip < 0 || skip !in 0 until clubs.size) throw InvalidParameterException("Skip not valid")
+        if (limit <= 0) throw InvalidParameterException("Limit not valid")
+
         val mList = mutableListOf(clubs[skip]) //cria já com o inicial
 
         for (i in 1 until limit) {
@@ -252,7 +255,9 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
     }
 
     override fun getListOfRentalsByUser(userId: Int, skip: Int, limit: Int): List<Rental> {
-        if (skip < 0) throw InvalidParameterException("Skip not valid")
+        val rentalByUser = rentals.filter { it.user == userId }
+
+        if (skip < 0 || skip !in 0 until rentalByUser.size) throw InvalidParameterException("Skip not valid")
         if (limit <= 0) throw InvalidParameterException("Limit not valid")
 
         val result = mutableListOf<Rental>()
@@ -285,9 +290,16 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
     }
 
     override fun getRentalsByDate(cid: Int, crid: Int, date: LocalDate?, skip: Int, limit: Int): List<Rental> {
+        val rentalByDate = rentals.filter { it.date.year == date?.year && it.date.dayOfMonth == date?.dayOfMonth && it.date.monthNumber == date?.monthNumber }
+        val rentalByCrid = rentals.filter { it.crid == crid }
 
-        if (skip < 0) throw InvalidParameterException("Skip not valid")
-        if (limit <= 0) throw InvalidParameterException("Limit not valid")
+        if (date == null) {
+            if (skip < 0 || skip !in 0 until rentalByCrid.size) throw InvalidParameterException("Skip not valid")
+            if (limit <= 0) throw InvalidParameterException("Limit not valid")
+        }else {
+            if (skip < 0 || skip !in 0 until rentalByDate.size) throw InvalidParameterException("Skip not valid")
+            if (limit <= 0) throw InvalidParameterException("Limit not valid")
+        }
 
         if (date != null) {
 
