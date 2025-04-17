@@ -19,15 +19,78 @@ class RentalService(private val rentalData: IRentalData,
         return rental
     }
 
-    fun updateRental(rentalId: Int, date: LocalDateTime?, duration: Int?, token: String?): Rental{
+
+    fun updateRental(rentalId: Int, date: LocalDateTime?, duration: Int?, token: String?): Rental {
+
         val user = userData.validateToken(token) ?: throw TokenNotValidException("Token Not Valid")
 
         userData.getUser(user.uid) ?: throw InvalidParameterException("User not Valid")
 
-        if( duration != null && (duration < 1 || duration > 5)) throw InvalidParameterException("Invalid Duration")
+        if (duration != null && (duration < 1 || duration > 5)) throw InvalidParameterException("Invalid Duration")
 
-        val rental = rentalData.updateRental(rentalId, date, duration) ?: throw NotFoundException("Rental Not Found")
-        return rental
+        // Encontra o índice do aluguel com o rentalId na lista
+
+        val rentals = rentalData.getAllRentals()
+        println("entrou")
+        val indice = rentals.indexOfFirst { it.id == rentalId }
+        println("indice $indice")
+
+        // Se o aluguer foi encontrado
+        if (indice != -1) {
+
+            val rental = rentals[indice]
+
+            val dateUpdate = rentals[indice].date
+
+            val durationUpdate = rentals[indice].duration
+
+            println("dateUpdate $dateUpdate")
+            println("durationUpdate $durationUpdate")
+
+
+            val finalDate = LocalDateTime(
+                dateUpdate.year,
+                dateUpdate.monthNumber,
+                dateUpdate.dayOfMonth,
+                dateUpdate.hour + durationUpdate,
+                dateUpdate.minute
+            )
+
+            // apenas verifica se já existe alguma rental para um dado campo de um certo clube áquela hora, sem interessar o user e a duration
+            if (pt.isel.ls.data.dataMem.rentals.find {
+                    it.id != rentalId && ( // verifica se n é o proprio que se esta a dar update
+
+                            (it.cid == rental.cid && it.crid == rental.crid &&
+                                    it.date <= dateUpdate && dateUpdate <= LocalDateTime(
+                                it.date.year,
+                                it.date.monthNumber,
+                                it.date.dayOfMonth,
+                                it.date.hour + it.duration,
+                                it.date.minute
+                            ))//verifica se a nova rental começa dentro do periodo de uma rental it existente
+                                    ||
+                                    (it.cid == rental.cid && it.crid == rental.crid &&
+                                            it.date >= dateUpdate && it.date <= finalDate)
+                                    || // verifica se uma nova rental começa fora de um periodo de qq rental existente mas com o new duration acaba por entrar dentro do periodo de uma já existente
+                                    (it.cid == rental.cid && it.crid == rental.crid &&
+                                            it.date >= dateUpdate && finalDate >= LocalDateTime(
+                                        it.date.year,
+                                        it.date.monthNumber,
+                                        it.date.dayOfMonth,
+                                        it.date.hour + it.duration,
+                                        it.date.minute
+                                    ))) // verificar se uma nova rental excede totalmente uma qq rental existente, começa antes e acaba depois
+
+                } != null) throw AlreadyExistsException("Court Already reserved")
+
+
+            rentalData.updateRental(rental)
+
+            return rental
+
+        }
+        throw  NotFoundException("Rental Not Found")
+
     }
 
     fun getRental(rentalId: Int): Rental{

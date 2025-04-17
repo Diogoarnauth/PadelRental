@@ -144,66 +144,15 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
          return null
     }
 
-    override fun updateRental(rentalId: Int, date: LocalDateTime?, duration: Int?): Rental? {
-        // Encontra o índice do aluguel com o rentalId na lista
-        println("entrou")
-        val indice = rentals.indexOfFirst { it.id == rentalId }
-        println("indice $indice")
-        // Se o aluguel foi encontrado
-        if (indice != -1) {
+    override fun updateRental(rental: Rental) {
 
-            val rental = rentals[indice]
-
-            val dateUpdate = date ?: rentals[indice].date
-
-            val durationUpdate = duration ?: rentals[indice]. duration
-
-            println("dateUpdate $dateUpdate")
-            println("durationUpdate $durationUpdate")
+        rentals[rental.id].date = rental.date
 
 
-            val finalDate = LocalDateTime(dateUpdate.year, dateUpdate.monthNumber, dateUpdate.dayOfMonth, dateUpdate.hour + durationUpdate, dateUpdate.minute)
+        rentals[rental.id].duration = rental.duration
 
+        println("rentals[indice] ${rentals[rental.id]}")
 
-            // apenas verifica se já existe alguma rental para um dado campo de um certo clube áquela hora, sem interessar o user e a duration
-            if (rentals.find { it.id != rentalId && ( // verifica se n é o proprio que se esta a dar update
-
-                        (it.cid == rental.cid && it.crid == rental.crid &&
-                            it.date <= dateUpdate && dateUpdate <= LocalDateTime(
-                        it.date.year,
-                        it.date.monthNumber,
-                        it.date.dayOfMonth,
-                        it.date.hour + it.duration,
-                        it.date.minute
-                    ))//verifica se a nova rental começa dentro do periodo de uma rental it existente
-                            ||
-                            (it.cid == rental.cid && it.crid == rental.crid &&
-                                    it.date >= dateUpdate && it.date <= finalDate)
-                            || // verifica se uma nova rental começa fora de um periodo de qq rental existente mas com o new duration acaba por entrar dentro do periodo de uma já existente
-                            (it.cid == rental.cid && it.crid == rental.crid &&
-                                    it.date >= dateUpdate && finalDate >= LocalDateTime(
-                                it.date.year,
-                                it.date.monthNumber,
-                                it.date.dayOfMonth,
-                                it.date.hour + it.duration,
-                                it.date.minute
-                            ))) // verificar se uma nova rental excede totalmente uma qq rental existente, começa antes e acaba depois
-
-                } != null) throw AlreadyExistsException("Court Already reserved")
-
-                rentals[indice].date = dateUpdate
-
-
-                rentals[indice].duration = durationUpdate
-
-
-            // Retorna o rental atualizado
-            println("rentals[indice] ${rentals[indice]}")
-            return rentals[indice]
-
-        }
-
-        return null
     }
 
 

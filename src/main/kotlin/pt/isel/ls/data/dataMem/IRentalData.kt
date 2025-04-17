@@ -10,7 +10,7 @@ interface IRentalData {
 
     fun deleteRental(rentalId: Int): Int?
 
-    fun updateRental(rentalId: Int, date: LocalDateTime?, duration : Int? ): Rental?
+    fun updateRental(rental: Rental)
 
     fun newRental(rental : Rental )
 

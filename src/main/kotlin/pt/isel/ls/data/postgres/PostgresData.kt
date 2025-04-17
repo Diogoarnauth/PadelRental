@@ -266,27 +266,22 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
             }
         }
 
-    override fun updateRental(rentalId: Int, date: LocalDateTime?, duration: Int?): Rental? {
+    override fun updateRental (rental: Rental) {
         return dbOperation { con ->
             // Inicializa a query e a lista de parâmetros
             val query = StringBuilder("UPDATE rentals SET ")
             val params = mutableListOf<Any>()
 
             // Adiciona 'date' à query se for fornecido
-            if (date != null) {
+            if (rental.date != null) {
                 query.append("date = ?, ")
-                params.add(date.toJavaLocalDateTime())
+                params.add(rental.date.toJavaLocalDateTime())
             }
 
             // Adiciona 'duration' à query se for fornecido
-            if (duration != null) {
+            if (rental.duration != null) {
                 query.append("duration = ?, ")
-                params.add(duration)
-            }
-
-            // Verifica se há alguma atualização para fazer
-            if (params.isEmpty()) {
-                return@dbOperation null
+                params.add(rental.duration)
             }
 
             // Remove a última vírgula e espaço, pois foi a última coluna
@@ -294,7 +289,7 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
 
             // Adiciona a cláusula WHERE
             query.append(" WHERE rid = ? RETURNING rid, uid, cid, crid, date, duration")
-            params.add(rentalId)
+            params.add(rental.id)
 
             // Prepara e executa a query
             val stmt = con.prepareStatement(query.toString())
@@ -311,20 +306,10 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
             val rs = stmt.executeQuery()
 
             // Se a consulta retornar resultados, cria o objeto Rental
-            return@dbOperation if (rs.next()) {
-                Rental(
-                    rs.getInt("rid"),
-                    rs.getInt("uid"),
-                    rs.getInt("cid"),
-                    rs.getInt("crid"),
-                    rs.getObject("date", LocalDateTime::class.java),
-                    rs.getInt("duration")
-                )
-            } else {
-                null
-            }
+
         }
     }
+
 
 
 
