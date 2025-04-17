@@ -9,8 +9,8 @@ POST http://localhost:8080/users
 Content-Type: application/json
 
 {
-  "name": "João ",
-  "email": "uudjv.com"
+  "name": "Joao",
+  "email": "joaoao.silva@example.com"
 }
 
 

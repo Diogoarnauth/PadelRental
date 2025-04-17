@@ -13,7 +13,7 @@ data class User(internal val uid : Int, internal val token: String, val name: St
     }
 
     init{
-        if (name.isBlank() || email.isBlank()) throw MissingParameterException("Missing or invalid club ID")
+        if (name.isBlank() || email.isBlank()) throw MissingParameterException("Missing parameter")
         if (!validateEmail(email)) throw MissingParameterException("Invalid email")
     }
 

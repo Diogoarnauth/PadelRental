@@ -13,10 +13,6 @@ class ClubService(private val clubData: IClubData, private val usersData: IUserD
     }
 
     fun getClubs(skip: Int, limit: Int):List<Club> {
-
-        if (skip < 0 || skip !in 0 until clubs.size) throw InvalidParameterException("Skip not valid")
-        if (limit <= 0) throw InvalidParameterException("Limit not valid")
-
         val clubs =  clubData.getAllClubs(skip, limit)
 
         if (clubs == null) throw NotFoundException("There are no clubs in memory")

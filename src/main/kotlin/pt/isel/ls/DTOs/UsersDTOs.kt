@@ -1,4 +1,5 @@
 import kotlinx.serialization.Serializable
+import pt.isel.ls.webApi.model.User
 
 @Serializable
 data class UserRequest(val name: String, val email: String) // Apenas os dados que vêm no b
