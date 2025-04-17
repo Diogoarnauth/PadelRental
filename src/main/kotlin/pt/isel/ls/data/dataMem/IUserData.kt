@@ -7,9 +7,11 @@ interface IUserData {
 
     fun getUser(userId: Int): User?
 
-    fun newUser(name: String, email: String): List<String>
+    fun newUser(user: User)
 
     fun validateToken(token: String?): User?
+
+    fun getAllUsers():MutableList<User>
 
     //fun validateEmail(email: String?): Boolean //não se precisa disto pq o require do user já vai verificar isto
 

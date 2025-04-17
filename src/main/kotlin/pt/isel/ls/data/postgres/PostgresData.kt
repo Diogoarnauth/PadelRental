@@ -54,10 +54,10 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
         }
 
 
-    override fun newUser(name: String, email: String): List<String> =  //feito
+    override fun newUser(user: User) {  //feito
         dbOperation {
 
-            val rsCheck = executeQuery(it, "SELECT COUNT(*) FROM users WHERE email = ?", email)
+            val rsCheck = executeQuery(it, "SELECT COUNT(*) FROM users WHERE email = ?", user.email)
             rsCheck.next()
             if (rsCheck.getInt(1) > 0) {
                 throw AlreadyExistsException("User already exists")
@@ -69,13 +69,32 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
                 it,
                 "INSERT INTO users (token, name, email) VALUES (?, ?, ?) RETURNING uid",
                 token,
-                name,
-                email
+                user.name,
+                user.email
             )
             rs.next()
-            val newId = rs.getInt(1)
-            listOf(token, newId.toString())
+
         }
+    }
+
+    override fun getAllUsers(): MutableList<User> =
+        dbOperation {
+            val rs = executeQuery(it, "SELECT * FROM users")
+            val userList = mutableListOf<User>()
+            while (rs.next()) {
+                userList.add(
+                    User(
+                        rs.getInt("uid"),
+                        rs.getString("token"),
+                        rs.getString("name"),
+                        rs.getString("email")
+                    )
+                )
+            }
+            return@dbOperation userList
+        }
+
+
 
 
     override fun validateToken(token: String?): User? =
@@ -383,5 +402,8 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
         }
         return stmt.executeQuery()
     }
+
+
+
 
 }

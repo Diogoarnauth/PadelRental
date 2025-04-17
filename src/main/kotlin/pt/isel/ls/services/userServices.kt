@@ -1,7 +1,10 @@
 import pt.isel.ls.data.dataMem.IUserData
+import pt.isel.ls.data.dataMem.users
 import pt.isel.ls.webApi.model.User
+import java.util.*
 
 class UserService(private val userData: IUserData){
+
     fun getUser(userId: Int?): User {
         if (userId == null) throw MissingParameterException("Missing or invalid club ID")
 
@@ -11,11 +14,27 @@ class UserService(private val userData: IUserData){
     }
 
     fun newUser(name: String, email: String): List<String> {
+
         println("services")
-            val newUser = userData.newUser(name, email)
-            return newUser
+        val users = userData.getAllUsers()
+        val searchEmail = users.filter { it.email == email }
+
+        if (searchEmail.isNotEmpty()) throw AlreadyExistsException("User already exists.")
+
+        val token = UUID.randomUUID().toString()
+        val user = User(users.last().uid + 1,token, name,email)
+
+        userData.newUser(user)
+
+        val idAndToken = listOf(token, user.uid.toString())
+
+        return idAndToken
+
+
     }
 
 
 }
+
+
 

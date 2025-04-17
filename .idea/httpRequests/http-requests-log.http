@@ -1,3 +1,67 @@
+POST http://localhost:8080/users
+Content-Type: application/json
+Content-Length: 65
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2024.3.5
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "name": "João G",
+  "email": "joao.silvaexample@gmail.com"
+}
+
+<> 2025-04-17T123830.500.html
+
+###
+
+POST http://localhost:8080/users
+Content-Type: application/json
+Content-Length: 64
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2024.3.5
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "name": "João G",
+  "email": "joao.silvaexamplegmail.com"
+}
+
+<> 2025-04-17T123739.400.json
+
+###
+
+POST http://localhost:8080/users
+Content-Type: application/json
+Content-Length: 65
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2024.3.5
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "name": "João G",
+  "email": "joao.silvaexample@gmail.com"
+}
+
+<> 2025-04-17T123658.200.json
+
+###
+
+POST http://localhost:8080/users
+Content-Type: application/json
+Content-Length: 65
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2024.3.5
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "name": "João G",
+  "email": "joao.silvaexample@gmail.com"
+}
+
+<> 2025-04-17T123140.500.html
+
+###
+
 GET http://localhost:8080/club/1
 User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2024.3.5
 Accept-Encoding: br, deflate, gzip, x-gzip

@@ -48,21 +48,15 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
         return userSearched
     }
 
-    override fun newUser(name: String, email: String): List<String> { //
-
-        val searchEmail = users.filter { it.email == email }
-        if (searchEmail.isNotEmpty()) {
-            throw AlreadyExistsException("User already exists")
-        }
-
-        val token = UUID.randomUUID().toString()
-        val user = User(users.last().uid + 1, token, name, email)
+    override fun newUser(user:User){
 
         users.add(user)
 
-        val idAndToken = listOf(token, user.uid.toString())
+    }
 
-        return idAndToken
+    override fun getAllUsers():MutableList<User>{
+
+        return users
 
     }
 
