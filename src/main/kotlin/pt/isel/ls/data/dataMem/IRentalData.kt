@@ -12,7 +12,9 @@ interface IRentalData {
 
     fun updateRental(rentalId: Int, date: LocalDateTime?, duration : Int? ): Rental?
 
-    fun newRental(user:Int, cid: Int, crid: Int, date : LocalDateTime, duration : Int ): Int
+    fun newRental(rental : Rental )
+
+    fun getAllRentals(): List<Rental>
 
     fun getListOfRentalsByUser(userId: Int, skip: Int, limit: Int): List<Rental>
 

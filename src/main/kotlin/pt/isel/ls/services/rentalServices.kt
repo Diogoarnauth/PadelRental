@@ -1,8 +1,5 @@
 import kotlinx.datetime.*
-import pt.isel.ls.data.dataMem.IClubData
-import pt.isel.ls.data.dataMem.ICourtsData
-import pt.isel.ls.data.dataMem.IRentalData
-import pt.isel.ls.data.dataMem.IUserData
+import pt.isel.ls.data.dataMem.*
 import pt.isel.ls.webApi.model.Rental
 import java.util.Calendar
 
@@ -41,16 +38,45 @@ class RentalService(private val rentalData: IRentalData,
     fun newRental(cid : Int, crid : Int, date : LocalDateTime, duration : Int, token: String?): Int{
 
         //validações
-        val user = userData.validateToken(token) ?: throw TokenNotValidException("Token Not Valid")
 
-        userData.getUser(user.uid) ?: throw InvalidParameterException("User not Valid")
+        val user = userData.validateToken(token) ?: throw TokenNotValidException("Token Not Valid")
 
         courtsData.getInfoOfACourt(crid) ?: throw InvalidParameterException("Court not Valid")
 
         clubData.getClub(cid) ?: throw InvalidParameterException("Club not Valid")
 
-            val rentalId = rentalData.newRental(user.uid, cid, crid, date, duration)
-            return rentalId
+        val allRentals = rentalData.getAllRentals()
+
+        val finalDate = LocalDateTime(date.year, date.monthNumber, date.dayOfMonth, date.hour + duration, date.minute)
+        // apenas verifica se já existe alguma rental para um dado campo de um certo clube áquela hora, sem interessar o user e a duration
+        if (allRentals.find {
+                (it.cid == cid && it.crid == crid &&
+                        it.date <= date && date <= LocalDateTime(
+                    it.date.year,
+                    it.date.monthNumber,
+                    it.date.dayOfMonth,
+                    it.date.hour + it.duration,
+                    it.date.minute
+                ))
+                        ||
+                        (it.cid == cid && it.crid == crid &&
+                                it.date >= date && it.date <= finalDate)
+                        ||
+                        (it.cid == cid && it.crid == crid &&
+                                it.date >= date && finalDate >= LocalDateTime(
+                            it.date.year,
+                            it.date.monthNumber,
+                            it.date.dayOfMonth,
+                            it.date.hour + it.duration,
+                            it.date.minute
+                        ))
+
+            } != null) throw AlreadyExistsException("Court Already reserved")
+
+        val rental = Rental(rentals.last().id + 1, user.uid, cid, crid, date, duration)
+
+            rentalData.newRental(rental)
+            return rentals.last().id + 1
 
     }
 

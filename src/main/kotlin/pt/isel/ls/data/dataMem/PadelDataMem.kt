@@ -211,9 +211,9 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
         return rentals.find { it.id == rentalId } // se ñ houver é null
     }
 
-    override fun newRental(user: Int, cid: Int, crid: Int, date: LocalDateTime, duration: Int): Int {
+    override fun newRental(rental: Rental){
 
-        val finalDate = LocalDateTime(date.year, date.monthNumber, date.dayOfMonth, date.hour + duration, date.minute)
+       /* val finalDate = LocalDateTime(date.year, date.monthNumber, date.dayOfMonth, date.hour + duration, date.minute)
         // apenas verifica se já existe alguma rental para um dado campo de um certo clube áquela hora, sem interessar o user e a duration
         if (rentals.find {
                 (it.cid == cid && it.crid == crid &&
@@ -240,9 +240,12 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
             } != null) throw AlreadyExistsException("Court Already reserved")
 
 
-        val rental = Rental(rentals.last().id + 1, user, cid, crid, date, duration)
+        val rental = Rental(rentals.last().id + 1, user, cid, crid, date, duration)*/
         rentals.add(rental)
-        return rentals.last().id
+    }
+
+    override fun getAllRentals(): List<Rental> {
+        return rentals
     }
 
     override fun getListOfRentalsByUser(userId: Int, skip: Int, limit: Int): List<Rental> {

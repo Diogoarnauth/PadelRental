@@ -328,26 +328,47 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
 
 
 
-
-
-
-    override fun newRental(user: Int, cid: Int, crid: Int, date: LocalDateTime, duration: Int): Int =
+    override fun getAllRentals(): List<Rental> =
         dbOperation {
-            val javaDate = date.toJavaLocalDateTime()
+            val rs = executeQuery(it, "SELECT * FROM rentals")
+            val rentalsList = mutableListOf<Rental>()
+            while (rs.next()) {
+                val rawDate = rs.getString("date").replace(" ", "T")
+                val date = LocalDateTime.parse(rawDate)
+                rentalsList.add(
+                    Rental(
+                        rs.getInt("id"),
+                        rs.getInt("user"),
+                        rs.getInt("cid"),
+                        rs.getInt("crid"),
+                        date,
+                        rs.getInt("duration"),
+                    )
+                )
+            }
+            return@dbOperation rentalsList
+        }
+
+
+
+    override fun newRental(rental: Rental) {
+        dbOperation {
+            val javaDate = rental.date.toJavaLocalDateTime()
 
             val rs = executeQuery(
                 it,
                 "INSERT INTO rentals (uid, cid, crid, date, duration) VALUES (?, ?, ?, ?, ?) RETURNING rid",
-                user,
-                cid,
-                crid,
+                rental.user,
+                rental.cid,
+                rental.crid,
                 javaDate,
-                duration
+                rental.duration
             )
 
             rs.next()
-            rs.getInt("rid")
+
         }
+    }
 
 
     override fun getListOfRentalsByUser(userId: Int, skip: Int, limit: Int): List<Rental> =
