@@ -54,7 +54,7 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
         }
 
 
-    override fun newUser(user: User) {  //feito
+    override fun newUser(user: User) {  //nova versão
         dbOperation {
 
             val rsCheck = executeQuery(it, "SELECT COUNT(*) FROM users WHERE email = ?", user.email)
@@ -77,7 +77,7 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
         }
     }
 
-    override fun getAllUsers(): MutableList<User> =
+    override fun getAllUsers(): MutableList<User> =//nova versão
         dbOperation {
             val rs = executeQuery(it, "SELECT * FROM users")
             val userList = mutableListOf<User>()

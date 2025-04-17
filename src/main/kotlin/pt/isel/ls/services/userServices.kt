@@ -13,7 +13,7 @@ class UserService(private val userData: IUserData){
         return user
     }
 
-    fun newUser(name: String, email: String): List<String> {
+    fun newUser(name: String, email: String): List<String> {//nova implementação
 
         println("services")
         val users = userData.getAllUsers()

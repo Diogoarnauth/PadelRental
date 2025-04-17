@@ -48,13 +48,13 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
         return userSearched
     }
 
-    override fun newUser(user:User){
+    override fun newUser(user:User){//nova versão
 
         users.add(user)
 
     }
 
-    override fun getAllUsers():MutableList<User>{
+    override fun getAllUsers():MutableList<User>{//nova versão
 
         return users
 
