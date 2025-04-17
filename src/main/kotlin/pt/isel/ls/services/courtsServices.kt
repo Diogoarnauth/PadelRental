@@ -2,6 +2,7 @@ import org.eclipse.jetty.server.ConnectionLimit
 import pt.isel.ls.data.dataMem.IClubData
 import pt.isel.ls.data.dataMem.ICourtsData
 import pt.isel.ls.data.dataMem.IUserData
+import pt.isel.ls.data.dataMem.courts
 
 import pt.isel.ls.webApi.model.Court
 
@@ -23,10 +24,19 @@ class CourtsService(private val courtsData: ICourtsData, private val clubData: I
 
         if(userOfThatToken.uid != club.owner) throw  UnauthorizedException("You are not the owner")
 
-            val crid = courtsData.newCourt(name, cid)
-            return crid
+        val allCourts = courtsData.getAllCourts()
+
+        val searchForEqualCrid = allCourts.filter { it.name == name && it.cid == cid }
+
+        if (searchForEqualCrid.isNotEmpty()) throw AlreadyExistsException("Court already exists")
+
+        val court = Court(name, cid, allCourts.last().cid+1 )
+
+        courtsData.newCourt(court)
+        return allCourts.last().cid+1
 
     }
+
 
     fun getTheCourtsInAGivenClub(cid:Int?, skip:Int, limit: Int): List<Court> {
         println("courtServices")

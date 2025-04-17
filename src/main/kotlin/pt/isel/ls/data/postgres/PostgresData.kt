@@ -144,32 +144,63 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
             list
         }
 
-    override fun newClub(name: String, owner: Int): Int =
+    override fun auxiliaryGetAllClubs(): MutableList<Club> =
+        dbOperation {
+            val rs = executeQuery(it, "SELECT * FROM clubs")
+            val clubsList = mutableListOf<Club>()
+            while (rs.next()) {
+                clubsList.add(
+                    Club(
+                        rs.getInt("cid"),
+                        rs.getString("name"),
+                        rs.getInt("owner"),
+                    )
+                )
+            }
+            return@dbOperation clubsList
+        }
+
+
+    override fun newClub(club : Club) {
         dbOperation {
             val rs = executeQuery(
                 it,
                 "INSERT INTO clubs ( name, owner) VALUES ( ?, ?) RETURNING cid",
-                name,
-                owner
+                club.name,
+                club.owner
             )
             rs.next()
-            val cid = rs.getInt(1)
-            cid
-
         }
+    }
 
-    override fun newCourt(name: String, cid: Int): Int =
+    override fun newCourt(court: Court) {
         dbOperation {
             val rs = executeQuery(
                 it,
                 "INSERT INTO courts ( name, cid) VALUES ( ?, ?) RETURNING crid",
-                name,
-                cid
+                court.name,
+                court.cid
             )
             rs.next()
-            val crid = rs.getInt(1)
-            crid
         }
+    }
+
+    override fun getAllCourts(): MutableList<Court> =
+        dbOperation {
+            val rs = executeQuery(it, "SELECT * FROM courts")
+            val courtsList = mutableListOf<Court>()
+            while (rs.next()) {
+                courtsList.add(
+                    Court(
+                        rs.getString("name"),
+                        rs.getInt("cid"),
+                        rs.getInt("crid"),
+                    )
+                )
+            }
+            return@dbOperation courtsList
+        }
+
 
     override fun getInfoOfACourt(crid: Int): Court? =
         dbOperation {

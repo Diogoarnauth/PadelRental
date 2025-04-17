@@ -88,29 +88,20 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
         return mList
     }
 
-    override fun newClub(name: String, owner: Int): Int {
-
-        val club = Club(clubs.last().cid + 1, name, owner)
-
-        val searchClubs = clubs.filter { it.name == club.name }
-        val searchIfClubALreadyExists = courts.filter { it.name == name }
-
-        if (searchClubs.isNotEmpty()) throw AlreadyExistsException("Club already exists")
-        if (searchIfClubALreadyExists.isNotEmpty()) throw AlreadyExistsException("Club already exists")
-
-        clubs.add(club)
-
-        return clubs.last().cid
+    override fun auxiliaryGetAllClubs(): MutableList<Club> {
+        return clubs
     }
 
-    override fun newCourt(name: String, cid: Int): Int {
+    override fun newClub(club: Club){
+        clubs.add(club)
+    }
 
-        val searchForEqualCrid = courts.filter { it.name == name && it.cid == cid }
+    override fun newCourt(court: Court) {
+        courts.add(court)
+    }
 
-        if (searchForEqualCrid.isNotEmpty()) throw AlreadyExistsException("Court already exists")
-
-        courts.add(Court(name, cid, courts.last().crid + 1))
-        return courts.last().crid
+    override fun getAllCourts(): MutableList<Court> {
+        return courts
     }
 
     override fun getInfoOfACourt(crid: Int): Court? {

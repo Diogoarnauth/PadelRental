@@ -6,7 +6,9 @@ import pt.isel.ls.webApi.model.Court
 
 interface ICourtsData {
 
-    fun newCourt(name: String, cid: Int): Int
+    fun newCourt(court : Court)
+
+    fun getAllCourts():MutableList<Court>
 
     fun getInfoOfACourt (crid: Int):Court?
 
