@@ -23,7 +23,7 @@ private val docsRoute = "/docs" bind static(Classpath("public"))
 private val logger = LoggerFactory.getLogger("pt.isel.ls.server.courtsServer")
 
 fun main() {
-    val padelData = PostgresData() //PadelDataMem()
+    val padelData = PadelDataMem() //PostgresData()
 
     val userService = UserService(padelData as IUserData)
     val userWebApi = UserWebApi(userService)
