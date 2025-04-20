@@ -53,7 +53,7 @@ function getClubs(mainContent) {
                 owner.textContent = "Owner: " + club.owner
 
                 const link = document.createElement("a")
-                link.href = "#clubs/" + club.cid
+                link.href = "#club/" + club.cid
                 link.textContent = "Ver detalhes"
 
                 card.appendChild(name)
@@ -69,10 +69,11 @@ function getClubs(mainContent) {
         })
     }
 
-function getClub(mainContent, _, id) {
-    const cid = id.cid
+function getClub(mainContent, id) {
+    //const cid = id.cid
+    console.log("entrou no getClub do handler")
 
-    fetch(API_BASE_URL + "club/" + cid)
+    fetch(API_BASE_URL + "club/" + "1")
         .then(res => res.json())
         .then(club => {
             const container = document.createElement("div")

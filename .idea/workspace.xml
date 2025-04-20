@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="df89dff7-cec8-496f-9e42-5c49ec3339bf" name="Changes" comment="rot para se cnseguir trabalhar">
+    <list default="true" id="df89dff7-cec8-496f-9e42-5c49ec3339bf" name="Changes" comment=".">
       <change beforePath="$PROJECT_DIR$/.gradle/8.10/executionHistory/executionHistory.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.10/executionHistory/executionHistory.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.10/executionHistory/executionHistory.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.10/executionHistory/executionHistory.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.10/fileHashes/fileHashes.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.10/fileHashes/fileHashes.bin" afterDir="false" />
@@ -52,8 +52,11 @@
       <change beforePath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/last-build.bin" beforeDir="false" afterPath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/last-build.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/build/kotlin/compileKotlin/classpath-snapshot/shrunk-classpath-snapshot.bin" beforeDir="false" afterPath="$PROJECT_DIR$/build/kotlin/compileKotlin/classpath-snapshot/shrunk-classpath-snapshot.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/build/kotlin/compileKotlin/local-state/build-history.bin" beforeDir="false" afterPath="$PROJECT_DIR$/build/kotlin/compileKotlin/local-state/build-history.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/webApi/clubWebApi.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/webApi/clubWebApi.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static-content/spa/css/layout.css" beforeDir="false" afterPath="$PROJECT_DIR$/static-content/spa/css/layout.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/static-content/spa/handlers.js" beforeDir="false" afterPath="$PROJECT_DIR$/static-content/spa/handlers.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/static-content/spa/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/static-content/spa/index.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static-content/spa/router.js" beforeDir="false" afterPath="$PROJECT_DIR$/static-content/spa/router.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -131,69 +134,69 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "Gradle.Build 2425-2-LEIC41N-G06.executor": "Run",
-    "Gradle.Build LSTrab.executor": "Run",
-    "Gradle.Build TrabLS.executor": "Run",
-    "Gradle.Build phase1.executor": "Run",
-    "HTTP Request.All in testes.executor": "Run",
-    "HTTP Request.testes | #4.executor": "Run",
-    "HTTP Request.testes | #9.executor": "Run",
-    "HTTP Request.testes | clubs tests.executor": "Run",
-    "JUnit.ClubTest.executor": "Run",
-    "JUnit.ClubsTest.createClubFailureByExistingName.executor": "Run",
-    "JUnit.ClubsTest.createClubFailureByOwnerNotExisting.executor": "Run",
-    "JUnit.ClubsTest.createClubFailureByToken.executor": "Run",
-    "JUnit.ClubsTest.createClubSuccess.executor": "Run",
-    "JUnit.ClubsTest.executor": "Run",
-    "JUnit.CourtsTest.getCourtFailureByInvalidCrid.executor": "Run",
-    "JUnit.CourtsTest.getCourtFailureByNullCrid.executor": "Run",
-    "JUnit.CourtsTest.getCourtSuccess.executor": "Run",
-    "JUnit.CourtsTest.getTheCourtsInAGivenClubFailureByInvalidCid.executor": "Run",
-    "JUnit.CourtsTest.getTheCourtsInAGivenClubFailureByNullCid.executor": "Run",
-    "JUnit.CourtsTest.getTheCourtsInAGivenClubSuccess.executor": "Run",
-    "JUnit.CourtsTest.newCourtFailureByCourtAlreadyExists.executor": "Run",
-    "JUnit.CourtsTest.newCourtFailureByInvalidClub.executor": "Run",
-    "JUnit.CourtsTest.newCourtFailureByInvalidToken.executor": "Run",
-    "JUnit.CourtsTest.newCourtFailureByUnauthorizedUser.executor": "Run",
-    "JUnit.CourtsTest.newCourtSuccess.executor": "Run",
-    "JUnit.RentalTest.executor": "Run",
-    "JUnit.RentalTest.getClubSuccess.executor": "Run",
-    "JUnit.RentalTest.getListOfRentalsByUserSucess.executor": "Run",
-    "JUnit.RentalTest.getRentalsByDateFailureByInvalidCid.executor": "Run",
-    "JUnit.RentalTest.getRentalsByDateFailureByInvalidCrid.executor": "Run",
-    "JUnit.RentalTest.getRentalsByDateSucess.executor": "Run",
-    "JUnit.UserTest.getUserFailureByInvalidId.executor": "Run",
-    "JUnit.UserTest.getUserFailureByNullId.executor": "Run",
-    "JUnit.UserTest.getUserSuccess.executor": "Run",
-    "JUnit.UsersTest.createUserSuccess.executor": "Run",
-    "JUnit.UsersTest.executor": "Run",
-    "Kotlin.CourtsServerKt (1).executor": "Run",
-    "Kotlin.CourtsServerKt (2).executor": "Run",
-    "Kotlin.CourtsServerKt (3).executor": "Run",
-    "Kotlin.CourtsServerKt.executor": "Run",
-    "Kotlin.TESTESKt.executor": "Run",
-    "RunOnceActivity.OpenProjectViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "git-widget-placeholder": "main",
-    "ignore.virus.scanning.warn.message": "true",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/carol/Pictures/Downloads/LS/LS/2324-2-LEIC41D-G05",
-    "node.js.detected.package.eslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Project",
-    "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.0",
-    "settings.editor.selected.configurable": "preferences.pluginManager",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ASKED_SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;Gradle.Build 2425-2-LEIC41N-G06.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.Build LSTrab.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.Build TrabLS.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.Build phase1.executor&quot;: &quot;Run&quot;,
+    &quot;HTTP Request.All in testes.executor&quot;: &quot;Run&quot;,
+    &quot;HTTP Request.testes | #4.executor&quot;: &quot;Run&quot;,
+    &quot;HTTP Request.testes | #9.executor&quot;: &quot;Run&quot;,
+    &quot;HTTP Request.testes | clubs tests.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.ClubTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.ClubsTest.createClubFailureByExistingName.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.ClubsTest.createClubFailureByOwnerNotExisting.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.ClubsTest.createClubFailureByToken.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.ClubsTest.createClubSuccess.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.ClubsTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CourtsTest.getCourtFailureByInvalidCrid.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CourtsTest.getCourtFailureByNullCrid.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CourtsTest.getCourtSuccess.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CourtsTest.getTheCourtsInAGivenClubFailureByInvalidCid.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CourtsTest.getTheCourtsInAGivenClubFailureByNullCid.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CourtsTest.getTheCourtsInAGivenClubSuccess.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CourtsTest.newCourtFailureByCourtAlreadyExists.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CourtsTest.newCourtFailureByInvalidClub.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CourtsTest.newCourtFailureByInvalidToken.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CourtsTest.newCourtFailureByUnauthorizedUser.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.CourtsTest.newCourtSuccess.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RentalTest.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RentalTest.getClubSuccess.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RentalTest.getListOfRentalsByUserSucess.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RentalTest.getRentalsByDateFailureByInvalidCid.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RentalTest.getRentalsByDateFailureByInvalidCrid.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.RentalTest.getRentalsByDateSucess.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.UserTest.getUserFailureByInvalidId.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.UserTest.getUserFailureByNullId.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.UserTest.getUserSuccess.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.UsersTest.createUserSuccess.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.UsersTest.executor&quot;: &quot;Run&quot;,
+    &quot;Kotlin.CourtsServerKt (1).executor&quot;: &quot;Run&quot;,
+    &quot;Kotlin.CourtsServerKt (2).executor&quot;: &quot;Run&quot;,
+    &quot;Kotlin.CourtsServerKt (3).executor&quot;: &quot;Run&quot;,
+    &quot;Kotlin.CourtsServerKt.executor&quot;: &quot;Run&quot;,
+    &quot;Kotlin.TESTESKt.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/LEIC2425/2_semestre/LS/LSTrab&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\LEIC2425\2_semestre\LS\LSTrab\static-content\spa" />
@@ -201,7 +204,7 @@
       <recent name="C:\LEIC2425\2_semestre\LS\fase0\2425-2-LEIC41N-G06\src\main\kotlin\pt\isel\ls\server" />
     </key>
   </component>
-  <component name="RunManager" selected="Kotlin.CourtsServerKt (3)">
+  <component name="RunManager" selected="Kotlin.CourtsServerKt (2)">
     <configuration name="testes | clubs tests" type="HttpClient.HttpRequestRunConfigurationType" factoryName="HTTP Request" temporary="true" nameIsGenerated="true" path="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/httpTests/testes.http" executionIdentifier="clubs tests" index="3" runType="Run single request">
       <method v="2" />
     </configuration>
@@ -235,8 +238,8 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Kotlin.CourtsServerKt (3)" />
         <item itemvalue="Kotlin.CourtsServerKt (2)" />
+        <item itemvalue="Kotlin.CourtsServerKt (3)" />
         <item itemvalue="Kotlin.CourtsServerKt (1)" />
         <item itemvalue="Kotlin.CourtsServerKt" />
       </list>
@@ -513,15 +516,7 @@
       <option name="project" value="LOCAL" />
       <updated>1745142257851</updated>
     </task>
-    <task id="LOCAL-00033" summary="rot para se cnseguir trabalhar">
-      <option name="closed" value="true" />
-      <created>1745153126705</created>
-      <option name="number" value="00033" />
-      <option name="presentableId" value="LOCAL-00033" />
-      <option name="project" value="LOCAL" />
-      <updated>1745153126705</updated>
-    </task>
-    <option name="localTasksCounter" value="34" />
+    <option name="localTasksCounter" value="33" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -543,6 +538,7 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
+    <MESSAGE value="Inicialização da dataMem users" />
     <MESSAGE value="Começo do userWebApi.kt" />
     <MESSAGE value="Alterções na userWebApi.kt" />
     <MESSAGE value="Conseguimos fazer pedido para o USER com id=1 (funciona)" />
@@ -567,8 +563,7 @@
     <MESSAGE value="Adicionou-se o token para o delete a rental e update" />
     <MESSAGE value="Comecou-se o SPA" />
     <MESSAGE value="." />
-    <MESSAGE value="rot para se cnseguir trabalhar" />
-    <option name="LAST_COMMIT_MESSAGE" value="rot para se cnseguir trabalhar" />
+    <option name="LAST_COMMIT_MESSAGE" value="." />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

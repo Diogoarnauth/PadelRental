@@ -11,7 +11,7 @@ function loadHandler(){
 
     router.addRouteHandler("home", handlers.getHome)
     router.addRouteHandler("clubs", handlers.getClubs)
-    router.addRouteHandler("clubs/:cid", handlers.getClub)
+    router.addRouteHandler("club/:cid", handlers.getClub)
     router.addDefaultNotFoundRouteHandler(() => window.location.hash = "home")
 
     hashChangeHandler()
@@ -23,6 +23,6 @@ function hashChangeHandler(){
     const mainContent = document.getElementById("mainContent")
     const path =  window.location.hash.replace("#", "")
     const navBar = document.getElementById("navBar")
-    const handler = router.getRouteHandler(path)
-    handler(mainContent,navBar)
+    const {handler,id,params} = router.getRouteHandler(path)
+    handler(mainContent,navBar,id,params)
 }
