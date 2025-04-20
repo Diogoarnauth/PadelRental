@@ -69,11 +69,11 @@ function getClubs(mainContent) {
         })
     }
 
-function getClub(mainContent, id) {
-    //const cid = id.cid
+function getClub(mainContent,navBar ,id) {
+    const cid = id.cid
     console.log("entrou no getClub do handler")
-
-    fetch(API_BASE_URL + "club/" + "1")
+    console.log(id)
+    fetch(API_BASE_URL + "club/" + cid)
         .then(res => res.json())
         .then(club => {
             const container = document.createElement("div")
@@ -96,15 +96,73 @@ function getClub(mainContent, id) {
             liOwner.textContent = "Owner: " + club.owner
             ul.appendChild(liOwner)
 
+
+            const linkCourt = document.createElement("a")
+            linkCourt.href = "#court/" + id.cid
+            linkCourt.textContent = "Ver lista courts"
+            ul.appendChild(linkCourt)
+
+
             container.appendChild(ul)
             mainContent.replaceChildren(container)
         })
 }
 
+
+function getCourts (mainContent, navBar, id){
+
+    console.log("Entrou no getCourts")
+    //const cid = id.cid
+
+    fetch(API_BASE_URL + "courts/"+ "club/" + "1" )
+        .then(res => res.json())
+        .then(courts => {
+            const container = document.createElement("div")
+
+            // Adiciona o título "Courts"
+            const h1 = document.createElement("h1")
+            h1.textContent = "Courts"
+            container.appendChild(h1)
+
+            // Para cada clube, cria um "card"
+            courts.forEach(court => {
+                const card = document.createElement("div")
+                card.className = "court-card"
+
+                const name = document.createElement("h3")
+                name.textContent = court.name
+
+                const cid = document.createElement("p")
+                cid.textContent = "CID: " + court.cid
+
+                const crid = document.createElement("p")
+                cid.textContent = "CRID: " + court.crid
+
+                const link = document.createElement("a")
+                link.href = "#court/" + court.crid
+                link.textContent = "Ver detalhes"
+
+                card.appendChild(name)
+                card.appendChild(cid)
+                card.appendChild(crid)
+                card.appendChild(link)
+
+                container.appendChild(card)
+            })
+
+            // Substitui o conteúdo da página
+            mainContent.replaceChildren(container)
+        })
+
+}
+
+
+
 export const handlers = {
     getHome,
     getClubs,
-    getClub
+    getClub,
+    getCourts
 }
 
 export default handlers
