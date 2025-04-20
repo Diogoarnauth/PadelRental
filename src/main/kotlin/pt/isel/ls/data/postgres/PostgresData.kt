@@ -322,8 +322,8 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
                 val date = LocalDateTime.parse(rawDate)
                 rentalsList.add(
                     Rental(
-                        rs.getInt("id"),
-                        rs.getInt("user"),
+                        rs.getInt("rid"),
+                        rs.getInt("uid"),
                         rs.getInt("cid"),
                         rs.getInt("crid"),
                         date,
@@ -339,6 +339,7 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
     override fun newRental(rental: Rental) {
         dbOperation {
             val javaDate = rental.date.toJavaLocalDateTime()
+            println("javaDate $javaDate")
 
             val rs = executeQuery(
                 it,

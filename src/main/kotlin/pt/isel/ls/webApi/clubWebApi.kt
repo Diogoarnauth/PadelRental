@@ -48,6 +48,8 @@ class ClubWebApi(private val clubService: ClubService) {
 
             val response = Json.encodeToString<List<ClubResponse>>(toClubsResponse(clubs))
 
+            println("response $response")
+
             Response(OK)
                 .header("content-type", "application/json")
                 .body(response)

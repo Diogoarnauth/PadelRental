@@ -1,14 +1,12 @@
 import {div, h1, createNavBar, footer, span,h5, br} from "./DSL.js"
 
-
 const API_BASE_URL = "http://localhost:8080/"
 
     function getHome(mainContent, navBar) {
-
+        
         let refs=[
             {href: '#home', text: 'Home', className: 'myNavLinkClass'},
-            {href: '#clubs', text: 'Clubs', className: 'myNavLinkClass'},
-
+            {href: '#clubs', text: 'Clubs', className: 'myNavLinkClass'}
         ]
         createNavBar(refs, navBar)
         const footerElement = footer({className: "footer mt-auto py-3 fixed-bottom", style:"background-color:rgb(255, 255, 255)"},
@@ -17,9 +15,9 @@ const API_BASE_URL = "http://localhost:8080/"
             )
         )
         let text;
-
-            text = "Welcome to the Padel App! Please login to access the full functionality of the app.";
-
+        
+        text = "Welcome to the Padel App! Please login to access the full functionality of the app.";
+        
         const divElement = div({className: "centered fs-4"},
             h1({style: "color: white;"}, "Home"),
             br(),
@@ -30,40 +28,38 @@ const API_BASE_URL = "http://localhost:8080/"
     }
 
     function getClubs(mainContent){
-        fetch(API_BASE_URL + "clubs", { mode: "no-cors" }) //retirar a cena do cors depois
+    fetch(API_BASE_URL + "clubs")
+        .then(res => res.json())
+        .then(clubs => {
+            const div = document.createElement("div")
 
-            .then(res => {
-                console.log("res", res)
-                res.json()
+            const h1 = document.createElement("h1")
+            const text = document.createTextNode("Clubs")
+            h1.appendChild(text)
+            div.appendChild(h1)
+
+            console.log("clubs ahahha", clubs)
+
+            clubs.forEach(s => {
+                const p = document.createElement("p")
+                const a = document.createElement("a")
+                console.log("s:", s)
+                const aText = document.createTextNode("Link Example to clubs/" + s.number);
+                a.appendChild(aText)
+                a.href="#clubs/" + s.number
+                p.appendChild(a)
+                div.appendChild(p)
             })
-            .then(clubs => {
-                const div = document.createElement("div")
-
-                const h1 = document.createElement("h1")
-                const text = document.createTextNode("Clubs")
-                h1.appendChild(text)
-                div.appendChild(h1)
-
-                clubs.forEach(s => {
-                    const p = document.createElement("p")
-                    const a = document.createElement("a")
-                    console.log("s:", s)
-                    const aText = document.createTextNode("Link Example to clubs/" + s.number);
-                    a.appendChild(aText)
-                    a.href="#clubs/" + s.number
-                    p.appendChild(a)
-                    div.appendChild(p)
-                })
-                mainContent.replaceChildren(div)
-            })
-    }
-
-
+            mainContent.replaceChildren(div)
+        })
+}
+        
 
 
 export const handlers = {
     getHome,
     getClubs,
+    //getStudents,
 }
 
 export default handlers

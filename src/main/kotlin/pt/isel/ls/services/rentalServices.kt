@@ -136,6 +136,7 @@ class RentalService(private val rentalData: IRentalData,
 
             } != null) throw AlreadyExistsException("Court Already reserved")
 
+
         val rental = Rental(rentals.last().id + 1, user.uid, cid, crid, date, duration)
 
             rentalData.newRental(rental)
