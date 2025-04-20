@@ -195,7 +195,7 @@ function getCourt (mainContent, navBar, id){
 
 
             const linkCourt = document.createElement("a")
-            linkCourt.href = "#court/club/" + id.crid
+            linkCourt.href = "#rental/" + court.cid + "/" + id.crid
             linkCourt.textContent = "Ver rentals"
             ul.appendChild(linkCourt)
 
@@ -206,6 +206,68 @@ function getCourt (mainContent, navBar, id){
 
 }
 
+function getRentalCourt (mainContent, navBar, id){
+    console.log("Entrou no getRentals")
+    const cid = id.cid
+    const crid = id.crid
+
+    fetch(API_BASE_URL + "rental/"+ cid + "/" + crid )
+        .then(res => res.json())
+        .then(rentals => {
+            const container = document.createElement("div")
+
+            // Adiciona o título "Rentals"
+            const h1 = document.createElement("h1")
+            h1.textContent = "Rentals By Date"
+            container.appendChild(h1)
+
+            rentals.forEach(rental => {
+                console.log("rental:" , rental )
+                const card = document.createElement("div")
+                card.className = "court-card"
+
+                const user= document.createElement("p")
+                user.textContent = "USER: " + rental.user
+
+                const cid = document.createElement("p")
+                cid.textContent = "CID: " + rental.cid
+
+                const crid = document.createElement("p")
+                crid.textContent = "CRID: " + rental.crid
+
+                const date = document.createElement("p")
+                date.textContent = "DATE: " + rental.date
+
+                const duration = document.createElement("p")
+                duration.textContent = "DURATION: " + rental.duration
+
+                const link = document.createElement("a")
+                link.href = "#rental/" + rental.id
+                link.textContent = "Ver rental"
+
+                card.appendChild(user)
+                card.appendChild(cid)
+                card.appendChild(crid)
+                card.appendChild(date)
+                card.appendChild(duration)
+                card.appendChild(link)
+
+                container.appendChild(card)
+            })
+            const buttonBack = document.createElement("button")
+            buttonBack.textContent = "Voltar ao court"
+            buttonBack.className = "btn btn-secondary mt-3"
+            buttonBack.onclick = () => {
+                window.location.hash = "court/" + id.crid
+            }
+            container.appendChild(buttonBack)
+
+
+            // Substitui o conteúdo da página
+            mainContent.replaceChildren(container)
+        })
+
+}
 
 
 export const handlers = {
@@ -213,7 +275,8 @@ export const handlers = {
     getClubs,
     getClub,
     getCourts,
-    getCourt
+    getCourt,
+    getRentalCourt
 }
 
 export default handlers
