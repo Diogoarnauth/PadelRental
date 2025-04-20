@@ -27,32 +27,49 @@ const API_BASE_URL = "http://localhost:8080/"
         mainContent.replaceChildren(divElement)
     }
 
-    function getClubs(mainContent){
+function getClubs(mainContent) {
     fetch(API_BASE_URL + "clubs")
         .then(res => res.json())
         .then(clubs => {
-            const div = document.createElement("div")
+            const container = document.createElement("div")
 
+            // Adiciona o título "Clubs"
             const h1 = document.createElement("h1")
-            const text = document.createTextNode("Clubs")
-            h1.appendChild(text)
-            div.appendChild(h1)
+            h1.textContent = "Clubs"
+            container.appendChild(h1)
 
-            console.log("clubs ahahha", clubs)
+            // Para cada clube, cria um "card"
+            clubs.forEach(club => {
+                const card = document.createElement("div")
+                card.className = "club-card"
 
-            clubs.forEach(s => {
-                const p = document.createElement("p")
-                const a = document.createElement("a")
-                console.log("s:", s)
-                const aText = document.createTextNode("Link Example to clubs/" + s.number);
-                a.appendChild(aText)
-                a.href="#clubs/" + s.number
-                p.appendChild(a)
-                div.appendChild(p)
+                const name = document.createElement("h3")
+                name.textContent = club.name
+
+                const cid = document.createElement("p")
+                cid.textContent = "CID: " + club.cid
+
+                const owner = document.createElement("p")
+                owner.textContent = "Owner: " + club.owner
+
+                const link = document.createElement("a")
+                link.href = "#clubs/" + club.cid
+                link.textContent = "Ver detalhes"
+
+                card.appendChild(name)
+                card.appendChild(cid)
+                card.appendChild(owner)
+                card.appendChild(link)
+
+                container.appendChild(card)
             })
-            mainContent.replaceChildren(div)
+
+            // Substitui o conteúdo da página
+            mainContent.replaceChildren(container)
         })
 }
+
+
         
 
 
