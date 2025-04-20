@@ -10,18 +10,19 @@ window.addEventListener('hashchange', hashChangeHandler)
 function loadHandler(){
 
     router.addRouteHandler("home", handlers.getHome)
-    router.addRouteHandler("students", handlers.getStudents)
-    router.addRouteHandler("students/10", handlers.getStudent)
+    router.addRouteHandler("club", handlers.getClubs)
     router.addDefaultNotFoundRouteHandler(() => window.location.hash = "home")
+    
 
     hashChangeHandler()
 }
 
 function hashChangeHandler(){
 
+    console.log("entrou no hashChangeHandler")
     const mainContent = document.getElementById("mainContent")
     const path =  window.location.hash.replace("#", "")
-
+    const navBar = document.getElementById("navBar")
     const handler = router.getRouteHandler(path)
-    handler(mainContent)
+    handler(mainContent,navBar)
 }

@@ -4,11 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="df89dff7-cec8-496f-9e42-5c49ec3339bf" name="Changes" comment="Adicionou-se o token para o delete a rental e update">
-      <change afterPath="$PROJECT_DIR$/static-content/spa/handlers.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static-content/spa/index.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static-content/spa/index.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/static-content/spa/router.js" afterDir="false" />
+    <list default="true" id="df89dff7-cec8-496f-9e42-5c49ec3339bf" name="Changes" comment="Comecou-se o SPA">
+      <change afterPath="$PROJECT_DIR$/static-content/spa/DCL.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.10/executionHistory/executionHistory.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.10/executionHistory/executionHistory.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.10/executionHistory/executionHistory.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.10/executionHistory/executionHistory.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.10/fileHashes/fileHashes.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.10/fileHashes/fileHashes.bin" afterDir="false" />
@@ -56,7 +53,10 @@
       <change beforePath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/last-build.bin" beforeDir="false" afterPath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/last-build.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/build/kotlin/compileKotlin/classpath-snapshot/shrunk-classpath-snapshot.bin" beforeDir="false" afterPath="$PROJECT_DIR$/build/kotlin/compileKotlin/classpath-snapshot/shrunk-classpath-snapshot.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/build/kotlin/compileKotlin/local-state/build-history.bin" beforeDir="false" afterPath="$PROJECT_DIR$/build/kotlin/compileKotlin/local-state/build-history.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/server/courtsServer.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/server/courtsServer.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static-content/spa/handlers.js" beforeDir="false" afterPath="$PROJECT_DIR$/static-content/spa/handlers.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static-content/spa/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/static-content/spa/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static-content/spa/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/static-content/spa/index.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static-content/spa/router.js" beforeDir="false" afterPath="$PROJECT_DIR$/static-content/spa/router.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -500,7 +500,15 @@
       <option name="project" value="LOCAL" />
       <updated>1744554040817</updated>
     </task>
-    <option name="localTasksCounter" value="31" />
+    <task id="LOCAL-00031" summary="Comecou-se o SPA">
+      <option name="closed" value="true" />
+      <created>1745093791880</created>
+      <option name="number" value="00031" />
+      <option name="presentableId" value="LOCAL-00031" />
+      <option name="project" value="LOCAL" />
+      <updated>1745093791880</updated>
+    </task>
+    <option name="localTasksCounter" value="32" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -545,7 +553,8 @@
     <MESSAGE value="correção teste http" />
     <MESSAGE value="já aparece a imagem no relatorio" />
     <MESSAGE value="Adicionou-se o token para o delete a rental e update" />
-    <option name="LAST_COMMIT_MESSAGE" value="Adicionou-se o token para o delete a rental e update" />
+    <MESSAGE value="Comecou-se o SPA" />
+    <option name="LAST_COMMIT_MESSAGE" value="Comecou-se o SPA" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
