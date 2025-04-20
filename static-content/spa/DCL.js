@@ -104,6 +104,7 @@ export function createNavBar(hrefs, navBar, loggedIn=true) {
             divElem.appendChild(aElement)
         }
     }
+
     console.log("navBar", navBar)
     navBar.replaceChildren(divElem)
 }

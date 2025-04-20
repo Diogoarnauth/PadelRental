@@ -10,9 +10,8 @@ window.addEventListener('hashchange', hashChangeHandler)
 function loadHandler(){
 
     router.addRouteHandler("home", handlers.getHome)
-    router.addRouteHandler("club", handlers.getClubs)
+    router.addRouteHandler("clubs", handlers.getClubs)
     router.addDefaultNotFoundRouteHandler(() => window.location.hash = "home")
-    
 
     hashChangeHandler()
 }

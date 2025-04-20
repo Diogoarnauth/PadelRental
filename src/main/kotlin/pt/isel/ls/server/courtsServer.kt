@@ -8,14 +8,12 @@ import RentalService
 import RentalWebApi
 import UserService
 import UserWebApi
+import org.http4k.routing.*
 import org.http4k.routing.ResourceLoader.Companion.Classpath
-import org.http4k.routing.routes
 import org.http4k.server.Jetty
 import org.http4k.server.asServer
 import org.slf4j.LoggerFactory
 import pt.isel.ls.data.dataMem.*
-import org.http4k.routing.static
-import org.http4k.routing.bind
 import pt.isel.ls.data.postgres.PostgresData
 
 private val docsRoute = "/docs" bind static(Classpath("public"))
@@ -24,6 +22,8 @@ private val logger = LoggerFactory.getLogger("pt.isel.ls.server.courtsServer")
 
 fun main() {
     val padelData = PadelDataMem() //PostgresData()
+
+    val staticRoutes = singlePageApp(ResourceLoader.Directory("static-content/spa"))
 
     val userService = UserService(padelData as IUserData)
     val userWebApi = UserWebApi(userService)
@@ -44,7 +44,8 @@ fun main() {
             courtsWebApi.courtsRoutes,
             rentalWebApi.rentalRoutes,
             userWebApi.userRoutes,
-            docsRoute
+            docsRoute,
+            staticRoutes
         )
 
     val jettyServer = app.asServer(Jetty(8080)).start()
