@@ -98,7 +98,7 @@ function getClub(mainContent,navBar ,id) {
 
 
             const linkCourt = document.createElement("a")
-            linkCourt.href = "#court/" + id.cid
+            linkCourt.href = "#court/club/" + id.cid
             linkCourt.textContent = "Ver lista courts"
             ul.appendChild(linkCourt)
 
@@ -142,6 +142,7 @@ function getCourts (mainContent, navBar, id){
                 link.href = "#court/" + court.crid
                 link.textContent = "Ver detalhes"
 
+
                 card.appendChild(name)
                 card.appendChild(cid)
                 card.appendChild(crid)
@@ -164,13 +165,55 @@ function getCourts (mainContent, navBar, id){
 
 }
 
+function getCourt (mainContent, navBar, id){
+
+    console.log("Entrou no getCourt")
+    const crid = id.crid
+
+    fetch(API_BASE_URL + "courts/" + crid)
+        .then(res => res.json())
+        .then(court => {
+            const container = document.createElement("div")
+
+            const h1 = document.createElement("h1")
+            h1.textContent = "Detalhes do Court"
+            container.appendChild(h1)
+
+            const ul = document.createElement("ul")
+
+            const liName = document.createElement("li")
+            liName.textContent = "Nome: " + court.name
+            ul.appendChild(liName)
+
+            const liCid = document.createElement("li")
+            liCid.textContent = "CID: " + court.cid
+            ul.appendChild(liCid)
+
+            const liOwner = document.createElement("li")
+            liOwner.textContent = "Owner: " + court.crid
+            ul.appendChild(liOwner)
+
+
+            const linkCourt = document.createElement("a")
+            linkCourt.href = "#court/club/" + id.crid
+            linkCourt.textContent = "Ver rentals"
+            ul.appendChild(linkCourt)
+
+
+            container.appendChild(ul)
+            mainContent.replaceChildren(container)
+        })
+
+}
+
 
 
 export const handlers = {
     getHome,
     getClubs,
     getClub,
-    getCourts
+    getCourts,
+    getCourt
 }
 
 export default handlers
