@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="df89dff7-cec8-496f-9e42-5c49ec3339bf" name="Changes" comment=".">
+    <list default="true" id="df89dff7-cec8-496f-9e42-5c49ec3339bf" name="Changes" comment="getClubs tentativa">
       <change beforePath="$PROJECT_DIR$/.gradle/8.10/executionHistory/executionHistory.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.10/executionHistory/executionHistory.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.10/executionHistory/executionHistory.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.10/executionHistory/executionHistory.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.10/fileHashes/fileHashes.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.10/fileHashes/fileHashes.bin" afterDir="false" />
@@ -52,11 +52,9 @@
       <change beforePath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/last-build.bin" beforeDir="false" afterPath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/last-build.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/build/kotlin/compileKotlin/classpath-snapshot/shrunk-classpath-snapshot.bin" beforeDir="false" afterPath="$PROJECT_DIR$/build/kotlin/compileKotlin/classpath-snapshot/shrunk-classpath-snapshot.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/build/kotlin/compileKotlin/local-state/build-history.bin" beforeDir="false" afterPath="$PROJECT_DIR$/build/kotlin/compileKotlin/local-state/build-history.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/webApi/clubWebApi.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/webApi/clubWebApi.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/static-content/spa/css/layout.css" beforeDir="false" afterPath="$PROJECT_DIR$/static-content/spa/css/layout.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/static-content/spa/handlers.js" beforeDir="false" afterPath="$PROJECT_DIR$/static-content/spa/handlers.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/static-content/spa/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/static-content/spa/index.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/static-content/spa/router.js" beforeDir="false" afterPath="$PROJECT_DIR$/static-content/spa/router.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -516,7 +514,15 @@
       <option name="project" value="LOCAL" />
       <updated>1745142257851</updated>
     </task>
-    <option name="localTasksCounter" value="33" />
+    <task id="LOCAL-00033" summary="getClubs tentativa">
+      <option name="closed" value="true" />
+      <created>1745162498866</created>
+      <option name="number" value="00033" />
+      <option name="presentableId" value="LOCAL-00033" />
+      <option name="project" value="LOCAL" />
+      <updated>1745162498866</updated>
+    </task>
+    <option name="localTasksCounter" value="34" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -538,7 +544,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Inicialização da dataMem users" />
     <MESSAGE value="Começo do userWebApi.kt" />
     <MESSAGE value="Alterções na userWebApi.kt" />
     <MESSAGE value="Conseguimos fazer pedido para o USER com id=1 (funciona)" />
@@ -563,7 +568,8 @@
     <MESSAGE value="Adicionou-se o token para o delete a rental e update" />
     <MESSAGE value="Comecou-se o SPA" />
     <MESSAGE value="." />
-    <option name="LAST_COMMIT_MESSAGE" value="." />
+    <MESSAGE value="getClubs tentativa" />
+    <option name="LAST_COMMIT_MESSAGE" value="getClubs tentativa" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

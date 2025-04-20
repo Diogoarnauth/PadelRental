@@ -112,9 +112,9 @@ function getClub(mainContent,navBar ,id) {
 function getCourts (mainContent, navBar, id){
 
     console.log("Entrou no getCourts")
-    //const cid = id.cid
+    const cid = id.cid
 
-    fetch(API_BASE_URL + "courts/"+ "club/" + "1" )
+    fetch(API_BASE_URL + "courts/"+ "club/" + cid )
         .then(res => res.json())
         .then(courts => {
             const container = document.createElement("div")
@@ -149,6 +149,14 @@ function getCourts (mainContent, navBar, id){
 
                 container.appendChild(card)
             })
+            const buttonBack = document.createElement("button")
+            buttonBack.textContent = "Voltar ao clube"
+            buttonBack.className = "btn btn-secondary mt-3"
+            buttonBack.onclick = () => {
+                window.location.hash = "club/" + id.cid
+            }
+            container.appendChild(buttonBack)
+
 
             // Substitui o conteúdo da página
             mainContent.replaceChildren(container)

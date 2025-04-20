@@ -43,3 +43,19 @@
     margin: 5px 0;
     font-size: 14px;
 }
+
+.back-button {
+    background-color: #252b35;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin-top: 20px;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.back-button:hover {
+    background-color: #3a3f4a;
+}
