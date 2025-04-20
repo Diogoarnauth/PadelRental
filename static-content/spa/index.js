@@ -11,6 +11,7 @@ function loadHandler(){
 
     router.addRouteHandler("home", handlers.getHome)
     router.addRouteHandler("clubs", handlers.getClubs)
+    router.addRouteHandler("clubs/:cid", handlers.getClub)
     router.addDefaultNotFoundRouteHandler(() => window.location.hash = "home")
 
     hashChangeHandler()

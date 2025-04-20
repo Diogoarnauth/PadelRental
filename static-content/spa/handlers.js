@@ -67,16 +67,43 @@ function getClubs(mainContent) {
             // Substitui o conteúdo da página
             mainContent.replaceChildren(container)
         })
+    }
+
+function getClub(mainContent, _, id) {
+    const cid = id.cid
+
+    fetch(API_BASE_URL + "club/" + cid)
+        .then(res => res.json())
+        .then(club => {
+            const container = document.createElement("div")
+
+            const h1 = document.createElement("h1")
+            h1.textContent = "Detalhes do Clube"
+            container.appendChild(h1)
+
+            const ul = document.createElement("ul")
+
+            const liName = document.createElement("li")
+            liName.textContent = "Nome: " + club.name
+            ul.appendChild(liName)
+
+            const liCid = document.createElement("li")
+            liCid.textContent = "CID: " + club.cid
+            ul.appendChild(liCid)
+
+            const liOwner = document.createElement("li")
+            liOwner.textContent = "Owner: " + club.owner
+            ul.appendChild(liOwner)
+
+            container.appendChild(ul)
+            mainContent.replaceChildren(container)
+        })
 }
-
-
-        
-
 
 export const handlers = {
     getHome,
     getClubs,
-    //getStudents,
+    getClub
 }
 
 export default handlers
