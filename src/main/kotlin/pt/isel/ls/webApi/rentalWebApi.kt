@@ -145,7 +145,7 @@ class RentalWebApi(private val rentalService: RentalService) {
 
         val userId = req.path("userId")?.toIntOrNull() ?: return Response(BAD_REQUEST).body("Missing or invalid rental ID")
 
-        val limit = req.query("limit")?.toInt() ?: 1
+        val limit = req.query("limit")?.toInt() ?: 5
         val skip = req.query("skip")?.toInt() ?: 0
 
         return try {

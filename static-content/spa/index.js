@@ -17,6 +17,8 @@ function loadHandler(){
     router.addRouteHandler("rental/:cid/:crid",handlers.getRentalCourt)
     router.addRouteHandler("rental/:rid", handlers.getRental)
     router.addRouteHandler("user/:id", handlers.getUser)
+    router.addRouteHandler("rental/list/:userId", handlers.getListOfRentalsByUser)
+
 
     router.addDefaultNotFoundRouteHandler(() => window.location.hash = "home")
 

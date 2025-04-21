@@ -71,8 +71,7 @@ function getClubs(mainContent) {
 
 function getClub(mainContent,navBar ,id) {
     const cid = id.cid
-    console.log("entrou no getClub do handler")
-    console.log(id)
+
     fetch(API_BASE_URL + "club/" + cid)
         .then(res => res.json())
         .then(club => {
@@ -111,7 +110,6 @@ function getClub(mainContent,navBar ,id) {
 
 function getCourts (mainContent, navBar, id){
 
-    console.log("Entrou no getCourts")
     const cid = id.cid
 
     fetch(API_BASE_URL + "courts/"+ "club/" + cid )
@@ -207,7 +205,6 @@ function getCourt (mainContent, navBar, id){
 }
 
 function getRentalCourt (mainContent, navBar, id){
-    console.log("Entrou no getRentals")
     const cid = id.cid
     const crid = id.crid
 
@@ -222,7 +219,6 @@ function getRentalCourt (mainContent, navBar, id){
             container.appendChild(h1)
 
             rentals.forEach(rental => {
-                console.log("rental:" , rental )
                 const card = document.createElement("div")
                 card.className = "court-card"
 
@@ -241,7 +237,6 @@ function getRentalCourt (mainContent, navBar, id){
                 const duration = document.createElement("p")
                 duration.textContent = "DURATION: " + rental.duration
 
-                console.log("rentallllllllllllllllllllllllll", rental)
                 const link = document.createElement("a")
                 link.href = "#rental/" + rental.id
                 link.textContent = "Ver rental"
@@ -272,8 +267,6 @@ function getRentalCourt (mainContent, navBar, id){
 
 function getRental (mainContent, navBar, id){
 
-       console.log("Entrou no getRental")
-       console.log("Id", id)
        const rid = id.rid
 
        fetch(API_BASE_URL + "rental/" + rid)
@@ -344,9 +337,6 @@ function getRental (mainContent, navBar, id){
 
 function getUser (mainContent, navBar, id){
 
-       console.log("Entrou no getUser")
-       console.log("idddddddddddd", id.id)
-
        const uid = id.id
 
        fetch(API_BASE_URL + "user/" + uid)
@@ -376,7 +366,7 @@ function getUser (mainContent, navBar, id){
 
 
                const linkCourt = document.createElement("a") //ainda nao implementado
-               linkCourt.href = "#rental/list/" + uid
+               linkCourt.href = "#rental/list/" + id.id
                linkCourt.textContent = "Ver rentals deste User"
                ul.appendChild(linkCourt)
 
@@ -387,6 +377,74 @@ function getUser (mainContent, navBar, id){
            })
 
    }
+
+function getListOfRentalsByUser(mainContent, navBar, id){
+    console.log("Entrou no getListOfRentalsByUser")
+    console.log("userId", id.user)
+    const user = id.user
+
+    fetch(API_BASE_URL + "rental/list/" + id.user )
+        .then(res => res.json())
+        .then(rentals => {
+            const container = document.createElement("div")
+
+            // Adiciona o título "Rentals"
+            const h1 = document.createElement("h1")
+            h1.textContent = "Rentals By Date"
+            container.appendChild(h1)
+
+            rentals.forEach(rental => {
+                console.log("rental:" , rental )
+                const card = document.createElement("div")
+                card.className = "court-card"
+
+                const user= document.createElement("p")
+                user.textContent = "USER: " + rental.user
+
+                const cid = document.createElement("p")
+                cid.textContent = "CID: " + rental.cid
+
+                const crid = document.createElement("p")
+                crid.textContent = "CRID: " + rental.crid
+
+                const date = document.createElement("p")
+                date.textContent = "DATE: " + rental.date
+
+                const duration = document.createElement("p")
+                duration.textContent = "DURATION: " + rental.duration
+
+                console.log("rentallllllllllllllllllllllllll", rental)
+                const link = document.createElement("a")
+                link.href = "#rental/" + rental.id
+                link.textContent = "Ver rental"
+
+                card.appendChild(user)
+                card.appendChild(cid)
+                card.appendChild(crid)
+                card.appendChild(date)
+                card.appendChild(duration)
+                card.appendChild(link)
+
+                container.appendChild(card)
+            })
+            const buttonBack = document.createElement("button")
+            buttonBack.textContent = "Voltar ao User Details"
+            buttonBack.className = "btn btn-secondary mt-3"
+            buttonBack.onclick = () => {
+                window.location.hash = "user/" +id.user
+            }
+            container.appendChild(buttonBack)
+
+
+            // Substitui o conteúdo da página
+            mainContent.replaceChildren(container)
+        })
+
+
+
+
+
+}
 
 
 
@@ -403,7 +461,8 @@ export const handlers = {
     getCourt,
     getRentalCourt,
     getRental,
-    getUser
+    getUser,
+    getListOfRentalsByUser
 }
 
 export default handlers
