@@ -1,456 +1,368 @@
-import {div, h1, createNavBar, footer, span,h5, br} from "./DSL.js"
+import { div, h1, createNavBar, footer, span, h5, br } from "./DSL.js"
 
 const API_BASE_URL = "http://localhost:8080/"
 
-    function getHome(mainContent, navBar) {
-        
-        let refs=[
-            {href: '#home', text: 'Home', className: 'myNavLinkClass'},
-            {href: '#clubs', text: 'Clubs', className: 'myNavLinkClass'}
-        ]
-        createNavBar(refs, navBar)
-        const footerElement = footer({className: "footer mt-auto py-3 fixed-bottom", style:"background-color: white"},
-            div({className: "container d-flex justify-content-center"},
-                span({className:"myFooterClass"}, "© 2025 Diogo Leitão - Carolina  Coelho - Renata Castanheira. All rights reserved.")
-            )
+function getHome(mainContent, navBar) {
+    let refs = [
+        { href: '#home', text: 'Home', className: 'myNavLinkClass' },
+        { href: '#clubs', text: 'Clubs', className: 'myNavLinkClass' }
+    ]
+    createNavBar(refs, navBar)
+    const footerElement = footer(
+        { className: "footer mt-auto py-3 fixed-bottom", style: "background-color: white" },
+        div(
+            { className: "container d-flex justify-content-center" },
+            span({ className: "myFooterClass" }, "© 2025 Diogo Leitão - Carolina  Coelho - Renata Castanheira. All rights reserved.")
         )
-        let text;
-        
-        text = "Welcome to the Padel App! Please login to access the full functionality of the app.";
-        
-        const divElement = div({className: "centered fs-4"},
-            h1({style: "color: black;"}, "Home"),
-            br(),
-            h5({style: "color: white;text-align: center;"}, text),
-            footerElement
-        )
-        mainContent.replaceChildren(divElement)
-    }
+    )
+    let text
+    text = "Welcome to the Padel App! Please login to access the full functionality of the app."
+    const divElement = div(
+        { className: "centered fs-4" },
+        h1({ style: "color: black;" }, "Home"),
+        br(),
+        h5({ style: "color: white;text-align: center;" }, text),
+        footerElement
+    )
+    mainContent.replaceChildren(divElement)
+}
 
-function getClubs(mainContent) {
-    fetch(API_BASE_URL + "clubs")
-        .then(res => res.json())
-        .then(clubs => {
-            const container = document.createElement("div")
+async function getClubs(mainContent) {
+    const clubs = await fetch(API_BASE_URL + "clubs")
+    const clubsInfo = await clubs.json()
 
-            // Adiciona o título "Clubs"
-            const h1 = document.createElement("h1")
-            h1.textContent = "Clubs"
-            container.appendChild(h1)
+    const container = document.createElement("div")
 
-            // Para cada clube, cria um "card"
-            clubs.forEach(club => {
-                const card = document.createElement("div")
-                card.className = "card"
+    const h1 = document.createElement("h1")
+    h1.textContent = "Clubs"
+    container.appendChild(h1)
 
-                const name = document.createElement("h3")
-                name.textContent = club.name
+    clubsInfo.forEach(club => {
+        const card = document.createElement("div")
+        card.className = "card"
 
-                const cid = document.createElement("p")
-                cid.textContent = "CID: " + club.cid
+        const name = document.createElement("h3")
+        name.textContent = club.name
 
-                const owner = document.createElement("p")
-                owner.textContent = "Owner: " + club.owner
+        const link = document.createElement("a")
+        link.href = "#club/" + club.cid
+        link.textContent = "Ver detalhes"
 
-                const link = document.createElement("a")
-                link.href = "#club/" + club.cid
-                link.textContent = "Ver detalhes"
+        card.appendChild(name)
+        card.appendChild(link)
 
-                card.appendChild(name)
-                card.appendChild(cid)
-                card.appendChild(owner)
-                card.appendChild(link)
+        container.appendChild(card)
+    })
 
-                container.appendChild(card)
-            })
-
-            // Substitui o conteúdo da página
-            mainContent.replaceChildren(container)
-        })
-    }
-
-function getClub(mainContent,navBar ,id) {
-    const cid = id.cid
-
-    fetch(API_BASE_URL + "club/" + cid)
-        .then(res => res.json())
-        .then(club => {
-            const container = document.createElement("div")
-
-            const h1 = document.createElement("h1")
-            h1.textContent = "Detalhes do Clube"
-            container.appendChild(h1)
-
-            const ul = document.createElement("ul")
-
-            const liName = document.createElement("li")
-            liName.textContent = "Nome: " + club.name
-            ul.appendChild(liName)
-
-            const liCid = document.createElement("li")
-            liCid.textContent = "CID: " + club.cid
-            ul.appendChild(liCid)
-
-            const liOwner = document.createElement("li")
-            liOwner.textContent = "Owner: " + club.owner
-            ul.appendChild(liOwner)
-
-
-            const linkCourt = document.createElement("a")
-            linkCourt.href = "#court/club/" + id.cid
-            linkCourt.textContent = "Ver lista courts"
-            ul.appendChild(linkCourt)
-
-
-            container.appendChild(ul)
-            mainContent.replaceChildren(container)
-        })
+    mainContent.replaceChildren(container)
 }
 
 
-function getCourts (mainContent, navBar, id){
-
+async function getClub(mainContent, navBar, id) {
     const cid = id.cid
+    const club = await fetch(API_BASE_URL + "club/" + cid)
+    const clubInfo = await club.json()
 
-    fetch(API_BASE_URL + "courts/"+ "club/" + cid )
-        .then(res => res.json())
-        .then(courts => {
-            const container = document.createElement("div")
+    const container = document.createElement("div")
+    const h1 = document.createElement("h1")
+    h1.textContent = "Detalhes do Clube"
+    container.appendChild(h1)
 
-            // Adiciona o título "Courts"
-            const h1 = document.createElement("h1")
-            h1.textContent = "Courts"
-            container.appendChild(h1)
+    const ul = document.createElement("ul")
 
-            // Para cada clube, cria um "card"
-            courts.forEach(court => {
-                const card = document.createElement("div")
-                card.className = "card"
+    const liName = document.createElement("li")
+    liName.textContent = "Nome: " + clubInfo.name
+    ul.appendChild(liName)
 
-                const name = document.createElement("h3")
-                name.textContent = court.name
+    const user = await fetch(API_BASE_URL + "user/" + clubInfo.owner)
+    const userInfo = await user.json()
 
-                const cid = document.createElement("p")
-                cid.textContent = "CID: " + court.cid
+    const liOwner = document.createElement("li")
+    liOwner.textContent = "Owner: " + userInfo.name
+    ul.appendChild(liOwner)
 
-                const crid = document.createElement("p")
-                cid.textContent = "CRID: " + court.crid
+    const linkCourt = document.createElement("a")
+    linkCourt.href = "#court/club/" + cid
+    linkCourt.textContent = "Ver lista courts"
+    ul.appendChild(linkCourt)
 
-                const link = document.createElement("a")
-                link.href = "#court/" + court.crid
-                link.textContent = "Ver detalhes"
-
-
-                card.appendChild(name)
-                card.appendChild(cid)
-                card.appendChild(crid)
-                card.appendChild(link)
-
-                container.appendChild(card)
-            })
-            const buttonBack = document.createElement("button")
-            buttonBack.textContent = "Voltar ao clube"
-            buttonBack.className = "btn btn-secondary mt-3"
-            buttonBack.onclick = () => {
-                window.location.hash = "club/" + id.cid
-            }
-            container.appendChild(buttonBack)
-
-
-            // Substitui o conteúdo da página
-            mainContent.replaceChildren(container)
-        })
-
+    container.appendChild(ul)
+    mainContent.replaceChildren(container)
 }
 
-function getCourt (mainContent, navBar, id){
+async function getCourts(mainContent, navBar, id) {
+    const cid = id.cid
 
+    const courts = await fetch(API_BASE_URL + "courts/club/" + cid)
+    const courtsInfo = await courts.json()
+
+    const container = document.createElement("div")
+
+    const h1 = document.createElement("h1")
+    h1.textContent = "Courts"
+    container.appendChild(h1)
+
+    courtsInfo.forEach(court => {
+        const card = document.createElement("div")
+        card.className = "card"
+
+        const name = document.createElement("h3")
+        name.textContent = court.name
+
+        const link = document.createElement("a")
+        link.href = "#court/" + court.crid
+        link.textContent = "Ver detalhes"
+
+        card.appendChild(name)
+        card.appendChild(link)
+        container.appendChild(card)
+    })
+
+    const buttonBack = document.createElement("button")
+    buttonBack.textContent = "Voltar ao clube"
+    buttonBack.className = "btn btn-secondary mt-3"
+    buttonBack.onclick = () => {
+        window.location.hash = "club/" + id.cid
+    }
+
+    container.appendChild(buttonBack)
+    mainContent.replaceChildren(container)
+}
+
+
+async function getCourt(mainContent, navBar, id) {
     console.log("Entrou no getCourt")
     const crid = id.crid
 
-    fetch(API_BASE_URL + "courts/" + crid)
-        .then(res => res.json())
-        .then(court => {
-            const container = document.createElement("div")
+    const court = await fetch(API_BASE_URL + "courts/" + crid)
+    const courtInfo = await court.json()
 
-            const h1 = document.createElement("h1")
-            h1.textContent = "Detalhes do Court"
-            container.appendChild(h1)
+    const container = document.createElement("div")
+    const h1 = document.createElement("h1")
+    h1.textContent = "Detalhes do Court"
+    container.appendChild(h1)
 
-            const ul = document.createElement("ul")
+    const ul = document.createElement("ul")
 
-            const liName = document.createElement("li")
-            liName.textContent = "Nome: " + court.name
-            ul.appendChild(liName)
+    const liName = document.createElement("li")
+    liName.textContent = "Nome: " + courtInfo.name
+    ul.appendChild(liName)
 
-            const liCid = document.createElement("li")
-            liCid.textContent = "CID: " + court.cid
-            ul.appendChild(liCid)
+    const club = await fetch(API_BASE_URL + "club/" + courtInfo.cid)
+    const clubInfo = await club.json()
 
-            const liOwner = document.createElement("li")
-            liOwner.textContent = "Owner: " + court.crid
-            ul.appendChild(liOwner)
+    const liCid = document.createElement("li")
+    liCid.textContent = "CID: " + clubInfo.name
+    ul.appendChild(liCid)
 
+    const linkCourt = document.createElement("a")
+    linkCourt.href = "#rental/" + courtInfo.cid + "/" + id.crid
+    linkCourt.textContent = "Ver rentals"
+    ul.appendChild(linkCourt)
 
-            const linkCourt = document.createElement("a")
-            linkCourt.href = "#rental/" + court.cid + "/" + id.crid
-            linkCourt.textContent = "Ver rentals"
-            ul.appendChild(linkCourt)
-
-
-            container.appendChild(ul)
-            mainContent.replaceChildren(container)
-        })
-
+    container.appendChild(ul)
+    mainContent.replaceChildren(container)
 }
 
-function getRentalCourt (mainContent, navBar, id){
+async function getRentalCourt(mainContent, navBar, id) {
     const cid = id.cid
     const crid = id.crid
 
-    fetch(API_BASE_URL + "rental/"+ cid + "/" + crid )
-        .then(res => res.json())
-        .then(rentals => {
-            const container = document.createElement("div")
+    const rentals = await fetch(API_BASE_URL + "rental/" + cid + "/" + crid)
+    const rentalsInfo = await rentals.json()
 
-            // Adiciona o título "Rentals"
-            const h1 = document.createElement("h1")
-            h1.textContent = "Rentals By Date"
-            container.appendChild(h1)
+    const container = document.createElement("div")
+    const h1 = document.createElement("h1")
+    h1.textContent = "Rentals By Date"
+    container.appendChild(h1)
 
-            rentals.forEach(rental => {
-                const card = document.createElement("div")
-                card.className = "card"
+    for (const rental of rentalsInfo) {
+        const userRes = await fetch(API_BASE_URL + "user/" + rental.user)
+        const userInfo = await userRes.json()
 
-                const user= document.createElement("p")
-                user.textContent = "USER: " + rental.user
+        const card = document.createElement("div")
+        card.className = "card"
 
-                const cid = document.createElement("p")
-                cid.textContent = "CID: " + rental.cid
+        const user = document.createElement("p")
+        user.textContent = "USER: " + userInfo.name
 
-                const crid = document.createElement("p")
-                crid.textContent = "CRID: " + rental.crid
+        const date = document.createElement("p")
+        date.textContent = "DATE: " + rental.date
 
-                const date = document.createElement("p")
-                date.textContent = "DATE: " + rental.date
+        const duration = document.createElement("p")
+        duration.textContent = "DURATION: " + rental.duration
 
-                const duration = document.createElement("p")
-                duration.textContent = "DURATION: " + rental.duration
+        const link = document.createElement("a")
+        link.href = "#rental/" + rental.id
+        link.textContent = "Ver rental"
 
-                const link = document.createElement("a")
-                link.href = "#rental/" + rental.id
-                link.textContent = "Ver rental"
+        card.appendChild(user)
+        card.appendChild(date)
+        card.appendChild(duration)
+        card.appendChild(link)
 
-                card.appendChild(user)
-                card.appendChild(cid)
-                card.appendChild(crid)
-                card.appendChild(date)
-                card.appendChild(duration)
-                card.appendChild(link)
+        container.appendChild(card)
+    }
 
-                container.appendChild(card)
-            })
-            const buttonBack = document.createElement("button")
-            buttonBack.textContent = "Voltar ao court"
-            buttonBack.className = "btn btn-secondary mt-3"
-            buttonBack.onclick = () => {
-                window.location.hash = "court/" + id.crid
-            }
-            container.appendChild(buttonBack)
+    const buttonBack = document.createElement("button")
+    buttonBack.textContent = "Voltar ao court"
+    buttonBack.className = "btn btn-secondary mt-3"
+    buttonBack.onclick = () => {
+        window.location.hash = "court/" + id.crid
+    }
+    container.appendChild(buttonBack)
 
-
-            // Substitui o conteúdo da página
-            mainContent.replaceChildren(container)
-        })
-
+    mainContent.replaceChildren(container)
 }
 
-function getRental (mainContent, navBar, id){
+async function getRental(mainContent, navBar, id) {
+    const rid = id.rid
 
-       const rid = id.rid
+    const rentalRes = await fetch(API_BASE_URL + "rental/" + rid)
+    const rentalInfo = await rentalRes.json()
 
-       fetch(API_BASE_URL + "rental/" + rid)
-           .then(res => res.json())
-           .then(rental => {
-               const container = document.createElement("div")
+    const container = document.createElement("div")
+    const h1 = document.createElement("h1")
+    h1.textContent = "Detalhes do Rental"
+    container.appendChild(h1)
 
-               const h1 = document.createElement("h1")
-               h1.textContent = "Detalhes do Rental"
-               container.appendChild(h1)
+    const ul = document.createElement("ul")
 
-               const ul = document.createElement("ul")
+    const userRes = await fetch(API_BASE_URL + "user/" + rentalInfo.user)
+    const userInfo = await userRes.json()
 
-                const user= document.createElement("p")
-                user.textContent = "USER: " + rental.user
-                ul.appendChild(user)
+    const user = document.createElement("p")
+    user.textContent = "USER: " + userInfo.name
+    ul.appendChild(user)
 
-                const cid = document.createElement("p")
-                cid.textContent = "CID: " + rental.cid
-                ul.appendChild(cid)
+    const clubRes = await fetch(API_BASE_URL + "club/" + rentalInfo.cid)
+    const clubInfo = await clubRes.json()
 
-                const crid = document.createElement("p")
-                crid.textContent = "CRID: " + rental.crid
-                ul.appendChild(crid)
+    const cid = document.createElement("p")
+    cid.textContent = "CID: " + clubInfo.name
+    ul.appendChild(cid)
 
-               const date = document.createElement("p")
-               date.textContent = "DATE: " + rental.date
-               ul.appendChild(date)
+    const courtRes = await fetch(API_BASE_URL + "courts/" + rentalInfo.crid)
+    const courtInfo = await courtRes.json()
 
-               const duration = document.createElement("p")
-               duration.textContent = "DURATION: " + rental.duration
-               ul.appendChild(duration)
+    const crid = document.createElement("p")
+    crid.textContent = "CRID: " + courtInfo.name
+    ul.appendChild(crid)
 
-/*
-               const linkCourt = document.createElement("a")
-               linkCourt.href = "#rental/" + court.cid + "/" + id.crid
-               linkCourt.textContent = "Ver rentals"
-               ul.appendChild(linkCourt)
-               */
+    const date = document.createElement("p")
+    date.textContent = "DATE: " + rentalInfo.date
+    ul.appendChild(date)
 
-               const buttonBackCourt = document.createElement("button")
-               buttonBackCourt.textContent = "Voltar ao court"
-               buttonBackCourt.className = "btn btn-secondary mt-3"
-               buttonBackCourt.onclick = () => {
-                   window.location.hash = "court/" + rental.crid
-               }
+    const duration = document.createElement("p")
+    duration.textContent = "DURATION: " + rentalInfo.duration
+    ul.appendChild(duration)
 
-               container.appendChild(buttonBackCourt)
+    const buttonBackCourt = document.createElement("button")
+    buttonBackCourt.textContent = "Voltar ao court"
+    buttonBackCourt.className = "btn btn-secondary mt-3"
+    buttonBackCourt.onclick = () => {
+        window.location.hash = "court/" + rentalInfo.crid
+    }
+    container.appendChild(buttonBackCourt)
 
-              const buttonBackUser = document.createElement("button")
-               buttonBackUser.textContent = "Ver User details"
-               buttonBackUser.className = "btn btn-secondary mt-3"
-               buttonBackUser.onclick = () => {
-                   window.location.hash = "user/" + rental.user
-               }
-               container.appendChild(buttonBackUser)
+    const buttonBackUser = document.createElement("button")
+    buttonBackUser.textContent = "Ver User details"
+    buttonBackUser.className = "btn btn-secondary mt-3"
+    buttonBackUser.onclick = () => {
+        window.location.hash = "user/" + rentalInfo.user
+    }
+    container.appendChild(buttonBackUser)
 
+    container.appendChild(ul)
+    mainContent.replaceChildren(container)
+}
 
+async function getUser(mainContent, navBar, id) {
+    const uid = id.id
 
+    const userRes = await fetch(API_BASE_URL + "user/" + uid)
+    const userInfo = await userRes.json()
 
+    const container = document.createElement("div")
+    const h1 = document.createElement("h1")
+    h1.textContent = "Detalhes do User"
+    container.appendChild(h1)
 
-               container.appendChild(ul)
-               mainContent.replaceChildren(container)
-           })
+    const ul = document.createElement("ul")
 
-   }
+    const name = document.createElement("p")
+    name.textContent = "Name: " + userInfo.name
+    ul.appendChild(name)
 
+    const email = document.createElement("p")
+    email.textContent = "Email: " + userInfo.email
+    ul.appendChild(email)
 
-function getUser (mainContent, navBar, id){
+    const linkCourt = document.createElement("a")
+    linkCourt.href = "#rental/list/" + id.id
+    linkCourt.textContent = "Ver rentals deste User"
+    ul.appendChild(linkCourt)
 
-       const uid = id.id
+    container.appendChild(ul)
+    mainContent.replaceChildren(container)
+}
 
-       fetch(API_BASE_URL + "user/" + uid)
-           .then(res => res.json())
-           .then(user => {
-               const container = document.createElement("div")
-
-               const h1 = document.createElement("h1")
-               h1.textContent = "Detalhes do User"
-               container.appendChild(h1)
-
-               const ul = document.createElement("ul")
-
-                const uid= document.createElement("p")
-                uid.textContent = "Id: " + id.id
-                ul.appendChild(uid)
-
-               // uid,token,name,email
-
-                const name = document.createElement("p")
-                name.textContent = "Name: " + user.name
-                ul.appendChild(name)
-
-               const email = document.createElement("p")
-               email.textContent = "Email: " + user.email
-               ul.appendChild(email)
-
-
-               const linkCourt = document.createElement("a") //ainda nao implementado
-               linkCourt.href = "#rental/list/" + id.id
-               linkCourt.textContent = "Ver rentals deste User"
-               ul.appendChild(linkCourt)
-
-
-
-               container.appendChild(ul)
-               mainContent.replaceChildren(container)
-           })
-
-   }
-
-function getListOfRentalsByUser(mainContent, navBar, id){
+async function getListOfRentalsByUser(mainContent, navBar, id) {
     console.log("Entrou no getListOfRentalsByUser")
     console.log("userId", id.user)
-    const user = id.user
 
-    fetch(API_BASE_URL + "rental/list/" + id.user )
-        .then(res => res.json())
-        .then(rentals => {
-            const container = document.createElement("div")
+    const rentalsRes = await fetch(API_BASE_URL + "rental/list/" + id.user)
+    const rentals = await rentalsRes.json()
 
-            // Adiciona o título "Rentals"
-            const h1 = document.createElement("h1")
-            h1.textContent = "Rentals By Date"
-            container.appendChild(h1)
+    const container = document.createElement("div")
 
-            rentals.forEach(rental => {
-                console.log("rental:" , rental )
-                const card = document.createElement("div")
-                card.className = "card"
+    const h1 = document.createElement("h1")
+    h1.textContent = "Rentals By Date"
+    container.appendChild(h1)
 
-                const user= document.createElement("p")
-                user.textContent = "USER: " + rental.user
+    rentals.forEach(rental => {
+        const card = document.createElement("div")
+        card.className = "card"
 
-                const cid = document.createElement("p")
-                cid.textContent = "CID: " + rental.cid
+        const user = document.createElement("p")
+        user.textContent = "USER: " + rental.user
 
-                const crid = document.createElement("p")
-                crid.textContent = "CRID: " + rental.crid
+        const cid = document.createElement("p")
+        cid.textContent = "CID: " + rental.cid
 
-                const date = document.createElement("p")
-                date.textContent = "DATE: " + rental.date
+        const crid = document.createElement("p")
+        crid.textContent = "CRID: " + rental.crid
 
-                const duration = document.createElement("p")
-                duration.textContent = "DURATION: " + rental.duration
+        const date = document.createElement("p")
+        date.textContent = "DATE: " + rental.date
 
-                console.log("rentallllllllllllllllllllllllll", rental)
-                const link = document.createElement("a")
-                link.href = "#rental/" + rental.id
-                link.textContent = "Ver rental"
+        const duration = document.createElement("p")
+        duration.textContent = "DURATION: " + rental.duration
 
-                card.appendChild(user)
-                card.appendChild(cid)
-                card.appendChild(crid)
-                card.appendChild(date)
-                card.appendChild(duration)
-                card.appendChild(link)
+        const link = document.createElement("a")
+        link.href = "#rental/" + rental.id
+        link.textContent = "Ver rental"
 
-                container.appendChild(card)
-            })
-            const buttonBack = document.createElement("button")
-            buttonBack.textContent = "Voltar ao User Details"
-            buttonBack.className = "btn btn-secondary mt-3"
-            buttonBack.onclick = () => {
-                window.location.hash = "user/" +id.user
-            }
-            container.appendChild(buttonBack)
+        card.appendChild(user)
+        card.appendChild(cid)
+        card.appendChild(crid)
+        card.appendChild(date)
+        card.appendChild(duration)
+        card.appendChild(link)
 
+        container.appendChild(card)
+    })
 
-            // Substitui o conteúdo da página
-            mainContent.replaceChildren(container)
-        })
+    const buttonBack = document.createElement("button")
+    buttonBack.textContent = "Voltar ao User Details"
+    buttonBack.className = "btn btn-secondary mt-3"
+    buttonBack.onclick = () => {
+        window.location.hash = "user/" + id.user
+    }
+    container.appendChild(buttonBack)
 
-
-
-
-
+    mainContent.replaceChildren(container)
 }
-
-
-
-
-
-
 
 
 export const handlers = {
