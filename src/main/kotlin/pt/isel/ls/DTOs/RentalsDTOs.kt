@@ -13,7 +13,7 @@ data class NewRentalRequest(
 )
 
 @Serializable
-data class RentalResponse(val user: Int, val cid: Int, val crid: Int , val date: LocalDateTime, val duration: Int) // para os gets
+data class RentalResponse(val id: Int, val user: Int, val cid: Int, val crid: Int , val date: LocalDateTime, val duration: Int) // para os gets
 
 @Serializable
 data class NewRentalResponse(val rentalId: Int)
@@ -22,7 +22,7 @@ data class NewRentalResponse(val rentalId: Int)
 data class AvailableHourResponse(val hour: Int)
 
 fun toRentalResponse(rental: Rental)= RentalResponse(
-    rental.user,rental.cid,rental.crid,rental.date,rental.duration
+    rental.id, rental.user,rental.cid,rental.crid,rental.date,rental.duration
 )
 
 fun toNewRentalResponse(rentalId: Int) = NewRentalResponse(

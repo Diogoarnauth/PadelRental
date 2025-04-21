@@ -241,6 +241,7 @@ function getRentalCourt (mainContent, navBar, id){
                 const duration = document.createElement("p")
                 duration.textContent = "DURATION: " + rental.duration
 
+                console.log("rentallllllllllllllllllllllllll", rental)
                 const link = document.createElement("a")
                 link.href = "#rental/" + rental.id
                 link.textContent = "Ver rental"
@@ -269,6 +270,130 @@ function getRentalCourt (mainContent, navBar, id){
 
 }
 
+function getRental (mainContent, navBar, id){
+
+       console.log("Entrou no getRental")
+       console.log("Id", id)
+       const rid = id.rid
+
+       fetch(API_BASE_URL + "rental/" + rid)
+           .then(res => res.json())
+           .then(rental => {
+               const container = document.createElement("div")
+
+               const h1 = document.createElement("h1")
+               h1.textContent = "Detalhes do Rental"
+               container.appendChild(h1)
+
+               const ul = document.createElement("ul")
+
+                const user= document.createElement("p")
+                user.textContent = "USER: " + rental.user
+                ul.appendChild(user)
+
+                const cid = document.createElement("p")
+                cid.textContent = "CID: " + rental.cid
+                ul.appendChild(cid)
+
+                const crid = document.createElement("p")
+                crid.textContent = "CRID: " + rental.crid
+                ul.appendChild(crid)
+
+               const date = document.createElement("p")
+               date.textContent = "DATE: " + rental.date
+               ul.appendChild(date)
+
+               const duration = document.createElement("p")
+               duration.textContent = "DURATION: " + rental.duration
+               ul.appendChild(duration)
+
+/*
+               const linkCourt = document.createElement("a")
+               linkCourt.href = "#rental/" + court.cid + "/" + id.crid
+               linkCourt.textContent = "Ver rentals"
+               ul.appendChild(linkCourt)
+               */
+
+               const buttonBackCourt = document.createElement("button")
+               buttonBackCourt.textContent = "Voltar ao court"
+               buttonBackCourt.className = "btn btn-secondary mt-3"
+               buttonBackCourt.onclick = () => {
+                   window.location.hash = "court/" + rental.crid
+               }
+
+               container.appendChild(buttonBackCourt)
+
+              const buttonBackUser = document.createElement("button")
+               buttonBackUser.textContent = "Ver User details"
+               buttonBackUser.className = "btn btn-secondary mt-3"
+               buttonBackUser.onclick = () => {
+                   window.location.hash = "user/" + rental.user
+               }
+               container.appendChild(buttonBackUser)
+
+
+
+
+
+               container.appendChild(ul)
+               mainContent.replaceChildren(container)
+           })
+
+   }
+
+
+function getUser (mainContent, navBar, id){
+
+       console.log("Entrou no getUser")
+       console.log("idddddddddddd", id.id)
+
+       const uid = id.id
+
+       fetch(API_BASE_URL + "user/" + uid)
+           .then(res => res.json())
+           .then(user => {
+               const container = document.createElement("div")
+
+               const h1 = document.createElement("h1")
+               h1.textContent = "Detalhes do User"
+               container.appendChild(h1)
+
+               const ul = document.createElement("ul")
+
+                const uid= document.createElement("p")
+                uid.textContent = "Id: " + id.id
+                ul.appendChild(uid)
+
+               // uid,token,name,email
+
+                const name = document.createElement("p")
+                name.textContent = "Name: " + user.name
+                ul.appendChild(name)
+
+               const email = document.createElement("p")
+               email.textContent = "Email: " + user.email
+               ul.appendChild(email)
+
+
+               const linkCourt = document.createElement("a") //ainda nao implementado
+               linkCourt.href = "#rental/list/" + uid
+               linkCourt.textContent = "Ver rentals deste User"
+               ul.appendChild(linkCourt)
+
+
+
+               container.appendChild(ul)
+               mainContent.replaceChildren(container)
+           })
+
+   }
+
+
+
+
+
+
+
 
 export const handlers = {
     getHome,
@@ -276,7 +401,9 @@ export const handlers = {
     getClub,
     getCourts,
     getCourt,
-    getRentalCourt
+    getRentalCourt,
+    getRental,
+    getUser
 }
 
 export default handlers
