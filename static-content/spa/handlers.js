@@ -3,6 +3,7 @@ import { div, h1, createNavBar, footer, span, h5, br } from "./DSL.js"
 const API_BASE_URL = "http://localhost:8080/"
 
 function getHome(mainContent, navBar) {
+console.log("getHome")
     let refs = [
         { href: '#home', text: 'Home', className: 'myNavLinkClass' },
         { href: '#clubs', text: 'Clubs', className: 'myNavLinkClass' }
@@ -28,6 +29,7 @@ function getHome(mainContent, navBar) {
 }
 
 async function getClubs(mainContent) {
+console.log("getClubs")
     const clubs = await fetch(API_BASE_URL + "clubs")
     const clubsInfo = await clubs.json()
 
@@ -59,6 +61,7 @@ async function getClubs(mainContent) {
 
 
 async function getClub(mainContent, navBar, id) {
+console.log("getClub")
     const cid = id.cid
     const club = await fetch(API_BASE_URL + "club/" + cid)
     const clubInfo = await club.json()
@@ -76,6 +79,7 @@ async function getClub(mainContent, navBar, id) {
 
     const user = await fetch(API_BASE_URL + "user/" + clubInfo.owner)
     const userInfo = await user.json()
+    console.log("userInfo", userInfo)
 
     const liOwner = document.createElement("li")
     liOwner.textContent = "Owner: " + userInfo.name
@@ -86,11 +90,22 @@ async function getClub(mainContent, navBar, id) {
     linkCourt.textContent = "Ver lista courts"
     ul.appendChild(linkCourt)
 
+    console.log("")
+    const buttonBack = document.createElement("button")
+    buttonBack.textContent = "Ver owner Details"
+    buttonBack.className = "btn btn-secondary mt-3"
+    buttonBack.onclick = () => {
+        window.location.hash = "user/" + userInfo.uid
+   }
+   console.log("á espera do botao")
+   container.appendChild(buttonBack)
+
     container.appendChild(ul)
     mainContent.replaceChildren(container)
 }
 
 async function getCourts(mainContent, navBar, id) {
+console.log("getCourts")
     const cid = id.cid
 
     const courts = await fetch(API_BASE_URL + "courts/club/" + cid)
@@ -131,6 +146,8 @@ async function getCourts(mainContent, navBar, id) {
 
 
 async function getCourt(mainContent, navBar, id) {
+console.log("getCourt")
+
     console.log("Entrou no getCourt")
     const crid = id.crid
 
@@ -175,6 +192,8 @@ async function getCourt(mainContent, navBar, id) {
 }
 
 async function getRentalCourt(mainContent, navBar, id) {
+console.log("getRentalCourt")
+
     const cid = id.cid
     const crid = id.crid
 
@@ -226,6 +245,8 @@ async function getRentalCourt(mainContent, navBar, id) {
 }
 
 async function getRental(mainContent, navBar, id) {
+console.log("getRental")
+
     const rid = id.rid
 
     const rentalRes = await fetch(API_BASE_URL + "rental/" + rid)
@@ -290,6 +311,8 @@ async function getRental(mainContent, navBar, id) {
 }
 
 async function getUser(mainContent, navBar, id) {
+console.log("getUser")
+
     const uid = id.id
 
     const userRes = await fetch(API_BASE_URL + "user/" + uid)
@@ -315,21 +338,24 @@ async function getUser(mainContent, navBar, id) {
     linkCourt.textContent = "Ver rentals deste User"
     ul.appendChild(linkCourt)
 
+
+
     container.appendChild(ul)
     mainContent.replaceChildren(container)
 }
 
 async function getListOfRentalsByUser(mainContent, navBar, id) {
+console.log("getListOfRentalsByUser")
     console.log("Entrou no getListOfRentalsByUser")
-    console.log("userId", id.user)
+    console.log("userId", id.userId)
 
-    const rentalsRes = await fetch(API_BASE_URL + "rental/list/" + id.user)
+    const rentalsRes = await fetch(API_BASE_URL + "rental/list/" + id.userId)
     const rentals = await rentalsRes.json()
 
     const container = document.createElement("div")
 
     const h1 = document.createElement("h1")
-    h1.textContent = "Rentals By Date"
+    h1.textContent = "Rentals By User"
     container.appendChild(h1)
 
     rentals.forEach(rental => {
@@ -371,7 +397,7 @@ async function getListOfRentalsByUser(mainContent, navBar, id) {
     buttonBack.textContent = "Voltar ao User Details"
     buttonBack.className = "btn btn-secondary mt-3"
     buttonBack.onclick = () => {
-        window.location.hash = "user/" + id.user
+        window.location.hash = "user/" + id.userId
     }
 
 

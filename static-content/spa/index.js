@@ -14,10 +14,11 @@ function loadHandler(){
     router.addRouteHandler("club/:cid", handlers.getClub)
     router.addRouteHandler("court/club/:cid",handlers.getCourts)
     router.addRouteHandler("court/:crid",handlers.getCourt)
+    router.addRouteHandler("rental/list/:userId", handlers.getListOfRentalsByUser)
     router.addRouteHandler("rental/:cid/:crid",handlers.getRentalCourt)
     router.addRouteHandler("rental/:rid", handlers.getRental)
     router.addRouteHandler("user/:id", handlers.getUser)
-    router.addRouteHandler("rental/list/:userId", handlers.getListOfRentalsByUser)
+
 
 
     router.addDefaultNotFoundRouteHandler(() => window.location.hash = "home")
@@ -27,7 +28,7 @@ function loadHandler(){
 
 function hashChangeHandler(){
 
-    console.log("entrou no hashChangeHandler")
+    //console.log("entrou no hashChangeHandler")
     const mainContent = document.getElementById("mainContent")
     const path =  window.location.hash.replace("#", "")
     const navBar = document.getElementById("navBar")
