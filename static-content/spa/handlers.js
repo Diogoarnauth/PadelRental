@@ -9,7 +9,7 @@ const API_BASE_URL = "http://localhost:8080/"
             {href: '#clubs', text: 'Clubs', className: 'myNavLinkClass'}
         ]
         createNavBar(refs, navBar)
-        const footerElement = footer({className: "footer mt-auto py-3 fixed-bottom", style:"background-color:rgb(255, 255, 255)"},
+        const footerElement = footer({className: "footer mt-auto py-3 fixed-bottom", style:"background-color: white"},
             div({className: "container d-flex justify-content-center"},
                 span({className:"myFooterClass"}, "© 2025 Diogo Leitão - Carolina  Coelho - Renata Castanheira. All rights reserved.")
             )
@@ -19,7 +19,7 @@ const API_BASE_URL = "http://localhost:8080/"
         text = "Welcome to the Padel App! Please login to access the full functionality of the app.";
         
         const divElement = div({className: "centered fs-4"},
-            h1({style: "color: white;"}, "Home"),
+            h1({style: "color: black;"}, "Home"),
             br(),
             h5({style: "color: white;text-align: center;"}, text),
             footerElement
@@ -41,7 +41,7 @@ function getClubs(mainContent) {
             // Para cada clube, cria um "card"
             clubs.forEach(club => {
                 const card = document.createElement("div")
-                card.className = "club-card"
+                card.className = "card"
 
                 const name = document.createElement("h3")
                 name.textContent = club.name
@@ -125,7 +125,7 @@ function getCourts (mainContent, navBar, id){
             // Para cada clube, cria um "card"
             courts.forEach(court => {
                 const card = document.createElement("div")
-                card.className = "court-card"
+                card.className = "card"
 
                 const name = document.createElement("h3")
                 name.textContent = court.name
@@ -220,7 +220,7 @@ function getRentalCourt (mainContent, navBar, id){
 
             rentals.forEach(rental => {
                 const card = document.createElement("div")
-                card.className = "court-card"
+                card.className = "card"
 
                 const user= document.createElement("p")
                 user.textContent = "USER: " + rental.user
@@ -396,7 +396,7 @@ function getListOfRentalsByUser(mainContent, navBar, id){
             rentals.forEach(rental => {
                 console.log("rental:" , rental )
                 const card = document.createElement("div")
-                card.className = "court-card"
+                card.className = "card"
 
                 const user= document.createElement("p")
                 user.textContent = "USER: " + rental.user
