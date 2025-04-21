@@ -160,7 +160,17 @@ async function getCourt(mainContent, navBar, id) {
     linkCourt.textContent = "Ver rentals"
     ul.appendChild(linkCourt)
 
+
+    const buttonBack = document.createElement("button")
+    buttonBack.textContent = "Voltar ao clube"
+    buttonBack.className = "btn btn-secondary mt-3"
+    buttonBack.onclick = () => {
+        window.location.hash = "club/" + courtInfo.cid
+    }
+
     container.appendChild(ul)
+    container.appendChild(buttonBack)
+
     mainContent.replaceChildren(container)
 }
 
@@ -274,6 +284,8 @@ async function getRental(mainContent, navBar, id) {
     container.appendChild(buttonBackUser)
 
     container.appendChild(ul)
+
+
     mainContent.replaceChildren(container)
 }
 
@@ -353,12 +365,16 @@ async function getListOfRentalsByUser(mainContent, navBar, id) {
         container.appendChild(card)
     })
 
+    console.log("user:" + id.user)
+
     const buttonBack = document.createElement("button")
     buttonBack.textContent = "Voltar ao User Details"
     buttonBack.className = "btn btn-secondary mt-3"
     buttonBack.onclick = () => {
         window.location.hash = "user/" + id.user
     }
+
+
     container.appendChild(buttonBack)
 
     mainContent.replaceChildren(container)
