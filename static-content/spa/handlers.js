@@ -7,6 +7,8 @@ let iCourtsList = 0
 let iCourtRentalList = 0
 let iUserRentalList = 0
 
+let page = 0    //i global
+
 let clubsListSize = 3
 let courtsListSize = 5
 let courtRentalListSize = 1
@@ -39,89 +41,83 @@ console.log("getHome")
     mainContent.replaceChildren(divElement)
 }
 
-async function pagination(uri, listSize, i ,mainContent, fun ){
+async function pagination(uri, listSize, i, mainContent, fun, navBar, id){
+    const skip = i * listSize;
+    const data = await fetch(uri + "?skip=" + skip);
+    const info = await data.json();
 
-    const skip = i * listSize
-    const data = await fetch (uri + "?skip=" + skip)
-    const info = await data.json()
+    const container = document.createElement("div");
+    container.className = "container";
 
-    const container = document.createElement("div")
-    container.className = "container"
-
-    console.log("info", info.length)
-    console.log ("info", info)
-    console.log("listSize", listSize)
-
-    const secondSkip = skip+listSize
-    const secondData = await fetch(uri + "?skip=" + secondSkip)
-
-    const secondInfo = await secondData.json()
-
-    console.log("secondInfo", secondInfo)
+    const secondSkip = skip + listSize;
+    const secondData = await fetch(uri + "?skip=" + secondSkip);
+    const secondInfo = await secondData.json();
 
     if(secondInfo.length){
-
-        console.log("entrou no next")
-
-        const buttonNext = document.createElement("button")
-        buttonNext.textContent = "Next"
-        buttonNext.className = "btn btn-secondary mt-3"
-        buttonNext.onclick =  () => {
-            iClubsList = iClubsList + 1
-            fun(mainContent)
-        }
-        container.appendChild(buttonNext)
+        const buttonNext = document.createElement("button");
+        buttonNext.textContent = "Next";
+        buttonNext.className = "btn btn-secondary mt-3";
+        buttonNext.onclick = () => {
+            page = page + 1;
+            fun(mainContent , navBar, id);  // Chama a função novamente com o valor atualizado de i
+        };
+        container.appendChild(buttonNext);
     }
+
     if(i > 0){
-        //mostrar botão de next
-        const buttonPrevious = document.createElement("button")
-        buttonPrevious.textContent = "Previous"
-        buttonPrevious.className = "btn btn-secondary mt-3"
-        buttonPrevious.onclick =  () => {
-            iClubsList = iClubsList - 1
-            fun(mainContent)
-        }
-        container.appendChild(buttonPrevious)
+        const buttonPrevious = document.createElement("button");
+        buttonPrevious.textContent = "Previous";
+        buttonPrevious.className = "btn btn-secondary mt-3";
+        buttonPrevious.onclick = () => {
+            page = page  - 1;
+            fun(mainContent, navBar, id);  // Chama a função novamente com o valor atualizado de i
+        };
+        container.appendChild(buttonPrevious);
     }
-    mainContent.replaceChildren(container)
 
-    return info
-
+    mainContent.replaceChildren(container);
+    return info// Retorna o valor atualizado de i
 }
 
-async function getClubs(mainContent) {
-    console.log("getClubs")
+async function getClubs(mainContent,i) {
+    console.log("getClubs");
+    console.log("page 0 ", page )
 
-    const clubsInfo = await pagination(API_BASE_URL + "clubs", clubsListSize, iClubsList, mainContent, getClubs)
+    page = iClubsList
 
-    console.log("na função outra vez")
+console.log("page 1 ", page )
 
-    const mainContainer = document.createElement("div")
-    mainContainer.className = "container"
+    const clubsInfo = await pagination(API_BASE_URL + "clubs", clubsListSize, iClubsList, mainContent, getClubs);
 
+    iClubsList = page;  // Atualiza o valor de iClubsList após a execução da paginação
 
-    const h1 = document.createElement("h1")
-    h1.textContent = "Clubs"
-    mainContainer.appendChild(h1)
+console.log("page 2 ", page )
+
+    const mainContainer = document.createElement("div");
+    mainContainer.className = "container";
+
+    const h1 = document.createElement("h1");
+    h1.textContent = "Clubs";
+    mainContainer.appendChild(h1);
 
     clubsInfo.forEach(club => {
-        const card = document.createElement("div")
-        card.className = "card"
+        const card = document.createElement("div");
+        card.className = "card";
 
-        const name = document.createElement("h3")
-        name.textContent = club.name
+        const name = document.createElement("h3");
+        name.textContent = club.name;
 
-        const link = document.createElement("a")
-        link.href = "#club/" + club.cid
-        link.textContent = "Ver detalhes"
+        const link = document.createElement("a");
+        link.href = "#club/" + club.cid;
+        link.textContent = "Ver detalhes";
 
-        card.appendChild(name)
-        card.appendChild(link)
+        card.appendChild(name);
+        card.appendChild(link);
 
-        mainContainer.appendChild(card)
-    })
+        mainContainer.appendChild(card);
+    });
 
-    mainContent.appendChild(mainContainer)
+    mainContent.appendChild(mainContainer);
 }
 
 async function getClub(mainContent, navBar, id) {
@@ -161,7 +157,7 @@ console.log("getClub")
     buttonBack.onclick = () => {
         window.location.hash = "user/" + userInfo.uid
    }
-   console.log("á espera do botao")
+       console.log("á espera do botao")
    container.appendChild(buttonBack)
 
     container.appendChild(ul)
@@ -172,14 +168,20 @@ async function getCourts(mainContent, navBar, id) {
 console.log("getCourts")
     const cid = id.cid
 
-    const courts = await fetch(API_BASE_URL + "courts/club/" + cid)
-    const courtsInfo = await courts.json()
+    const courtsInfo = await pagination(API_BASE_URL + "courts/club/" + cid, courtsListSize, iCourtsList, mainContent, getCourts, navBar, id)
 
-    const container = document.createElement("div")
+        console.log("iCourtsList", iCourtsList)
+        console.log("courtsInfo[1]", courtsInfo[1])
+       iCourtsList = i
+        console.log("iCourtsList", iCourtsList)
+
+    const mainContainer = document.createElement("div")
+    mainContainer.className = "container"
+
 
     const h1 = document.createElement("h1")
     h1.textContent = "Courts"
-    container.appendChild(h1)
+    mainContainer.appendChild(h1)
 
     courtsInfo.forEach(court => {
         const card = document.createElement("div")
@@ -194,7 +196,7 @@ console.log("getCourts")
 
         card.appendChild(name)
         card.appendChild(link)
-        container.appendChild(card)
+        mainContainer.appendChild(card)
     })
 
     const buttonBack = document.createElement("button")
@@ -204,8 +206,8 @@ console.log("getCourts")
         window.location.hash = "club/" + id.cid
     }
 
-    container.appendChild(buttonBack)
-    mainContent.replaceChildren(container)
+    mainContainer.appendChild(buttonBack)
+    mainContent.appendChild(mainContainer)
 }
 
 

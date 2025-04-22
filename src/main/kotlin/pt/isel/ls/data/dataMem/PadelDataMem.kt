@@ -30,7 +30,8 @@ var courts = mutableListOf(
     Court("ahhh", 2,3),
     Court("bhhhh", 1,4),
     Court("A24ahah", 1,5),
-    Court("A9hahaha0", 1,6)
+    Court("A9hahaha0", 1,6),
+    Court("lindinhos", 1,7)
 )
 
 val rentals =
