@@ -37,6 +37,21 @@
     background-color: #3a3f4a;
 }
 
+p{
+text-align:center;
+}
+
 #mainContent {
+    text-align: center;
     margin-top: 4vw;
+}
+
+#mainContent ul {
+    list-style-position: inside;
+    padding-left: 0;
+}
+
+#mainContent li::marker {
+    text-align: center;
+    display: inline-block;
 }

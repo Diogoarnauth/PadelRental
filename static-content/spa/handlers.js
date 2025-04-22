@@ -22,7 +22,7 @@ console.log("getHome")
         { className: "centered fs-4" },
         h1({ style: "color: black;" }, "Home"),
         br(),
-        h5({ style: "color: white;text-align: center;" }, text),
+        h5({ style: "color: black;text-align: center;" }, text),
         footerElement
     )
     mainContent.replaceChildren(divElement)
@@ -34,6 +34,7 @@ console.log("getClubs")
     const clubsInfo = await clubs.json()
 
     const container = document.createElement("div")
+    container.className = "container"
 
     const h1 = document.createElement("h1")
     h1.textContent = "Clubs"
