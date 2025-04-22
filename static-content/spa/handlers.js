@@ -39,9 +39,9 @@ console.log("getHome")
     mainContent.replaceChildren(divElement)
 }
 
-async function pagination(uri, listSIze, i ,mainContent, fun ){
+async function pagination(uri, listSize, i ,mainContent, fun ){
 
-    const skip = i * listSIze
+    const skip = i * listSize
     const data = await fetch (uri + "?skip" + skip)
     const info = await data.json()
 
@@ -49,9 +49,14 @@ async function pagination(uri, listSIze, i ,mainContent, fun ){
     container.className = "container"
 
     console.log("info", info.length)
-    console.log("listSize", listSIze)
 
-    const secondData = await (uri + "?skip" + skip+listSIze)
+    console.log ("info", info)
+    console.log("listSize", listSize)
+
+    const secondData = await fetch(uri + "?skip" + (skip+listSize))
+
+   console.log("secondData", secondData)
+
     const secondInfo = await secondData.json()
 
     console.log("secondInfo", secondInfo)
