@@ -7,12 +7,28 @@ let iCourtsList = 0
 let iCourtRentalList = 0
 let iUserRentalList = 0
 
-let page = 0    //i global
 
 let clubsListSize = 3
 let courtsListSize = 5
 let courtRentalListSize = 1
 let userRentalListSize = 5
+
+function incDecClubsPage(valid){ // valid -> inc, !valid -> dec
+    if(valid){
+    iClubsList = iClubsList + 1
+    }
+    else{
+    iClubsList = iClubsList - 1
+   }
+}
+function incDecCourtsPage(valid){ // valid -> inc, !valid -> dec
+    if(valid){
+    iCourtsList = iCourtsList + 1
+    }
+    else{
+    iCourtsList = iCourtsList - 1
+   }
+}
 
 
 function getHome(mainContent, navBar) {
@@ -41,7 +57,7 @@ console.log("getHome")
     mainContent.replaceChildren(divElement)
 }
 
-async function pagination(uri, listSize, i, mainContent, fun, navBar, id){
+async function pagination(uri, listSize, incDec, mainContent, fun, i, navBar, id){
     const skip = i * listSize;
     const data = await fetch(uri + "?skip=" + skip);
     const info = await data.json();
@@ -58,7 +74,8 @@ async function pagination(uri, listSize, i, mainContent, fun, navBar, id){
         buttonNext.textContent = "Next";
         buttonNext.className = "btn btn-secondary mt-3";
         buttonNext.onclick = () => {
-            page = page + 1;
+             incDec(true)
+             console.log("haiuwfWIUFHAWOFAWOF", navBar, id)
             fun(mainContent , navBar, id);  // Chama a função novamente com o valor atualizado de i
         };
         container.appendChild(buttonNext);
@@ -69,7 +86,7 @@ async function pagination(uri, listSize, i, mainContent, fun, navBar, id){
         buttonPrevious.textContent = "Previous";
         buttonPrevious.className = "btn btn-secondary mt-3";
         buttonPrevious.onclick = () => {
-            page = page  - 1;
+            incDec()
             fun(mainContent, navBar, id);  // Chama a função novamente com o valor atualizado de i
         };
         container.appendChild(buttonPrevious);
@@ -79,19 +96,12 @@ async function pagination(uri, listSize, i, mainContent, fun, navBar, id){
     return info// Retorna o valor atualizado de i
 }
 
-async function getClubs(mainContent,i) {
+async function getClubs(mainContent) {
     console.log("getClubs");
-    console.log("page 0 ", page )
 
-    page = iClubsList
+    const clubsInfo = await pagination(API_BASE_URL + "clubs", clubsListSize, incDecClubsPage, mainContent, getClubs, iClubsList);
+ // Atualiza o valor de iClubsList após a execução da paginação
 
-console.log("page 1 ", page )
-
-    const clubsInfo = await pagination(API_BASE_URL + "clubs", clubsListSize, iClubsList, mainContent, getClubs);
-
-    iClubsList = page;  // Atualiza o valor de iClubsList após a execução da paginação
-
-console.log("page 2 ", page )
 
     const mainContainer = document.createElement("div");
     mainContainer.className = "container";
@@ -165,15 +175,13 @@ console.log("getClub")
 }
 
 async function getCourts(mainContent, navBar, id) {
+console.log("ahhhhhhhhh navBar", navBar)
+console.log("ahhhhhhhhh id", id)
 console.log("getCourts")
     const cid = id.cid
 
-    const courtsInfo = await pagination(API_BASE_URL + "courts/club/" + cid, courtsListSize, iCourtsList, mainContent, getCourts, navBar, id)
+    const courtsInfo = await pagination(API_BASE_URL + "courts/club/" + cid, courtsListSize, incDecCourtsPage, mainContent, getCourts, iCourtsList, navBar, id)
 
-        console.log("iCourtsList", iCourtsList)
-        console.log("courtsInfo[1]", courtsInfo[1])
-       iCourtsList = i
-        console.log("iCourtsList", iCourtsList)
 
     const mainContainer = document.createElement("div")
     mainContainer.className = "container"
