@@ -39,25 +39,70 @@ console.log("getHome")
     mainContent.replaceChildren(divElement)
 }
 
-// async function pagination(info)
+async function pagination(uri, listSIze, i ,mainContent, fun ){
+
+    const skip = i * listSIze
+    const data = await fetch (uri + "?skip" + skip)
+    const info = await data.json()
+
+    const container = document.createElement("div")
+    container.className = "container"
+
+    console.log("info", info.length)
+    console.log("listSize", listSIze)
+
+    const secondData = await (uri + "?skip" + skip+listSIze)
+    const secondInfo = await secondData.json()
+
+    console.log("secondInfo", secondInfo)
+
+    if(secondInfo.length){
+
+        console.log("entrou no next")
+
+        const buttonNext = document.createElement("button")
+        buttonNext.textContent = "Next"
+        buttonNext.className = "btn btn-secondary mt-3"
+        buttonNext.onclick =  () => {
+            iClubsList = iClubsList + 1
+            fun(mainContent)
+        }
+        container.appendChild(buttonNext)
+    }
+    if(i > 0){
+        //mostrar botão de next
+        const buttonPrevious = document.createElement("button")
+        buttonPrevious.textContent = "Previous"
+        buttonPrevious.className = "btn btn-secondary mt-3"
+        buttonPrevious.onclick =  () => {
+            iClubsList = iClubsList - 1
+            fun(mainContent)
+        }
+        container.appendChild(buttonPrevious)
+    }
+
+
+}
 
 async function getClubs(mainContent) {
-console.log("getClubs")
-const skip =  iClubsList*clubsListSize
-    const clubs = await fetch(API_BASE_URL + "clubs" + "?skip=" + skip)
-    const clubsInfo = await clubs.json()
+    console.log("getClubs")
 
-        const container = document.createElement("div")
-        container.className = "container"
+    pagination(API_BASE_URL + "clubs", clubsListSize, iClubsList, mainContent, getClubs)
+//const skip =  iClubsList*clubsListSize
+    //const clubs = await fetch(API_BASE_URL + "clubs" + "?skip=" + skip)
+    //const clubsInfo = await clubs.json()
 
-    console.log("clubsInfo", clubsInfo.length)
-        console.log("clubsListSize", clubsListSize)
+        //const container = document.createElement("div")
+        //container.className = "container"
 
-    const secondClubs = await fetch(API_BASE_URL + "clubs" + "?skip=" + skip+clubsListSize)
-    const secondClubsInfo = await secondClubs.json()
+    //console.log("clubsInfo", clubsInfo.length)
+    //    console.log("clubsListSize", clubsListSize)
 
-    console.log("secondClubsInfo", secondClubsInfo)
+    //const secondClubs = await fetch(API_BASE_URL + "clubs" + "?skip=" + skip+clubsListSize)
+    //const secondClubsInfo = await secondClubs.json()
 
+    //console.log("secondClubsInfo", secondClubsInfo)
+    /*
         if(secondClubsInfo.length){
 
         console.log("entrou no next")
@@ -82,6 +127,8 @@ const skip =  iClubsList*clubsListSize
                    }
                    container.appendChild(buttonPrevious)
        }
+
+     */
 
 
 
