@@ -21,6 +21,7 @@ val clubs =
         Club(1, "Macaquinhos",1),
         Club(2, "ClubeDosBenfiquistas",2),
         Club(3, "PADDEL_IS_THE_BEST",3),
+        Club(4, "Padel_test",1),
     )
 
 var courts = mutableListOf(

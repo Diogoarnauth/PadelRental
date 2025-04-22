@@ -2,6 +2,17 @@ import { div, h1, createNavBar, footer, span, h5, br } from "./DSL.js"
 
 const API_BASE_URL = "http://localhost:8080/"
 
+let iClubsList = 0
+let iCourtsList = 0
+let iCourtRentalList = 0
+let iUserRentalList = 0
+
+let clubsListSize = 3
+let courtsListSize = 5
+let courtRentalListSize = 1
+let userRentalListSize = 5
+
+
 function getHome(mainContent, navBar) {
 console.log("getHome")
     let refs = [
@@ -28,13 +39,52 @@ console.log("getHome")
     mainContent.replaceChildren(divElement)
 }
 
+// async function pagination(info)
+
 async function getClubs(mainContent) {
 console.log("getClubs")
-    const clubs = await fetch(API_BASE_URL + "clubs")
+const skip =  iClubsList*clubsListSize
+    const clubs = await fetch(API_BASE_URL + "clubs" + "?skip=" + skip)
     const clubsInfo = await clubs.json()
 
-    const container = document.createElement("div")
-    container.className = "container"
+        const container = document.createElement("div")
+        container.className = "container"
+
+    console.log("clubsInfo", clubsInfo.length)
+        console.log("clubsListSize", clubsListSize)
+
+    const secondClubs = await fetch(API_BASE_URL + "clubs" + "?skip=" + skip+clubsListSize)
+    const secondClubsInfo = await secondClubs.json()
+
+    console.log("secondClubsInfo", secondClubsInfo)
+
+        if(secondClubsInfo.length){
+
+        console.log("entrou no next")
+
+        const buttonNext = document.createElement("button")
+                buttonNext.textContent = "Next"
+                buttonNext.className = "btn btn-secondary mt-3"
+                buttonNext.onclick =  () => {
+                    iClubsList = iClubsList + 1
+                     getClubs(mainContent)
+               }
+               container.appendChild(buttonNext)
+        }
+        if(iClubsList > 0){
+                //mostrar botão de next
+                    const buttonPrevious = document.createElement("button")
+                    buttonPrevious.textContent = "Previous"
+                    buttonPrevious.className = "btn btn-secondary mt-3"
+                    buttonPrevious.onclick =  () => {
+                        iClubsList = iClubsList - 1
+                        getClubs(mainContent)
+                   }
+                   container.appendChild(buttonPrevious)
+       }
+
+
+
 
     const h1 = document.createElement("h1")
     h1.textContent = "Clubs"
@@ -59,7 +109,6 @@ console.log("getClubs")
 
     mainContent.replaceChildren(container)
 }
-
 
 async function getClub(mainContent, navBar, id) {
 console.log("getClub")
