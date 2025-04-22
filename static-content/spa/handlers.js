@@ -42,20 +42,18 @@ console.log("getHome")
 async function pagination(uri, listSize, i ,mainContent, fun ){
 
     const skip = i * listSize
-    const data = await fetch (uri + "?skip" + skip)
+    const data = await fetch (uri + "?skip=" + skip)
     const info = await data.json()
 
     const container = document.createElement("div")
     container.className = "container"
 
     console.log("info", info.length)
-
     console.log ("info", info)
     console.log("listSize", listSize)
 
-    const secondData = await fetch(uri + "?skip" + (skip+listSize))
-
-   console.log("secondData", secondData)
+    const secondSkip = skip+listSize
+    const secondData = await fetch(uri + "?skip=" + secondSkip)
 
     const secondInfo = await secondData.json()
 
@@ -85,62 +83,26 @@ async function pagination(uri, listSize, i ,mainContent, fun ){
         }
         container.appendChild(buttonPrevious)
     }
+    mainContent.replaceChildren(container)
 
+    return info
 
 }
 
 async function getClubs(mainContent) {
     console.log("getClubs")
 
-    pagination(API_BASE_URL + "clubs", clubsListSize, iClubsList, mainContent, getClubs)
-//const skip =  iClubsList*clubsListSize
-    //const clubs = await fetch(API_BASE_URL + "clubs" + "?skip=" + skip)
-    //const clubsInfo = await clubs.json()
+    const clubsInfo = await pagination(API_BASE_URL + "clubs", clubsListSize, iClubsList, mainContent, getClubs)
 
-        //const container = document.createElement("div")
-        //container.className = "container"
+    console.log("na função outra vez")
 
-    //console.log("clubsInfo", clubsInfo.length)
-    //    console.log("clubsListSize", clubsListSize)
-
-    //const secondClubs = await fetch(API_BASE_URL + "clubs" + "?skip=" + skip+clubsListSize)
-    //const secondClubsInfo = await secondClubs.json()
-
-    //console.log("secondClubsInfo", secondClubsInfo)
-    /*
-        if(secondClubsInfo.length){
-
-        console.log("entrou no next")
-
-        const buttonNext = document.createElement("button")
-                buttonNext.textContent = "Next"
-                buttonNext.className = "btn btn-secondary mt-3"
-                buttonNext.onclick =  () => {
-                    iClubsList = iClubsList + 1
-                     getClubs(mainContent)
-               }
-               container.appendChild(buttonNext)
-        }
-        if(iClubsList > 0){
-                //mostrar botão de next
-                    const buttonPrevious = document.createElement("button")
-                    buttonPrevious.textContent = "Previous"
-                    buttonPrevious.className = "btn btn-secondary mt-3"
-                    buttonPrevious.onclick =  () => {
-                        iClubsList = iClubsList - 1
-                        getClubs(mainContent)
-                   }
-                   container.appendChild(buttonPrevious)
-       }
-
-     */
-
-
+    const mainContainer = document.createElement("div")
+    mainContainer.className = "container"
 
 
     const h1 = document.createElement("h1")
     h1.textContent = "Clubs"
-    container.appendChild(h1)
+    mainContainer.appendChild(h1)
 
     clubsInfo.forEach(club => {
         const card = document.createElement("div")
@@ -156,10 +118,10 @@ async function getClubs(mainContent) {
         card.appendChild(name)
         card.appendChild(link)
 
-        container.appendChild(card)
+        mainContainer.appendChild(card)
     })
 
-    mainContent.replaceChildren(container)
+    mainContent.appendChild(mainContainer)
 }
 
 async function getClub(mainContent, navBar, id) {
