@@ -37,8 +37,11 @@ var courts = mutableListOf(
 val rentals =
     mutableListOf(
         Rental(1, 1,1, 1, LocalDateTime(2027, 4, 12, 14, 0), 2),
-        Rental(2, 2,1, 1, LocalDateTime(2026, 3, 12, 14, 0), 2),
-        Rental(3, 1,1, 1, LocalDateTime(2026, 3, 12, 17, 0), 2),
+        Rental(1, 1,1, 1, LocalDateTime(2027, 3, 12, 14, 0), 2),
+        Rental(1, 1,1, 1, LocalDateTime(2027, 2, 12, 14, 0), 2),
+        Rental(1, 1,1, 1, LocalDateTime(2027, 1, 12, 14, 0), 2),
+        Rental(2, 2,1, 1, LocalDateTime(2026, 1, 13, 14, 0), 2),
+        Rental(3, 1,1, 1, LocalDateTime(2026, 4, 1, 17, 0), 2),
     )
 
 class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {

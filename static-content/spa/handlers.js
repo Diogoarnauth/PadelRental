@@ -7,11 +7,10 @@ let iCourtsList = 0
 let iCourtRentalList = 0
 let iUserRentalList = 0
 
-
 let clubsListSize = 3
-let courtsListSize = 5
-let courtRentalListSize = 1
-let userRentalListSize = 5
+let courtsListSize = 3
+let courtRentalsListSize = 4
+let userRentalListSize = 3
 
 function incDecClubsPage(valid){ // valid -> inc, !valid -> dec
     if(valid){
@@ -28,6 +27,20 @@ function incDecCourtsPage(valid){ // valid -> inc, !valid -> dec
     else{
     iCourtsList = iCourtsList - 1
    }
+}
+function incDecCourtsRentalListPage(valid){
+    if (valid){
+        iCourtRentalList = iCourtRentalList + 1
+    } else{
+        iCourtRentalList = iCourtRentalList - 1
+    }
+}
+function incDecUserRentalListPage(valid){
+    if (valid){
+        iUserRentalList = iUserRentalList + 1
+    } else{
+        iUserRentalList = iUserRentalList - 1
+    }
 }
 
 
@@ -76,7 +89,7 @@ async function pagination(uri, listSize, incDec, mainContent, fun, i, navBar, id
         buttonNext.onclick = () => {
              incDec(true)
              console.log("haiuwfWIUFHAWOFAWOF", navBar, id)
-            fun(mainContent , navBar, id);  // Chama a função novamente com o valor atualizado de i
+             fun(mainContent , navBar, id);  // Chama a função novamente com o valor atualizado de i
         };
         container.appendChild(buttonNext);
     }
@@ -182,6 +195,7 @@ console.log("getCourts")
 
     const courtsInfo = await pagination(API_BASE_URL + "courts/club/" + cid, courtsListSize, incDecCourtsPage, mainContent, getCourts, iCourtsList, navBar, id)
 
+    console.log("courts", courtsInfo)
 
     const mainContainer = document.createElement("div")
     mainContainer.className = "container"
@@ -265,19 +279,21 @@ console.log("getCourt")
     mainContent.replaceChildren(container)
 }
 
-async function getRentalCourt(mainContent, navBar, id) {
+async function getRentalsCourt(mainContent, navBar, id) {
 console.log("getRentalCourt")
 
     const cid = id.cid
     const crid = id.crid
 
-    const rentals = await fetch(API_BASE_URL + "rental/" + cid + "/" + crid)
-    const rentalsInfo = await rentals.json()
+    const rentalsInfo = await pagination(API_BASE_URL + "rental/" + cid + "/" + crid, courtRentalsListSize, incDecCourtsRentalListPage, mainContent, getRentalsCourt, iCourtRentalList);
+
+    console.log ("rentals",rentalsInfo)
 
     const container = document.createElement("div")
     const h1 = document.createElement("h1")
     h1.textContent = "Rentals By Date"
     container.appendChild(h1)
+
 
     for (const rental of rentalsInfo) {
         const userRes = await fetch(API_BASE_URL + "user/" + rental.user)
@@ -319,7 +335,7 @@ console.log("getRentalCourt")
 }
 
 async function getRental(mainContent, navBar, id) {
-console.log("getRental")
+    console.log("getRental")
 
     const rid = id.rid
 
@@ -419,20 +435,21 @@ console.log("getUser")
 }
 
 async function getListOfRentalsByUser(mainContent, navBar, id) {
-    console.log("getListOfRentalsByUser")
     console.log("Entrou no getListOfRentalsByUser")
     console.log("userId", id.userId)
 
-    const rentalsRes = await fetch(API_BASE_URL + "rental/list/" + id.userId)
-    const rentals = await rentalsRes.json()
+    const uid = id.userId
 
-    const container = document.createElement("div")
+    const rentalsInfo = await pagination(API_BASE_URL + "rental/list/" + uid, userRentalListSize, incDecUserRentalListPage, mainContent, getListOfRentalsByUser, iUserRentalList, navBar, id);
+
+    const mainContainer = document.createElement("div")
 
     const h1 = document.createElement("h1")
     h1.textContent = "Rentals By User"
-    container.appendChild(h1)
+    mainContainer.appendChild(h1)
 
-    for (const rental of rentals) {
+
+    for (const rental of rentalsInfo) {
         const card = document.createElement("div")
         card.className = "card"
 
@@ -471,8 +488,10 @@ async function getListOfRentalsByUser(mainContent, navBar, id) {
         card.appendChild(duration)
         card.appendChild(link)
 
-        container.appendChild(card)
+        mainContainer.appendChild(card)
     }
+
+
 
     console.log("user:" + id.user)
 
@@ -483,8 +502,8 @@ async function getListOfRentalsByUser(mainContent, navBar, id) {
         window.location.hash = "user/" + id.userId
     }
 
-    container.appendChild(buttonBack)
-    mainContent.replaceChildren(container)
+    mainContainer.appendChild(buttonBack)
+    mainContent.appendChild(mainContainer)
 }
 
 
@@ -494,7 +513,7 @@ export const handlers = {
     getClub,
     getCourts,
     getCourt,
-    getRentalCourt,
+    getRentalsCourt,
     getRental,
     getUser,
     getListOfRentalsByUser
