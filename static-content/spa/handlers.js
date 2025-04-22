@@ -170,7 +170,7 @@ console.log("getCourt")
     const clubInfo = await club.json()
 
     const liCid = document.createElement("li")
-    liCid.textContent = "CID: " + clubInfo.name
+    liCid.textContent = "CLUB: " + clubInfo.name
     ul.appendChild(liCid)
 
     const linkCourt = document.createElement("a")
@@ -271,14 +271,14 @@ console.log("getRental")
     const clubInfo = await clubRes.json()
 
     const cid = document.createElement("p")
-    cid.textContent = "CID: " + clubInfo.name
+    cid.textContent = "CLUB: " + clubInfo.name
     ul.appendChild(cid)
 
     const courtRes = await fetch(API_BASE_URL + "courts/" + rentalInfo.crid)
     const courtInfo = await courtRes.json()
 
     const crid = document.createElement("p")
-    crid.textContent = "CRID: " + courtInfo.name
+    crid.textContent = "COURT: " + courtInfo.name
     ul.appendChild(crid)
 
     const date = document.createElement("p")
@@ -346,7 +346,7 @@ console.log("getUser")
 }
 
 async function getListOfRentalsByUser(mainContent, navBar, id) {
-console.log("getListOfRentalsByUser")
+    console.log("getListOfRentalsByUser")
     console.log("Entrou no getListOfRentalsByUser")
     console.log("userId", id.userId)
 
@@ -359,18 +359,27 @@ console.log("getListOfRentalsByUser")
     h1.textContent = "Rentals By User"
     container.appendChild(h1)
 
-    rentals.forEach(rental => {
+    for (const rental of rentals) {
         const card = document.createElement("div")
         card.className = "card"
 
+        const userRes = await fetch(API_BASE_URL + "user/" + rental.user)
+        const userInfo = await userRes.json()
+
         const user = document.createElement("p")
-        user.textContent = "USER: " + rental.user
+        user.textContent = "USER: " + userInfo.name
+
+        const clubRes = await fetch(API_BASE_URL + "club/" + rental.cid)
+        const club = await clubRes.json()
 
         const cid = document.createElement("p")
-        cid.textContent = "CID: " + rental.cid
+        cid.textContent = "CLUB: " + club.name
+
+        const courtRes = await fetch(API_BASE_URL + "courts/" + rental.crid)
+        const court = await courtRes.json()
 
         const crid = document.createElement("p")
-        crid.textContent = "CRID: " + rental.crid
+        crid.textContent = "COURT: " + court.name
 
         const date = document.createElement("p")
         date.textContent = "DATE: " + rental.date
@@ -390,7 +399,7 @@ console.log("getListOfRentalsByUser")
         card.appendChild(link)
 
         container.appendChild(card)
-    })
+    }
 
     console.log("user:" + id.user)
 
@@ -401,9 +410,7 @@ console.log("getListOfRentalsByUser")
         window.location.hash = "user/" + id.userId
     }
 
-
     container.appendChild(buttonBack)
-
     mainContent.replaceChildren(container)
 }
 
