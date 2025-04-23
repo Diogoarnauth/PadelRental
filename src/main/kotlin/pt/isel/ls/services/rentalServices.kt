@@ -38,11 +38,13 @@ class RentalService(private val rentalData: IRentalData,
         // Se o aluguer foi encontrado
         if (indice != -1) {
 
+            if(user.uid != rentals[indice].user) throw InvalidParameterException("You are not the owner of that rental")
+
             val rental = rentals[indice]
 
-            val dateUpdate = rentals[indice].date
+            val dateUpdate = date ?: rentals[indice].date
 
-            val durationUpdate = rentals[indice].duration
+            val durationUpdate = duration ?: rentals[indice].duration
 
             println("dateUpdate $dateUpdate")
             println("durationUpdate $durationUpdate")
@@ -56,8 +58,8 @@ class RentalService(private val rentalData: IRentalData,
                 dateUpdate.minute
             )
 
-            // apenas verifica se já existe alguma rental para um dado campo de um certo clube áquela hora, sem interessar o user e a duration
-            if (pt.isel.ls.data.dataMem.rentals.find {
+
+            if (rentals.find {
                     it.id != rentalId && ( // verifica se n é o proprio que se esta a dar update
 
                             (it.cid == rental.cid && it.crid == rental.crid &&
@@ -83,10 +85,11 @@ class RentalService(private val rentalData: IRentalData,
 
                 } != null) throw AlreadyExistsException("Court Already reserved")
 
+            val rentalUpdated = Rental(rental.id, rental.user, rental.cid, rental.crid, dateUpdate, durationUpdate)
 
-            rentalData.updateRental(rental)
+            rentalData.updateRental(rentalUpdated)
 
-            return rental
+            return rentalUpdated
 
         }
         throw  NotFoundException("Rental Not Found")
@@ -136,11 +139,13 @@ class RentalService(private val rentalData: IRentalData,
 
             } != null) throw AlreadyExistsException("Court Already reserved")
 
+        println("allRentalsallRentalsallRentals $allRentals")
 
-        val rental = Rental(rentals.last().id + 1, user.uid, cid, crid, date, duration)
+
+        val rental = Rental(allRentals.last().id + 1, user.uid, cid, crid, date, duration)
 
             rentalData.newRental(rental)
-            return rentals.last().id + 1
+            return allRentals.last().id + 1
 
     }
 

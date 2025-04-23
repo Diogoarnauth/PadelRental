@@ -32,3 +32,5 @@ create table rentals (
 );
 
 
+
+

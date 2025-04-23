@@ -2,6 +2,7 @@ package pt.isel.ls.data.postgres
 
 
 import AlreadyExistsException
+import kotlinx.datetime.Instant
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.toJavaLocalDateTime
@@ -17,6 +18,9 @@ import java.sql.Connection
 import java.sql.ResultSet
 import java.sql.SQLException
 import java.util.*
+import java.sql.Types
+import java.sql.Timestamp
+
 
 class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
     private val connection = ConnectionDB()
@@ -266,51 +270,37 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
             }
         }
 
-    override fun updateRental (rental: Rental) {
-        return dbOperation { con ->
-            // Inicializa a query e a lista de parâmetros
-            val query = StringBuilder("UPDATE rentals SET ")
-            val params = mutableListOf<Any>()
+    override fun updateRental(rental: Rental) {
+        dbOperation {
+            val query = """
+            UPDATE rentals 
+            SET date = ?, duration = ? 
+            WHERE rid = ?
+        """
 
-            // Adiciona 'date' à query se for fornecido
-            if (rental.date != null) {
-                query.append("date = ?, ")
-                params.add(rental.date.toJavaLocalDateTime())
+            val stm = it.prepareStatement(query)
+
+            println("rental.date.toString()rental.date.toString()rental.date.toString() ${rental.date.toString().replace("T", " ") + ":00"}")
+
+            val rentalDate = rental.date.toString().replace("T", " ") + ":00"
+
+            val timestamp = Timestamp.valueOf(rentalDate)
+
+            // Define os parâmetros para a query
+            stm.setObject(1, timestamp, Types.TIMESTAMP)
+            stm.setInt(2, rental.duration)
+            stm.setInt(3, rental.id)
+
+
+            val rowsAffected = stm.executeUpdate()
+
+            if (rowsAffected > 0) {
+                println("Rental updated: $rental")
+            } else {
+                println("No rental found with id ${rental.id}")
             }
-
-            // Adiciona 'duration' à query se for fornecido
-            if (rental.duration != null) {
-                query.append("duration = ?, ")
-                params.add(rental.duration)
-            }
-
-            // Remove a última vírgula e espaço, pois foi a última coluna
-            query.setLength(query.length - 2)
-
-            // Adiciona a cláusula WHERE
-            query.append(" WHERE rid = ? RETURNING rid, uid, cid, crid, date, duration")
-            params.add(rental.id)
-
-            // Prepara e executa a query
-            val stmt = con.prepareStatement(query.toString())
-
-            // Passa os parâmetros para o PreparedStatement
-            params.forEachIndexed { index, param ->
-                when (param) {
-                    is Int -> stmt.setInt(index + 1, param)
-                    is LocalDateTime -> stmt.setObject(index + 1, param)
-                }
-            }
-
-            // Executa a consulta e retorna o resultado
-            val rs = stmt.executeQuery()
-
-            // Se a consulta retornar resultados, cria o objeto Rental
-
         }
     }
-
-
 
 
     override fun getAllRentals(): List<Rental> =
@@ -338,23 +328,34 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
 
     override fun newRental(rental: Rental) {
         dbOperation {
-            val javaDate = rental.date.toJavaLocalDateTime()
-            println("javaDate $javaDate")
+            val query = """
+            INSERT INTO rentals (uid, cid, crid, date, duration) 
+            VALUES (?, ?, ?, ?, ?) 
+            RETURNING rid
+        """
 
-            val rs = executeQuery(
-                it,
-                "INSERT INTO rentals (uid, cid, crid, date, duration) VALUES (?, ?, ?, ?, ?) RETURNING rid",
-                rental.user,
-                rental.cid,
-                rental.crid,
-                javaDate,
-                rental.duration
-            )
+            // Prepara a statement com a query
+            val stm = it.prepareStatement(query)
 
-            rs.next()
+            // Set dos parâmetros
+            stm.setInt(1, rental.user)  // Definir o primeiro parâmetro (uid)
+            stm.setInt(2, rental.cid)   // Definir o segundo parâmetro (cid)
+            stm.setInt(3, rental.crid)  // Definir o terceiro parâmetro (crid)
+            stm.setObject(4, rental.date.toJavaLocalDateTime())  // Definir o quarto parâmetro (date)
+            stm.setInt(5, rental.duration)  // Definir o quinto parâmetro (duration)
 
+            // Executar a query
+            val rs = stm.executeQuery()
+
+            // Verifica o retorno e faz o que for necessário
+            if (rs.next()) {
+                val rid = rs.getInt("rid")
+                println("Rental ID: $rid")
+
+            }
         }
     }
+
 
 
     override fun getListOfRentalsByUser(userId: Int, skip: Int, limit: Int): List<Rental> =
