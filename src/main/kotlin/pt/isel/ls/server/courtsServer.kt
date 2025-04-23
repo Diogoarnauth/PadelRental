@@ -21,7 +21,7 @@ private val docsRoute = "/docs" bind static(Classpath("public"))
 private val logger = LoggerFactory.getLogger("pt.isel.ls.server.courtsServer")
 
 fun main() {
-    val padelData = PadelDataMem() //PostgresData()
+    val padelData = PostgresData() //PadelDataMem() //PostgresData()
 
     val staticRoutes = singlePageApp(ResourceLoader.Directory("static-content/spa"))
 

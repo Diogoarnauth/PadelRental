@@ -154,7 +154,6 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
 
         rentals[rental.id].date = rental.date
 
-
         rentals[rental.id].duration = rental.duration
 
         println("rentals[indice] ${rentals[rental.id]}")
