@@ -553,7 +553,7 @@ async function getListOfRentalsByUser(mainContent, navBar, id) {
         window.location.hash = "user/" + id.userId
     }
 
-    loadFooter()
+    loadFooter()//
     mainContainer.appendChild(buttonBack)
     mainContent.appendChild(mainContainer)
 }
