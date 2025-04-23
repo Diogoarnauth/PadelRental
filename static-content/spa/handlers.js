@@ -12,21 +12,31 @@ let courtsListSize = 3
 let courtRentalsListSize = 3
 let userRentalListSize = 3
 
+function loadNavBar (navBar){
+    let refs = [
+        { href: '#home', text: 'Home', className: 'myNavLinkClass' },
+        { href: '#clubs', text: 'Clubs', className: 'myNavLinkClass' }
+    ]
+    createNavBar(refs, navBar)
+
+}
+
+
 function incDecClubsPage(valid){ // valid -> inc, !valid -> dec
     if(valid){
-    iClubsList = iClubsList + 1
+        iClubsList = iClubsList + 1
     }
     else{
-    iClubsList = iClubsList - 1
-   }
+        iClubsList = iClubsList - 1
+    }
 }
 function incDecCourtsPage(valid){ // valid -> inc, !valid -> dec
     if(valid){
-    iCourtsList = iCourtsList + 1
+        iCourtsList = iCourtsList + 1
     }
     else{
-    iCourtsList = iCourtsList - 1
-   }
+        iCourtsList = iCourtsList - 1
+    }
 }
 function incDecCourtsRentalListPage(valid){
     if (valid){
@@ -45,12 +55,10 @@ function incDecUserRentalListPage(valid){
 
 
 function getHome(mainContent, navBar) {
-console.log("getHome")
-    let refs = [
-        { href: '#home', text: 'Home', className: 'myNavLinkClass' },
-        { href: '#clubs', text: 'Clubs', className: 'myNavLinkClass' }
-    ]
-    createNavBar(refs, navBar)
+    console.log("getHome")
+
+    loadNavBar(navBar)
+
     const footerElement = footer(
         { className: "footer mt-auto py-3 fixed-bottom", style: "background-color: white" },
         div(
@@ -91,9 +99,9 @@ async function pagination(uri, listSize, incDec, mainContent, fun, i, navBar, id
         buttonNext.textContent = "Next";
         buttonNext.className = "btn btn-secondary mt-3";
         buttonNext.onclick = () => {
-             incDec(true)
-             console.log("haiuwfWIUFHAWOFAWOF", navBar, id)
-             fun(mainContent , navBar, id);  // Chama a função novamente com o valor atualizado de i
+            incDec(true)
+            console.log("haiuwfWIUFHAWOFAWOF", navBar, id)
+            fun(mainContent , navBar, id);  // Chama a função novamente com o valor atualizado de i
         };
         container.appendChild(buttonNext);
     }
@@ -113,11 +121,13 @@ async function pagination(uri, listSize, incDec, mainContent, fun, i, navBar, id
     return info// Retorna o valor atualizado de i
 }
 
-async function getClubs(mainContent) {
+async function getClubs(mainContent, navBar) {
+
+    loadNavBar(navBar)
     console.log("getClubs");
 
-    const clubsInfo = await pagination(API_BASE_URL + "clubs", clubsListSize, incDecClubsPage, mainContent, getClubs, iClubsList);
- // Atualiza o valor de iClubsList após a execução da paginação
+    const clubsInfo = await pagination(API_BASE_URL + "clubs", clubsListSize, incDecClubsPage, mainContent, getClubs, iClubsList, navBar);
+    // Atualiza o valor de iClubsList após a execução da paginação
 
 
     const mainContainer = document.createElement("div");
@@ -148,7 +158,9 @@ async function getClubs(mainContent) {
 }
 
 async function getClub(mainContent, navBar, id) {
-console.log("getClub")
+    loadNavBar(navBar)
+
+    console.log("getClub")
     const cid = id.cid
     const club = await fetch(API_BASE_URL + "club/" + cid)
     const clubInfo = await club.json()
@@ -183,18 +195,19 @@ console.log("getClub")
     buttonBack.className = "btn btn-secondary mt-3"
     buttonBack.onclick = () => {
         window.location.hash = "user/" + userInfo.uid
-   }
-       console.log("á espera do botao")
-   container.appendChild(buttonBack)
+    }
+    console.log("á espera do botao")
+    container.appendChild(buttonBack)
 
     container.appendChild(ul)
     mainContent.replaceChildren(container)
 }
 
 async function getCourts(mainContent, navBar, id) {
-console.log("ahhhhhhhhh navBar", navBar)
-console.log("ahhhhhhhhh id", id)
-console.log("getCourts")
+    console.log("ahhhhhhhhh navBar", navBar)
+    console.log("ahhhhhhhhh id", id)
+    console.log("getCourts")
+    loadNavBar(navBar)
     const cid = id.cid
 
     const courtsInfo = await pagination(API_BASE_URL + "courts/club/" + cid, courtsListSize, incDecCourtsPage, mainContent, getCourts, iCourtsList, navBar, id)
@@ -238,9 +251,10 @@ console.log("getCourts")
 
 
 async function getCourt(mainContent, navBar, id) {
-console.log("getCourt")
+    console.log("getCourt")
 
     console.log("Entrou no getCourt")
+    loadNavBar(navBar)
     const crid = id.crid
 
     const court = await fetch(API_BASE_URL + "courts/" + crid)
@@ -284,8 +298,8 @@ console.log("getCourt")
 }
 
 async function getRentalsCourt(mainContent, navBar, id) {
-console.log("getRentalCourt")
-
+    console.log("getRentalCourt")
+    loadNavBar(navBar)
     const cid = id.cid
     const crid = id.crid
 
@@ -340,6 +354,7 @@ console.log("getRentalCourt")
 
 async function getRental(mainContent, navBar, id) {
     console.log("getRental")
+    loadNavBar(navBar)
 
     const rid = id.rid
 
@@ -405,7 +420,8 @@ async function getRental(mainContent, navBar, id) {
 }
 
 async function getUser(mainContent, navBar, id) {
-console.log("getUser")
+    console.log("getUser")
+    loadNavBar(navBar)
 
     const uid = id.id
 
@@ -441,6 +457,7 @@ console.log("getUser")
 async function getListOfRentalsByUser(mainContent, navBar, id) {
     console.log("Entrou no getListOfRentalsByUser")
     console.log("userId", id.userId)
+    loadNavBar(navBar)
 
     const uid = id.userId
 
