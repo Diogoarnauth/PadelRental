@@ -12,6 +12,7 @@ let courtsListSize = 3
 let courtRentalsListSize = 3
 let userRentalListSize = 3
 
+
 function loadNavBar (navBar){
     let refs = [
         { href: '#home', text: 'Home', className: 'myNavLinkClass' },
@@ -19,6 +20,24 @@ function loadNavBar (navBar){
     ]
     createNavBar(refs, navBar)
 
+}
+
+function loadFooter (){
+    const footerElement = footer(
+        { className: "footer mt-auto py-3 fixed-bottom", style: "background-color: white" },
+        div(
+            { className: "container d-flex justify-content-center" },
+            span({ className: "myFooterClass" }, "© 2025 Diogo Leitão - Carolina  Coelho - Renata Castanheira. All rights reserved.")
+        )
+    )
+
+    const divElement1 = div(
+        { className: "centered fs-4" },
+        br(),
+        footerElement
+    )
+
+    mainContent.replaceChildren(divElement1)
 }
 
 
@@ -58,7 +77,7 @@ function getHome(mainContent, navBar) {
     console.log("getHome")
 
     loadNavBar(navBar)
-
+    /*
     const footerElement = footer(
         { className: "footer mt-auto py-3 fixed-bottom", style: "background-color: white" },
         div(
@@ -66,6 +85,8 @@ function getHome(mainContent, navBar) {
             span({ className: "myFooterClass" }, "© 2025 Diogo Leitão - Carolina  Coelho - Renata Castanheira. All rights reserved.")
         )
     )
+
+     */
     let text
     text = "Welcome to the Padel App! Please login to access the full functionality of the app."
     const divElement = div(
@@ -73,9 +94,11 @@ function getHome(mainContent, navBar) {
         h1({ style: "color: black;" }, "Home"),
         br(),
         h5({ style: "color: black;text-align: center;" }, text),
-        footerElement
+        //footerElement
     )
-    mainContent.replaceChildren(divElement)
+
+    loadFooter()
+    mainContent.appendChild(divElement)
 }
 
 async function pagination(uri, listSize, incDec, mainContent, fun, i, navBar, id){
@@ -124,6 +147,8 @@ async function pagination(uri, listSize, incDec, mainContent, fun, i, navBar, id
 async function getClubs(mainContent, navBar) {
 
     loadNavBar(navBar)
+
+
     console.log("getClubs");
 
     const clubsInfo = await pagination(API_BASE_URL + "clubs", clubsListSize, incDecClubsPage, mainContent, getClubs, iClubsList, navBar);
@@ -154,6 +179,7 @@ async function getClubs(mainContent, navBar) {
         mainContainer.appendChild(card);
     });
 
+    loadFooter()
     mainContent.appendChild(mainContainer);
 }
 
@@ -200,7 +226,8 @@ async function getClub(mainContent, navBar, id) {
     container.appendChild(buttonBack)
 
     container.appendChild(ul)
-    mainContent.replaceChildren(container)
+    loadFooter()
+    mainContent.appendChild(container)
 }
 
 async function getCourts(mainContent, navBar, id) {
@@ -245,6 +272,7 @@ async function getCourts(mainContent, navBar, id) {
         window.location.hash = "club/" + id.cid
     }
 
+    loadFooter()
     mainContainer.appendChild(buttonBack)
     mainContent.appendChild(mainContainer)
 }
@@ -294,7 +322,8 @@ async function getCourt(mainContent, navBar, id) {
     container.appendChild(ul)
     container.appendChild(buttonBack)
 
-    mainContent.replaceChildren(container)
+    loadFooter()
+    mainContent.appendChild(container)
 }
 
 async function getRentalsCourt(mainContent, navBar, id) {
@@ -349,6 +378,7 @@ async function getRentalsCourt(mainContent, navBar, id) {
     }
     mainContainer.appendChild(buttonBack)
 
+    loadFooter()
     mainContent.appendChild(mainContainer)
 }
 
@@ -415,8 +445,8 @@ async function getRental(mainContent, navBar, id) {
 
     container.appendChild(ul)
 
-
-    mainContent.replaceChildren(container)
+    loadFooter()
+    mainContent.appendChild(container)
 }
 
 async function getUser(mainContent, navBar, id) {
@@ -449,9 +479,9 @@ async function getUser(mainContent, navBar, id) {
     ul.appendChild(linkCourt)
 
 
-
+    loadFooter()
     container.appendChild(ul)
-    mainContent.replaceChildren(container)
+    mainContent.appendChild(container)
 }
 
 async function getListOfRentalsByUser(mainContent, navBar, id) {
@@ -523,6 +553,7 @@ async function getListOfRentalsByUser(mainContent, navBar, id) {
         window.location.hash = "user/" + id.userId
     }
 
+    loadFooter()
     mainContainer.appendChild(buttonBack)
     mainContent.appendChild(mainContainer)
 }
