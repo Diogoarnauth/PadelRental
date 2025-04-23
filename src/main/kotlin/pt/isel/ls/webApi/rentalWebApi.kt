@@ -185,7 +185,7 @@ class RentalWebApi(private val rentalService: RentalService) {
             null
         }
 
-        val limit = req.query("limit")?.toInt() ?: 1
+        val limit = req.query("limit")?.toInt() ?: 3
         val skip = req.query("skip")?.toInt() ?: 0
 
         return try {

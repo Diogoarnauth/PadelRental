@@ -9,7 +9,7 @@ let iUserRentalList = 0
 
 let clubsListSize = 3
 let courtsListSize = 3
-let courtRentalsListSize = 4
+let courtRentalsListSize = 3
 let userRentalListSize = 3
 
 function incDecClubsPage(valid){ // valid -> inc, !valid -> dec
@@ -82,7 +82,11 @@ async function pagination(uri, listSize, incDec, mainContent, fun, i, navBar, id
     const secondData = await fetch(uri + "?skip=" + secondSkip);
     const secondInfo = await secondData.json();
 
+    console.log("secondInfo",secondInfo)
+
     if(secondInfo.length){
+        console.log("dentro da condição butão next")
+
         const buttonNext = document.createElement("button");
         buttonNext.textContent = "Next";
         buttonNext.className = "btn btn-secondary mt-3";
@@ -285,14 +289,14 @@ console.log("getRentalCourt")
     const cid = id.cid
     const crid = id.crid
 
-    const rentalsInfo = await pagination(API_BASE_URL + "rental/" + cid + "/" + crid, courtRentalsListSize, incDecCourtsRentalListPage, mainContent, getRentalsCourt, iCourtRentalList);
+    const rentalsInfo = await pagination(API_BASE_URL + "rental/" + cid + "/" + crid, courtRentalsListSize, incDecCourtsRentalListPage, mainContent, getRentalsCourt, iCourtRentalList, navBar,id);
 
     console.log ("rentals",rentalsInfo)
 
-    const container = document.createElement("div")
+    const mainContainer = document.createElement("div")
     const h1 = document.createElement("h1")
     h1.textContent = "Rentals By Date"
-    container.appendChild(h1)
+    mainContainer.appendChild(h1)
 
 
     for (const rental of rentalsInfo) {
@@ -320,7 +324,7 @@ console.log("getRentalCourt")
         card.appendChild(duration)
         card.appendChild(link)
 
-        container.appendChild(card)
+        mainContainer.appendChild(card)
     }
 
     const buttonBack = document.createElement("button")
@@ -329,9 +333,9 @@ console.log("getRentalCourt")
     buttonBack.onclick = () => {
         window.location.hash = "court/" + id.crid
     }
-    container.appendChild(buttonBack)
+    mainContainer.appendChild(buttonBack)
 
-    mainContent.replaceChildren(container)
+    mainContent.appendChild(mainContainer)
 }
 
 async function getRental(mainContent, navBar, id) {
