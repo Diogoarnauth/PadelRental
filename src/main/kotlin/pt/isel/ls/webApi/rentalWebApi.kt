@@ -26,7 +26,7 @@ class RentalWebApi(private val rentalService: RentalService) {
         "rental" bind Method.POST to ::newRental,
         "rental/list/{userId}" bind GET to ::getListOfRentalsByUser,
         "rental/{cid}/{crid}" bind GET to ::getRentalsByDate,
-        "rental/{cid}/{crid/{data}" bind GET to ::getAvailableHours
+        "rental/{cid}/{crid}/{date}" bind GET to ::getAvailableHours
     )
 
     fun updateRental(req: Request): Response {
@@ -205,11 +205,6 @@ class RentalWebApi(private val rentalService: RentalService) {
                 .body(Json.encodeToString(e.toErrorMessage()))
         }
     }
-
-    fun getRentalsByCidAndCrid(req: Request): Response{
-        TODO()
-    }
-
 
     fun getAvailableHours(req: Request): Response{
 

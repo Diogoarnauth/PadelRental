@@ -386,17 +386,23 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
         dbOperation {
             val rs = executeQuery(
                 it,
-                "SELECT EXTRACT(HOUR FROM date) as hour FROM rentals WHERE crid = ? AND DATE(date) = ?",
+                """
+            SELECT EXTRACT(HOUR FROM date) as hour
+            FROM rentals
+            WHERE crid = ? AND DATE(date) = CAST(? AS DATE)
+            """.trimIndent(),
                 crid,
-                date.toString()
+                date.toString()  // formato yyyy-MM-dd
             )
+
             val bookedHours = mutableListOf<Int>()
             while (rs.next()) {
                 bookedHours.add(rs.getInt("hour"))
             }
-            val hours = (0..23).filterNot { it in bookedHours }
-            hours
+
+            (0..23).filterNot { it in bookedHours }
         }
+
 
     override fun getRentalsByDate(cid: Int, crid: Int, date: LocalDate?, skip: Int, limit: Int): List<Rental> =
         dbOperation {
