@@ -1,4 +1,4 @@
-import { div, h1, createNavBar, footer, span, h5, br, a, button } from "./DSL.js"
+import { div, h1, createNavBar, footer, span, h5, br, a, button, select, option} from "./DSL.js"
 
 const API_BASE_URL = "http://localhost:8080/"
 
@@ -79,15 +79,17 @@ function getHome(mainContent, navBar) {
 }
 
 async function pagination(uri, listSize, incDec, mainContent, fun, i, navBar, id){
+    console.log("<PAGINATION> listSize", listSize)
+    console.log("<PAGINATION> i", i)
     const skip = i * listSize;
-    const data = await fetch(uri + "?skip=" + skip);
+    const data = await fetch(uri + "?skip=" + skip + "&limit=" + listSize);
     const info = await data.json();
 
     const container = document.createElement("div");
     container.className = "container";
 
     const secondSkip = skip + listSize;
-    const secondData = await fetch(uri + "?skip=" + secondSkip);
+    const secondData = await fetch(uri + "?skip=" + secondSkip + "&limit=" + listSize);
     const secondInfo = await secondData.json();
 
     console.log("secondInfo",secondInfo)
@@ -125,6 +127,20 @@ async function getClubs(mainContent, navBar) {
     loadNavBar(navBar)
     console.log("getClubs")
 
+     const dropdownSize = select(
+         {
+             className: "form-select w-auto mb-3",
+             onchange: (e) => {
+                 clubsListSize = parseInt(e.target.value);
+                 iClubsList = 0; // <-- Reset da página atual!
+                 getClubs(mainContent, navBar);
+             }
+         },
+         option({ value: "3", selected: clubsListSize === 3 }, "3"),
+         option({ value: "5", selected: clubsListSize === 5 }, "5"),
+         option({ value: "10", selected: clubsListSize === 10 }, "10")
+     );
+
     const clubsInfo = await pagination(
         API_BASE_URL + "clubs",
         clubsListSize,
@@ -134,6 +150,8 @@ async function getClubs(mainContent, navBar) {
         iClubsList,
         navBar
     )
+
+    console.log("clubsInfo", clubsInfo)
 
     const cards = clubsInfo.map(club =>
         div({ className: "card p-3 mb-3" },
@@ -145,12 +163,12 @@ async function getClubs(mainContent, navBar) {
     const mainContainer = div(
         { className: "container" },
         h1({ className: "mt-3" }, "Clubs"),
+        dropdownSize,
         ...cards
     )
 
     mainContent.appendChild(mainContainer)
 }
-
 
 async function getClub(mainContent, navBar, id) {
     loadNavBar(navBar)
@@ -181,14 +199,27 @@ async function getClub(mainContent, navBar, id) {
     mainContent.replaceChildren(container)
 }
 
-
 async function getCourts(mainContent, navBar, id) {
-    console.log("ahhhhhhhhh navBar", navBar)
-    console.log("ahhhhhhhhh id", id)
     console.log("getCourts")
     loadNavBar(navBar)
 
     const cid = id.cid
+
+    // Dropdown para selecionar tamanho da página
+    const dropdownSize = select(
+        {
+            className: "form-select w-auto mb-3",
+            onchange: (e) => {
+                courtsListSize = parseInt(e.target.value)
+                iCourtsList = 0 // reinicia a página
+                getCourts(mainContent, navBar, id)
+            }
+        },
+        option({ value: "3", selected: courtsListSize === 3 }, "3"),
+        option({ value: "5", selected: courtsListSize === 5 }, "5"),
+        option({ value: "10", selected: courtsListSize === 10 }, "10")
+    )
+
     const courtsInfo = await pagination(
         API_BASE_URL + "courts/club/" + cid,
         courtsListSize,
@@ -217,13 +248,13 @@ async function getCourts(mainContent, navBar, id) {
     const mainContainer = div(
         { className: "container mt-3" },
         h1({}, "Courts"),
+        dropdownSize,
         ...courtCards,
         backButton
     )
 
     mainContent.appendChild(mainContainer)
 }
-
 
 async function getCourt(mainContent, navBar, id) {
     console.log("getCourt")
@@ -259,13 +290,27 @@ async function getCourt(mainContent, navBar, id) {
     mainContent.replaceChildren(container)
 }
 
-
 async function getRentalsCourt(mainContent, navBar, id) {
     console.log("getRentalCourt")
     loadNavBar(navBar)
 
     const cid = id.cid
     const crid = id.crid
+
+    // Dropdown para selecionar número de rentals por página
+    const dropdownSize = select(
+        {
+            className: "form-select w-auto mb-3",
+            onchange: (e) => {
+                courtRentalsListSize = parseInt(e.target.value)
+                iCourtRentalList = 0 // reinicia a página
+                getRentalsCourt(mainContent, navBar, id)
+            }
+        },
+        option({ value: "3", selected: courtRentalsListSize === 3 }, "3"),
+        option({ value: "5", selected: courtRentalsListSize === 5 }, "5"),
+        option({ value: "10", selected: courtRentalsListSize === 10 }, "10")
+    )
 
     const rentalsInfo = await pagination(
         API_BASE_URL + "rental/" + cid + "/" + crid,
@@ -300,7 +345,7 @@ async function getRentalsCourt(mainContent, navBar, id) {
         {
             className: "btn btn-secondary mt-3",
             onclick: () => {
-                window.location.hash = "court/" + id.crid
+                window.location.hash = "court/" + crid
             }
         },
         "Voltar ao court"
@@ -309,6 +354,7 @@ async function getRentalsCourt(mainContent, navBar, id) {
     const mainContainer = div(
         { className: "container mt-3" },
         h1({}, "Rentals By Date"),
+        dropdownSize,
         ...rentalCards,
         backButton
     )
@@ -404,6 +450,21 @@ async function getListOfRentalsByUser(mainContent, navBar, id) {
 
     const uid = id.userId
 
+    // Dropdown para alterar o número de rentals por página
+    const dropdownSize = select(
+        {
+            className: "form-select w-auto mb-3",
+            onchange: (e) => {
+                userRentalListSize = parseInt(e.target.value)
+                iUserRentalList = 0
+                getListOfRentalsByUser(mainContent, navBar, id)
+            }
+        },
+        option({ value: "3", selected: userRentalListSize === 3 }, "3"),
+        option({ value: "5", selected: userRentalListSize === 5 }, "5"),
+        option({ value: "10", selected: userRentalListSize === 10 }, "10")
+    )
+
     const rentalsInfo = await pagination(
         API_BASE_URL + "rental/list/" + uid,
         userRentalListSize,
@@ -444,7 +505,7 @@ async function getListOfRentalsByUser(mainContent, navBar, id) {
         {
             className: "btn btn-secondary mt-3",
             onclick: () => {
-                window.location.hash = "user/" + id.userId
+                window.location.hash = "user/" + uid
             }
         },
         "Voltar ao User Details"
@@ -453,6 +514,7 @@ async function getListOfRentalsByUser(mainContent, navBar, id) {
     const mainContainer = div(
         { className: "container mt-3" },
         h1({}, "Rentals By User"),
+        dropdownSize,
         ...rentalCards,
         backButton
     )
