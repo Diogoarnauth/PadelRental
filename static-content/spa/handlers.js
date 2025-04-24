@@ -1,4 +1,4 @@
-import { div, h1, createNavBar, footer, span, h5, br } from "./DSL.js"
+import { div, h1, createNavBar, footer, span, h5, br, a, button } from "./DSL.js"
 
 const API_BASE_URL = "http://localhost:8080/"
 
@@ -12,7 +12,6 @@ let courtsListSize = 3
 let courtRentalsListSize = 3
 let userRentalListSize = 3
 
-
 function loadNavBar (navBar){
     let refs = [
         { href: '#home', text: 'Home', className: 'myNavLinkClass' },
@@ -20,24 +19,6 @@ function loadNavBar (navBar){
     ]
     createNavBar(refs, navBar)
 
-}
-
-function loadFooter (){
-    const footerElement = footer(
-        { className: "footer mt-auto py-3 fixed-bottom", style: "background-color: white" },
-        div(
-            { className: "container d-flex justify-content-center" },
-            span({ className: "myFooterClass" }, "© 2025 Diogo Leitão - Carolina  Coelho - Renata Castanheira. All rights reserved.")
-        )
-    )
-
-    const divElement1 = div(
-        { className: "centered fs-4" },
-        br(),
-        footerElement
-    )
-
-    mainContent.replaceChildren(divElement1)
 }
 
 
@@ -77,7 +58,7 @@ function getHome(mainContent, navBar) {
     console.log("getHome")
 
     loadNavBar(navBar)
-    /*
+
     const footerElement = footer(
         { className: "footer mt-auto py-3 fixed-bottom", style: "background-color: white" },
         div(
@@ -85,8 +66,6 @@ function getHome(mainContent, navBar) {
             span({ className: "myFooterClass" }, "© 2025 Diogo Leitão - Carolina  Coelho - Renata Castanheira. All rights reserved.")
         )
     )
-
-     */
     let text
     text = "Welcome to the Padel App! Please login to access the full functionality of the app."
     const divElement = div(
@@ -94,11 +73,9 @@ function getHome(mainContent, navBar) {
         h1({ style: "color: black;" }, "Home"),
         br(),
         h5({ style: "color: black;text-align: center;" }, text),
-        //footerElement
+        footerElement
     )
-
-    loadFooter()
-    mainContent.appendChild(divElement)
+    mainContent.replaceChildren(divElement)
 }
 
 async function pagination(uri, listSize, incDec, mainContent, fun, i, navBar, id){
@@ -145,186 +122,143 @@ async function pagination(uri, listSize, incDec, mainContent, fun, i, navBar, id
 }
 
 async function getClubs(mainContent, navBar) {
-
     loadNavBar(navBar)
+    console.log("getClubs")
 
+    const clubsInfo = await pagination(
+        API_BASE_URL + "clubs",
+        clubsListSize,
+        incDecClubsPage,
+        mainContent,
+        getClubs,
+        iClubsList,
+        navBar
+    )
 
-    console.log("getClubs");
+    const cards = clubsInfo.map(club =>
+        div({ className: "card p-3 mb-3" },
+            h1({ className: "h5" }, club.name),
+            a({ href: "#club/" + club.cid }, "Ver detalhes")
+        )
+    )
 
-    const clubsInfo = await pagination(API_BASE_URL + "clubs", clubsListSize, incDecClubsPage, mainContent, getClubs, iClubsList, navBar);
-    // Atualiza o valor de iClubsList após a execução da paginação
+    const mainContainer = div(
+        { className: "container" },
+        h1({ className: "mt-3" }, "Clubs"),
+        ...cards
+    )
 
-
-    const mainContainer = document.createElement("div");
-    mainContainer.className = "container";
-
-    const h1 = document.createElement("h1");
-    h1.textContent = "Clubs";
-    mainContainer.appendChild(h1);
-
-    clubsInfo.forEach(club => {
-        const card = document.createElement("div");
-        card.className = "card";
-
-        const name = document.createElement("h3");
-        name.textContent = club.name;
-
-        const link = document.createElement("a");
-        link.href = "#club/" + club.cid;
-        link.textContent = "Ver detalhes";
-
-        card.appendChild(name);
-        card.appendChild(link);
-
-        mainContainer.appendChild(card);
-    });
-
-    loadFooter()
-    mainContent.appendChild(mainContainer);
+    mainContent.appendChild(mainContainer)
 }
+
 
 async function getClub(mainContent, navBar, id) {
     loadNavBar(navBar)
-
     console.log("getClub")
+
     const cid = id.cid
-    const club = await fetch(API_BASE_URL + "club/" + cid)
-    const clubInfo = await club.json()
+    const clubRes = await fetch(API_BASE_URL + "club/" + cid)
+    const clubInfo = await clubRes.json()
 
-    const container = document.createElement("div")
-    const h1 = document.createElement("h1")
-    h1.textContent = "Detalhes do Clube"
-    container.appendChild(h1)
-
-    const ul = document.createElement("ul")
-
-    const liName = document.createElement("li")
-    liName.textContent = "Nome: " + clubInfo.name
-    ul.appendChild(liName)
-
-    const user = await fetch(API_BASE_URL + "user/" + clubInfo.owner)
-    const userInfo = await user.json()
+    const userRes = await fetch(API_BASE_URL + "user/" + clubInfo.owner)
+    const userInfo = await userRes.json()
     console.log("userInfo", userInfo)
 
-    const liOwner = document.createElement("li")
-    liOwner.textContent = "Owner: " + userInfo.name
-    ul.appendChild(liOwner)
+    const container = div(
+        { className: "container mt-3" },
+        h1({}, "Detalhes do Clube"),
+        div({},
+            div({}, "Nome: " + clubInfo.name),
+            div({}, "Owner: " + userInfo.name),
+            a({ href: "#court/club/" + cid }, "Ver lista courts")
+        ),
+        button(
+            { className: "btn btn-secondary mt-3", onclick: () => window.location.hash = "user/" + userInfo.uid },
+            "Ver owner Details"
+        )
+    )
 
-    const linkCourt = document.createElement("a")
-    linkCourt.href = "#court/club/" + cid
-    linkCourt.textContent = "Ver lista courts"
-    ul.appendChild(linkCourt)
-
-    console.log("")
-    const buttonBack = document.createElement("button")
-    buttonBack.textContent = "Ver owner Details"
-    buttonBack.className = "btn btn-secondary mt-3"
-    buttonBack.onclick = () => {
-        window.location.hash = "user/" + userInfo.uid
-    }
-    console.log("á espera do botao")
-    container.appendChild(buttonBack)
-
-    container.appendChild(ul)
-    loadFooter()
-    mainContent.appendChild(container)
+    mainContent.replaceChildren(container)
 }
+
 
 async function getCourts(mainContent, navBar, id) {
     console.log("ahhhhhhhhh navBar", navBar)
     console.log("ahhhhhhhhh id", id)
     console.log("getCourts")
     loadNavBar(navBar)
-    const cid = id.cid
 
-    const courtsInfo = await pagination(API_BASE_URL + "courts/club/" + cid, courtsListSize, incDecCourtsPage, mainContent, getCourts, iCourtsList, navBar, id)
+    const cid = id.cid
+    const courtsInfo = await pagination(
+        API_BASE_URL + "courts/club/" + cid,
+        courtsListSize,
+        incDecCourtsPage,
+        mainContent,
+        getCourts,
+        iCourtsList,
+        navBar,
+        id
+    )
 
     console.log("courts", courtsInfo)
 
-    const mainContainer = document.createElement("div")
-    mainContainer.className = "container"
+    const courtCards = courtsInfo.map(court =>
+        div({ className: "card p-3 mb-3" },
+            div({}, court.name),
+            a({ href: "#court/" + court.crid }, "Ver detalhes")
+        )
+    )
 
+    const backButton = button(
+        { className: "btn btn-secondary mt-3", onclick: () => window.location.hash = "club/" + cid },
+        "Voltar ao clube"
+    )
 
-    const h1 = document.createElement("h1")
-    h1.textContent = "Courts"
-    mainContainer.appendChild(h1)
+    const mainContainer = div(
+        { className: "container mt-3" },
+        h1({}, "Courts"),
+        ...courtCards,
+        backButton
+    )
 
-    courtsInfo.forEach(court => {
-        const card = document.createElement("div")
-        card.className = "card"
-
-        const name = document.createElement("h3")
-        name.textContent = court.name
-
-        const link = document.createElement("a")
-        link.href = "#court/" + court.crid
-        link.textContent = "Ver detalhes"
-
-        card.appendChild(name)
-        card.appendChild(link)
-        mainContainer.appendChild(card)
-    })
-
-    const buttonBack = document.createElement("button")
-    buttonBack.textContent = "Voltar ao clube"
-    buttonBack.className = "btn btn-secondary mt-3"
-    buttonBack.onclick = () => {
-        window.location.hash = "club/" + id.cid
-    }
-
-    loadFooter()
-    mainContainer.appendChild(buttonBack)
     mainContent.appendChild(mainContainer)
 }
 
 
 async function getCourt(mainContent, navBar, id) {
     console.log("getCourt")
-
-    console.log("Entrou no getCourt")
     loadNavBar(navBar)
+
     const crid = id.crid
 
-    const court = await fetch(API_BASE_URL + "courts/" + crid)
-    const courtInfo = await court.json()
+    const courtRes = await fetch(API_BASE_URL + "courts/" + crid)
+    const courtInfo = await courtRes.json()
 
-    const container = document.createElement("div")
-    const h1 = document.createElement("h1")
-    h1.textContent = "Detalhes do Court"
-    container.appendChild(h1)
+    const clubRes = await fetch(API_BASE_URL + "club/" + courtInfo.cid)
+    const clubInfo = await clubRes.json()
 
-    const ul = document.createElement("ul")
+    const courtDetails = div(
+        {},
+        div({}, "Nome: " + courtInfo.name),
+        div({}, "CLUB: " + clubInfo.name),
+        a({ href: "#rental/" + courtInfo.cid + "/" + id.crid }, "Ver rentals")
+    )
 
-    const liName = document.createElement("li")
-    liName.textContent = "Nome: " + courtInfo.name
-    ul.appendChild(liName)
+    const backButton = button(
+        { className: "btn btn-secondary mt-3", onclick: () => window.location.hash = "club/" + courtInfo.cid },
+        "Voltar ao clube"
+    )
 
-    const club = await fetch(API_BASE_URL + "club/" + courtInfo.cid)
-    const clubInfo = await club.json()
+    const container = div(
+        { className: "container mt-3" },
+        h1({}, "Detalhes do Court"),
+        courtDetails,
+        backButton
+    )
 
-    const liCid = document.createElement("li")
-    liCid.textContent = "CLUB: " + clubInfo.name
-    ul.appendChild(liCid)
-
-    const linkCourt = document.createElement("a")
-    linkCourt.href = "#rental/" + courtInfo.cid + "/" + id.crid
-    linkCourt.textContent = "Ver rentals"
-    ul.appendChild(linkCourt)
-
-
-    const buttonBack = document.createElement("button")
-    buttonBack.textContent = "Voltar ao clube"
-    buttonBack.className = "btn btn-secondary mt-3"
-    buttonBack.onclick = () => {
-        window.location.hash = "club/" + courtInfo.cid
-    }
-
-    container.appendChild(ul)
-    container.appendChild(buttonBack)
-
-    loadFooter()
-    mainContent.appendChild(container)
+    mainContent.replaceChildren(container)
 }
+
 
 async function getRentalsCourt(mainContent, navBar, id) {
     console.log("getRentalCourt")
@@ -378,7 +312,6 @@ async function getRentalsCourt(mainContent, navBar, id) {
     }
     mainContainer.appendChild(buttonBack)
 
-    loadFooter()
     mainContent.appendChild(mainContainer)
 }
 
@@ -445,8 +378,8 @@ async function getRental(mainContent, navBar, id) {
 
     container.appendChild(ul)
 
-    loadFooter()
-    mainContent.appendChild(container)
+
+    mainContent.replaceChildren(container)
 }
 
 async function getUser(mainContent, navBar, id) {
@@ -479,9 +412,9 @@ async function getUser(mainContent, navBar, id) {
     ul.appendChild(linkCourt)
 
 
-    loadFooter()
+
     container.appendChild(ul)
-    mainContent.appendChild(container)
+    mainContent.replaceChildren(container)
 }
 
 async function getListOfRentalsByUser(mainContent, navBar, id) {
@@ -553,7 +486,6 @@ async function getListOfRentalsByUser(mainContent, navBar, id) {
         window.location.hash = "user/" + id.userId
     }
 
-    loadFooter()//
     mainContainer.appendChild(buttonBack)
     mainContent.appendChild(mainContainer)
 }
