@@ -263,54 +263,55 @@ async function getCourt(mainContent, navBar, id) {
 async function getRentalsCourt(mainContent, navBar, id) {
     console.log("getRentalCourt")
     loadNavBar(navBar)
+
     const cid = id.cid
     const crid = id.crid
 
-    const rentalsInfo = await pagination(API_BASE_URL + "rental/" + cid + "/" + crid, courtRentalsListSize, incDecCourtsRentalListPage, mainContent, getRentalsCourt, iCourtRentalList, navBar,id);
+    const rentalsInfo = await pagination(
+        API_BASE_URL + "rental/" + cid + "/" + crid,
+        courtRentalsListSize,
+        incDecCourtsRentalListPage,
+        mainContent,
+        getRentalsCourt,
+        iCourtRentalList,
+        navBar,
+        id
+    )
 
-    console.log ("rentals",rentalsInfo)
+    console.log("rentals", rentalsInfo)
 
-    const mainContainer = document.createElement("div")
-    const h1 = document.createElement("h1")
-    h1.textContent = "Rentals By Date"
-    mainContainer.appendChild(h1)
-
-
+    const rentalCards = []
     for (const rental of rentalsInfo) {
         const userRes = await fetch(API_BASE_URL + "user/" + rental.user)
         const userInfo = await userRes.json()
 
-        const card = document.createElement("div")
-        card.className = "card"
+        const card = div(
+            { className: "card p-3 mb-3" },
+            div({}, "USER: " + userInfo.name),
+            div({}, "DATE: " + rental.date),
+            div({}, "DURATION: " + rental.duration),
+            a({ href: "#rental/" + rental.id }, "Ver rental")
+        )
 
-        const user = document.createElement("p")
-        user.textContent = "USER: " + userInfo.name
-
-        const date = document.createElement("p")
-        date.textContent = "DATE: " + rental.date
-
-        const duration = document.createElement("p")
-        duration.textContent = "DURATION: " + rental.duration
-
-        const link = document.createElement("a")
-        link.href = "#rental/" + rental.id
-        link.textContent = "Ver rental"
-
-        card.appendChild(user)
-        card.appendChild(date)
-        card.appendChild(duration)
-        card.appendChild(link)
-
-        mainContainer.appendChild(card)
+        rentalCards.push(card)
     }
 
-    const buttonBack = document.createElement("button")
-    buttonBack.textContent = "Voltar ao court"
-    buttonBack.className = "btn btn-secondary mt-3"
-    buttonBack.onclick = () => {
-        window.location.hash = "court/" + id.crid
-    }
-    mainContainer.appendChild(buttonBack)
+    const backButton = button(
+        {
+            className: "btn btn-secondary mt-3",
+            onclick: () => {
+                window.location.hash = "court/" + id.crid
+            }
+        },
+        "Voltar ao court"
+    )
+
+    const mainContainer = div(
+        { className: "container mt-3" },
+        h1({}, "Rentals By Date"),
+        ...rentalCards,
+        backButton
+    )
 
     mainContent.appendChild(mainContainer)
 }
@@ -320,64 +321,54 @@ async function getRental(mainContent, navBar, id) {
     loadNavBar(navBar)
 
     const rid = id.rid
-
     const rentalRes = await fetch(API_BASE_URL + "rental/" + rid)
     const rentalInfo = await rentalRes.json()
-
-    const container = document.createElement("div")
-    const h1 = document.createElement("h1")
-    h1.textContent = "Detalhes do Rental"
-    container.appendChild(h1)
-
-    const ul = document.createElement("ul")
 
     const userRes = await fetch(API_BASE_URL + "user/" + rentalInfo.user)
     const userInfo = await userRes.json()
 
-    const user = document.createElement("p")
-    user.textContent = "USER: " + userInfo.name
-    ul.appendChild(user)
-
     const clubRes = await fetch(API_BASE_URL + "club/" + rentalInfo.cid)
     const clubInfo = await clubRes.json()
-
-    const cid = document.createElement("p")
-    cid.textContent = "CLUB: " + clubInfo.name
-    ul.appendChild(cid)
 
     const courtRes = await fetch(API_BASE_URL + "courts/" + rentalInfo.crid)
     const courtInfo = await courtRes.json()
 
-    const crid = document.createElement("p")
-    crid.textContent = "COURT: " + courtInfo.name
-    ul.appendChild(crid)
+    const rentalDetails = div(
+        {},
+        div({}, "USER: " + userInfo.name),
+        div({}, "CLUB: " + clubInfo.name),
+        div({}, "COURT: " + courtInfo.name),
+        div({}, "DATE: " + rentalInfo.date),
+        div({}, "DURATION: " + rentalInfo.duration)
+    )
 
-    const date = document.createElement("p")
-    date.textContent = "DATE: " + rentalInfo.date
-    ul.appendChild(date)
+    const backCourtButton = button(
+        {
+            className: "btn btn-secondary mt-3",
+            onclick: () => {
+                window.location.hash = "court/" + rentalInfo.crid
+            }
+        },
+        "Voltar ao court"
+    )
 
-    const duration = document.createElement("p")
-    duration.textContent = "DURATION: " + rentalInfo.duration
-    ul.appendChild(duration)
+    const backUserButton = button(
+        {
+            className: "btn btn-secondary mt-3",
+            onclick: () => {
+                window.location.hash = "user/" + rentalInfo.user
+            }
+        },
+        "Ver User details"
+    )
 
-    const buttonBackCourt = document.createElement("button")
-    buttonBackCourt.textContent = "Voltar ao court"
-    buttonBackCourt.className = "btn btn-secondary mt-3"
-    buttonBackCourt.onclick = () => {
-        window.location.hash = "court/" + rentalInfo.crid
-    }
-    container.appendChild(buttonBackCourt)
-
-    const buttonBackUser = document.createElement("button")
-    buttonBackUser.textContent = "Ver User details"
-    buttonBackUser.className = "btn btn-secondary mt-3"
-    buttonBackUser.onclick = () => {
-        window.location.hash = "user/" + rentalInfo.user
-    }
-    container.appendChild(buttonBackUser)
-
-    container.appendChild(ul)
-
+    const container = div(
+        { className: "container mt-3" },
+        h1({}, "Detalhes do Rental"),
+        rentalDetails,
+        backCourtButton,
+        backUserButton
+    )
 
     mainContent.replaceChildren(container)
 }
@@ -387,33 +378,22 @@ async function getUser(mainContent, navBar, id) {
     loadNavBar(navBar)
 
     const uid = id.id
-
     const userRes = await fetch(API_BASE_URL + "user/" + uid)
     const userInfo = await userRes.json()
 
-    const container = document.createElement("div")
-    const h1 = document.createElement("h1")
-    h1.textContent = "Detalhes do User"
-    container.appendChild(h1)
+    const userDetails = div(
+        {},
+        div({}, "Name: " + userInfo.name),
+        div({}, "Email: " + userInfo.email),
+        a({ href: "#rental/list/" + uid }, "Ver rentals deste User")
+    )
 
-    const ul = document.createElement("ul")
+    const container = div(
+        { className: "container mt-3" },
+        h1({}, "Detalhes do User"),
+        userDetails
+    )
 
-    const name = document.createElement("p")
-    name.textContent = "Name: " + userInfo.name
-    ul.appendChild(name)
-
-    const email = document.createElement("p")
-    email.textContent = "Email: " + userInfo.email
-    ul.appendChild(email)
-
-    const linkCourt = document.createElement("a")
-    linkCourt.href = "#rental/list/" + id.id
-    linkCourt.textContent = "Ver rentals deste User"
-    ul.appendChild(linkCourt)
-
-
-
-    container.appendChild(ul)
     mainContent.replaceChildren(container)
 }
 
@@ -424,69 +404,59 @@ async function getListOfRentalsByUser(mainContent, navBar, id) {
 
     const uid = id.userId
 
-    const rentalsInfo = await pagination(API_BASE_URL + "rental/list/" + uid, userRentalListSize, incDecUserRentalListPage, mainContent, getListOfRentalsByUser, iUserRentalList, navBar, id);
+    const rentalsInfo = await pagination(
+        API_BASE_URL + "rental/list/" + uid,
+        userRentalListSize,
+        incDecUserRentalListPage,
+        mainContent,
+        getListOfRentalsByUser,
+        iUserRentalList,
+        navBar,
+        id
+    )
 
-    const mainContainer = document.createElement("div")
-
-    const h1 = document.createElement("h1")
-    h1.textContent = "Rentals By User"
-    mainContainer.appendChild(h1)
-
+    const rentalCards = []
 
     for (const rental of rentalsInfo) {
-        const card = document.createElement("div")
-        card.className = "card"
-
         const userRes = await fetch(API_BASE_URL + "user/" + rental.user)
         const userInfo = await userRes.json()
-
-        const user = document.createElement("p")
-        user.textContent = "USER: " + userInfo.name
 
         const clubRes = await fetch(API_BASE_URL + "club/" + rental.cid)
         const club = await clubRes.json()
 
-        const cid = document.createElement("p")
-        cid.textContent = "CLUB: " + club.name
-
         const courtRes = await fetch(API_BASE_URL + "courts/" + rental.crid)
         const court = await courtRes.json()
 
-        const crid = document.createElement("p")
-        crid.textContent = "COURT: " + court.name
+        const card = div(
+            { className: "card p-3 mb-3" },
+            div({}, "USER: " + userInfo.name),
+            div({}, "CLUB: " + club.name),
+            div({}, "COURT: " + court.name),
+            div({}, "DATE: " + rental.date),
+            div({}, "DURATION: " + rental.duration),
+            a({ href: "#rental/" + rental.id }, "Ver rental")
+        )
 
-        const date = document.createElement("p")
-        date.textContent = "DATE: " + rental.date
-
-        const duration = document.createElement("p")
-        duration.textContent = "DURATION: " + rental.duration
-
-        const link = document.createElement("a")
-        link.href = "#rental/" + rental.id
-        link.textContent = "Ver rental"
-
-        card.appendChild(user)
-        card.appendChild(cid)
-        card.appendChild(crid)
-        card.appendChild(date)
-        card.appendChild(duration)
-        card.appendChild(link)
-
-        mainContainer.appendChild(card)
+        rentalCards.push(card)
     }
 
+    const backButton = button(
+        {
+            className: "btn btn-secondary mt-3",
+            onclick: () => {
+                window.location.hash = "user/" + id.userId
+            }
+        },
+        "Voltar ao User Details"
+    )
 
+    const mainContainer = div(
+        { className: "container mt-3" },
+        h1({}, "Rentals By User"),
+        ...rentalCards,
+        backButton
+    )
 
-    console.log("user:" + id.user)
-
-    const buttonBack = document.createElement("button")
-    buttonBack.textContent = "Voltar ao User Details"
-    buttonBack.className = "btn btn-secondary mt-3"
-    buttonBack.onclick = () => {
-        window.location.hash = "user/" + id.userId
-    }
-
-    mainContainer.appendChild(buttonBack)
     mainContent.appendChild(mainContainer)
 }
 
