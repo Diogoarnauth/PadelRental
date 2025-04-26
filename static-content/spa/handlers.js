@@ -42,39 +42,7 @@ function loadNavBar (navBar){
     createNavBar(refs, navBar)
 
 }
-/*
 
-function incDecClubsPage(valid){ // valid -> inc, !valid -> dec
-    if(valid){
-        iClubsList = iClubsList + 1
-    }
-    else{
-        iClubsList = iClubsList - 1
-    }
-}
-function incDecCourtsPage(valid){ // valid -> inc, !valid -> dec
-    if(valid){
-        iCourtsList = iCourtsList + 1
-    }
-    else{
-        iCourtsList = iCourtsList - 1
-    }
-}
-function incDecCourtsRentalListPage(valid){
-    if (valid){
-        iCourtRentalList = iCourtRentalList + 1
-    } else{
-        iCourtRentalList = iCourtRentalList - 1
-    }
-}
-function incDecUserRentalListPage(valid){
-    if (valid){
-        iUserRentalList = iUserRentalList + 1
-    } else{
-        iUserRentalList = iUserRentalList - 1
-    }
-}
-*/
 
 function getHome(mainContent, navBar) {
     console.log("getHome")
