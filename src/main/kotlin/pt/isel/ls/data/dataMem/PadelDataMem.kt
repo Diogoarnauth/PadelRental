@@ -150,11 +150,11 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
          return null
     }
 
-    override fun updateRental(rental: Rental) {
+    override fun updateRental(rental: Rental, idx: Int) {
 
-        rentals[rental.id].date = rental.date
+        rentals[idx].date = rental.date
 
-        rentals[rental.id].duration = rental.duration
+        rentals[idx].duration = rental.duration
 
         println("rentals[indice] ${rentals[rental.id]}")
 
@@ -166,35 +166,6 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
     }
 
     override fun newRental(rental: Rental){
-
-       /* val finalDate = LocalDateTime(date.year, date.monthNumber, date.dayOfMonth, date.hour + duration, date.minute)
-        // apenas verifica se já existe alguma rental para um dado campo de um certo clube áquela hora, sem interessar o user e a duration
-        if (rentals.find {
-                (it.cid == cid && it.crid == crid &&
-                        it.date <= date && date <= LocalDateTime(
-                    it.date.year,
-                    it.date.monthNumber,
-                    it.date.dayOfMonth,
-                    it.date.hour + it.duration,
-                    it.date.minute
-                ))
-                        ||
-                        (it.cid == cid && it.crid == crid &&
-                                it.date >= date && it.date <= finalDate)
-                        ||
-                        (it.cid == cid && it.crid == crid &&
-                                it.date >= date && finalDate >= LocalDateTime(
-                            it.date.year,
-                            it.date.monthNumber,
-                            it.date.dayOfMonth,
-                            it.date.hour + it.duration,
-                            it.date.minute
-                        ))
-
-            } != null) throw AlreadyExistsException("Court Already reserved")
-
-
-        val rental = Rental(rentals.last().id + 1, user, cid, crid, date, duration)*/
         rentals.add(rental)
     }
 

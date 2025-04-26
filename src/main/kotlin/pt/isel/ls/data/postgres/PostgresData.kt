@@ -270,7 +270,7 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
             }
         }
 
-    override fun updateRental(rental: Rental) {
+    override fun updateRental(rental: Rental, idx:Int) {
         dbOperation {
             val query = """
             UPDATE rentals 

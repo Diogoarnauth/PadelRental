@@ -87,7 +87,7 @@ class RentalService(private val rentalData: IRentalData,
 
             val rentalUpdated = Rental(rental.id, rental.user, rental.cid, rental.crid, dateUpdate, durationUpdate)
 
-            rentalData.updateRental(rentalUpdated)
+            rentalData.updateRental(rentalUpdated, indice)
 
             return rentalUpdated
 
@@ -141,11 +141,12 @@ class RentalService(private val rentalData: IRentalData,
 
         println("allRentalsallRentalsallRentals $allRentals")
 
+        val newid = allRentals.last().id + 1
 
-        val rental = Rental(allRentals.last().id + 1, user.uid, cid, crid, date, duration)
+        val rental = Rental(newid, user.uid, cid, crid, date, duration)
 
             rentalData.newRental(rental)
-            return allRentals.last().id + 1
+            return newid
 
     }
 
