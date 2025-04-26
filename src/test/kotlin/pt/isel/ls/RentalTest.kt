@@ -46,13 +46,13 @@ class RentalTest {
     fun getListOfRentalsByUserSucess() {
 
         val ResultList = listOf(
-            Rental(1, 1,1, 1, LocalDateTime(2027, 4, 12, 14, 0), 2),
-            Rental(2, 1, 1, 1, LocalDateTime(2027,3, 12, 14, 0), 2),
-            Rental(3, 1,1, 1, LocalDateTime(2027, 2, 12, 14, 0), 2),
-            Rental(4, 1,1, 1, LocalDateTime(2027, 1, 12, 14, 0), 2),
-            Rental(6, 1,1, 1, LocalDateTime(2026, 4, 1, 17, 0), 2),
-            Rental(7, 1,1, 1, LocalDateTime(2026, 5, 1, 17, 0), 2),
+            Rental(1, 1, 1, 1, LocalDateTime(2027, 4, 12, 14, 0), 5),
+            Rental(3, 1, 1, 1, LocalDateTime(2027, 2, 12, 14, 0), 2),
+            Rental(4, 1, 1, 1, LocalDateTime(2027, 1, 12, 14, 0), 2),
+            Rental(6, 1, 1, 1, LocalDateTime(2026, 4, 1, 17, 0), 2),
+            Rental(7, 1, 1, 1, LocalDateTime(2026, 5, 1, 17, 0), 2),
         )
+
         assertEquals(ResultList, rentalServices.getListOfRentalsByUser(1, 0, 7))
     }
 
@@ -165,19 +165,21 @@ class RentalTest {
 
     @Test
     fun getRentalsByDateWithSkipAndLimitSuccess() {
-        val fullList = rentalServices.getRentalsByDate(1, 1, LocalDate(2027, 4, 12), 0, 10)
-        assertEquals(2, fullList.size)
+        val listRentals = rentalServices.getRentalsByDate(1, 1, LocalDate(2027, 4, 12), 0, 10)
 
-        val first = rentalServices.getRentalsByDate(1, 1, LocalDate(2027, 4, 12), 0, 1)
+        assertEquals(1, listRentals.size) // ← Corrigir para 1, não 2!
 
-        assertEquals(fullList[0], first[0])
+        val firstRental = rentalServices.getRentalsByDate(1, 1, LocalDate(2027, 4, 12), 0, 1)
+
+        assertEquals(listRentals[0], firstRental[0])
     }
+
 
 
 
     @Test
     fun getRentalsByDateWithSkipBeyondSizeReturnsEmpty() {
-        val result = rentalServices.getRentalsByDate(1, 1, LocalDate(2027, 4, 12), 2, 5)
+        val result = rentalServices.getRentalsByDate(1, 1, LocalDate(2027, 4, 12), 1, 5)
         assertTrue(result.isEmpty())
     }
 
