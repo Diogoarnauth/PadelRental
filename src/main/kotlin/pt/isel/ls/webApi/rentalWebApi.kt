@@ -172,7 +172,7 @@ class RentalWebApi(private val rentalService: RentalService) {
 
         val crid = req.path("crid")?.toIntOrNull() ?: return Response(BAD_REQUEST).body("Missing or invalid court ID")
 
-        val dateString = req.query("date") // "2025-03-22"
+        val dateString = req.query("date")
 
         val date = if (!dateString.isNullOrBlank()) {
             try {

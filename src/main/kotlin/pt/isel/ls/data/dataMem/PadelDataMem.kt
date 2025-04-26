@@ -245,7 +245,7 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
             if (skip < 0 || skip !in 0 until rentalByCrid.size) throw InvalidParameterException("Skip not valid")
             if (limit <= 0) throw InvalidParameterException("Limit not valid")
         }else {
-            if (skip < 0 || skip !in 0 until rentalByDate.size) throw InvalidParameterException("Skip not valid")
+            if (skip < 0 || skip !in 0 .. rentalByDate.size) throw InvalidParameterException("Skip not valid")
             if (limit <= 0) throw InvalidParameterException("Limit not valid")
         }
 
