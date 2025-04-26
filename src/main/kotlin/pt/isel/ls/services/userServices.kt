@@ -14,8 +14,10 @@ class UserService(private val userData: IUserData){
     }
 
     fun newUser(name: String, email: String): List<String> {//nova implementação
-
         println("services")
+        if (name.isBlank() || email.isBlank()) {
+            throw MissingParameterException("Missing or invalid user name or email")
+        }
         val users = userData.getAllUsers()
         val searchEmail = users.filter { it.email == email }
 

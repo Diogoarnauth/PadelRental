@@ -21,26 +21,25 @@ class ClubService(private val clubData: IClubData, private val usersData: IUserD
         return clubs
     }
 
-    fun newClub (name:String, token : String?):Int{ //verificar se o token pertence ao owner
+    fun newClub (name:String, token : String?):Int{
         println("entrou no newClub")
 
         val owner = usersData.validateToken(token) ?: throw TokenNotValidException("Token Not Valid")
 
-        println("owner $owner")
-
-        usersData.getUser(owner.uid) ?: throw  InvalidParameterException("Invalid user") // repetido???
+        usersData.getUser(owner.uid) ?: throw  InvalidParameterException("Invalid user")
 
         val allClubs = clubData.auxiliaryGetAllClubs()
 
-        val club = Club(allClubs.last().cid + 1, name, owner.uid)
+        val newCid = allClubs.last().cid + 1
+
+        val club = Club(newCid, name, owner.uid)
 
         val searchClubs = allClubs.filter { it.name == club.name }
-
         if (searchClubs.isNotEmpty()) throw AlreadyExistsException("Club already exists")
 
         clubData.newClub(club)
 
-        return allClubs.last().cid + 1
+        return newCid
     }
 }
 

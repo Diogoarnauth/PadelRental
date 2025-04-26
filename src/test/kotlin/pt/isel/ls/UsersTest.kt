@@ -50,7 +50,7 @@ class UserTest {
         val exception = assertFailsWith<AlreadyExistsException> {
             userService.newUser("Roberta", "carolcoelho@gmail.com")
         }
-        assertEquals("User already exists", exception.message)
+        assertEquals("User already exists.", exception.message)
     }
 
     @Test
@@ -66,6 +66,6 @@ class UserTest {
         val exception = assertFailsWith<MissingParameterException> {
             userService.newUser("", "")
         }
-        assertEquals("Missing or invalid club ID", exception.message)
+        assertEquals("Missing or invalid user name or email", exception.message)
     }
 }

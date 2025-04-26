@@ -68,7 +68,7 @@ class CourtsTest {
     @Test
     fun newCourtSuccess() {
         val crid = courtsService.newCourt("A36", 1, "51454620-c5f7-4a03-9661-b8c3a3af5afc")
-        assertEquals(7, crid)
+        assertEquals(8, crid)
     }
 
     @Test

@@ -30,10 +30,12 @@ class CourtsService(private val courtsData: ICourtsData, private val clubData: I
 
         if (searchForEqualCrid.isNotEmpty()) throw AlreadyExistsException("Court already exists")
 
-        val court = Court(name, cid, allCourts.last().cid+1 )
+        val newCrid = allCourts.last().crid +1
+
+        val court = Court(name, cid, newCrid )
 
         courtsData.newCourt(court)
-        return allCourts.last().cid+1
+        return newCrid
 
     }
 
