@@ -1,7 +1,26 @@
 import { div, h1, createNavBar, footer, span, h5, br, a, button, select, option, input} from "./DSL.js"
+import {
+    API_BASE_URL,
+    iClubsList,
+    iCourtsList,
+    iCourtRentalList,
+    iUserRentalList,
+    clubsListSize,
+    courtsListSize,
+    courtRentalsListSize,
+    userRentalListSize,
+    selectedDate,
+    oldDate,
+    incDecClubsPage,
+    incDecCourtsPage,
+    incDecCourtsRentalListPage,
+    incDecUserRentalListPage
+} from "./utils.js"
+
 
 const API_BASE_URL = "http://localhost:8080/"
 
+/*
 let iClubsList = 0
 let iCourtsList = 0
 let iCourtRentalList = 0
@@ -14,7 +33,7 @@ let userRentalListSize = 3
 
 let selectedDate
 let oldDate = 1
-
+*/
 function loadNavBar (navBar){
     let refs = [
         { href: '#home', text: 'Home', className: 'myNavLinkClass' },
@@ -23,7 +42,7 @@ function loadNavBar (navBar){
     createNavBar(refs, navBar)
 
 }
-
+/*
 
 function incDecClubsPage(valid){ // valid -> inc, !valid -> dec
     if(valid){
@@ -55,7 +74,7 @@ function incDecUserRentalListPage(valid){
         iUserRentalList = iUserRentalList - 1
     }
 }
-
+*/
 
 function getHome(mainContent, navBar) {
     console.log("getHome")
