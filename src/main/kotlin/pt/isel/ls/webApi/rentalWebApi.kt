@@ -121,10 +121,13 @@ class RentalWebApi(private val rentalService: RentalService) {
         println("newRental")
         val token = req.header("Authorization")?.removePrefix("Bearer ")?.trim()
         println("Token: $token")
-        val rentalReq = Json.decodeFromString<NewRentalRequest>(req.bodyString())
-        println(rentalReq)
+
+
 
         return try {
+
+            val rentalReq = Json.decodeFromString<NewRentalRequest>(req.bodyString())
+
             val newRent = rentalService.newRental(rentalReq.cid,rentalReq.crid,rentalReq.date,rentalReq.duration, token)
 
             val response = Json.encodeToString<NewRentalResponse>(toNewRentalResponse(newRent))
@@ -207,7 +210,7 @@ class RentalWebApi(private val rentalService: RentalService) {
     }
 
     fun getAvailableHours(req: Request): Response{
-
+        println("entrou aqui")
         val cid = req.path("cid")?.toIntOrNull() ?: return Response(BAD_REQUEST).body("Missing or invalid club ID")
 
         val crid = req.path("crid")?.toIntOrNull() ?: return Response(BAD_REQUEST).body("Missing or invalid court ID")

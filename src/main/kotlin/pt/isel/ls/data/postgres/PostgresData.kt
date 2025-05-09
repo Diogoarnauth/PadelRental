@@ -387,7 +387,7 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
             val rs = executeQuery(
                 it,
                 """
-            SELECT EXTRACT(HOUR FROM date) as hour
+            SELECT EXTRACT(HOUR FROM date) as hour, duration
             FROM rentals
             WHERE crid = ? AND DATE(date) = CAST(? AS DATE)
             """.trimIndent(),
@@ -397,9 +397,15 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
 
             val bookedHours = mutableListOf<Int>()
             while (rs.next()) {
-                bookedHours.add(rs.getInt("hour"))
-            }
+                val hour = rs.getInt("hour")
+                val duration = rs.getInt("duration")
 
+                for(i in 0 until duration){
+                    bookedHours.add(hour + i)
+                }
+
+            }
+            println("bookedHours $bookedHours")
             (0..23).filterNot { it in bookedHours }
         }
 
