@@ -1,26 +1,7 @@
-import { div, h1, createNavBar, footer, span, h5, br, a, button, select, option, input} from "./DSL.js"
-import {
-   // API_BASE_URL,
-    iClubsList,
-    iCourtsList,
-    iCourtRentalList,
-    iUserRentalList,
-    clubsListSize,
-    courtsListSize,
-    courtRentalsListSize,
-    userRentalListSize,
-    selectedDate,
-    oldDate,
-    incDecClubsPage,
-    incDecCourtsPage,
-    incDecCourtsRentalListPage,
-    incDecUserRentalListPage
-} from "./utils.js"
-
+import { div, h1, createNavBar, footer, span, h5, br, a, button, select, option} from "./DSL.js"
 
 const API_BASE_URL = "http://localhost:8080/"
 
-/*
 let iClubsList = 0
 let iCourtsList = 0
 let iCourtRentalList = 0
@@ -31,9 +12,6 @@ let courtsListSize = 3
 let courtRentalsListSize = 3
 let userRentalListSize = 3
 
-let selectedDate
-let oldDate = 1
-*/
 function loadNavBar (navBar){
     let refs = [
         { href: '#home', text: 'Home', className: 'myNavLinkClass' },
@@ -41,6 +19,38 @@ function loadNavBar (navBar){
     ]
     createNavBar(refs, navBar)
 
+}
+
+
+function incDecClubsPage(valid){ // valid -> inc, !valid -> dec
+    if(valid){
+        iClubsList = iClubsList + 1
+    }
+    else{
+        iClubsList = iClubsList - 1
+    }
+}
+function incDecCourtsPage(valid){ // valid -> inc, !valid -> dec
+    if(valid){
+        iCourtsList = iCourtsList + 1
+    }
+    else{
+        iCourtsList = iCourtsList - 1
+    }
+}
+function incDecCourtsRentalListPage(valid){
+    if (valid){
+        iCourtRentalList = iCourtRentalList + 1
+    } else{
+        iCourtRentalList = iCourtRentalList - 1
+    }
+}
+function incDecUserRentalListPage(valid){
+    if (valid){
+        iUserRentalList = iUserRentalList + 1
+    } else{
+        iUserRentalList = iUserRentalList - 1
+    }
 }
 
 
@@ -69,31 +79,31 @@ function getHome(mainContent, navBar) {
 }
 
 async function pagination(uri, listSize, incDec, mainContent, fun, i, navBar, id){
-    //console.log("<PAGINATION> listSize", listSize)
-    //console.log("<PAGINATION> i", i)
+    console.log("<PAGINATION> listSize", listSize)
+    console.log("<PAGINATION> i", i)
     const skip = i * listSize;
-    const data = await fetch(uri + "skip=" + skip + "&limit=" + listSize);
+    const data = await fetch(uri + "?skip=" + skip + "&limit=" + listSize);
     const info = await data.json();
 
     const container = document.createElement("div");
     container.className = "container";
 
     const secondSkip = skip + listSize;
-    const secondData = await fetch(uri + "skip=" + secondSkip + "&limit=" + listSize);
+    const secondData = await fetch(uri + "?skip=" + secondSkip + "&limit=" + listSize);
     const secondInfo = await secondData.json();
 
-    //console.log("secondInfo",secondInfo)
+    console.log("secondInfo",secondInfo)
 
     if(secondInfo.length){
-     //   console.log("dentro da condição butão next")
+        console.log("dentro da condição butão next")
 
         const buttonNext = document.createElement("button");
         buttonNext.textContent = "Next";
         buttonNext.className = "btn btn-secondary mt-3";
         buttonNext.onclick = () => {
             incDec(true)
-           // console.log("haiuwfWIUFHAWOFAWOF", navBar, id)
-            fun(mainContent , navBar, id);
+            console.log("haiuwfWIUFHAWOFAWOF", navBar, id)
+            fun(mainContent , navBar, id);  // Chama a função novamente com o valor atualizado de i
         };
         container.appendChild(buttonNext);
     }
@@ -104,13 +114,13 @@ async function pagination(uri, listSize, incDec, mainContent, fun, i, navBar, id
         buttonPrevious.className = "btn btn-secondary mt-3";
         buttonPrevious.onclick = () => {
             incDec()
-            fun(mainContent, navBar, id);
+            fun(mainContent, navBar, id);  // Chama a função novamente com o valor atualizado de i
         };
         container.appendChild(buttonPrevious);
     }
 
     mainContent.replaceChildren(container);
-    return info
+    return info// Retorna o valor atualizado de i
 }
 
 async function getClubs(mainContent, navBar) {
@@ -122,7 +132,7 @@ async function getClubs(mainContent, navBar) {
              className: "form-select w-auto mb-3",
              onchange: (e) => {
                  clubsListSize = parseInt(e.target.value);
-                 iClubsList = 0;
+                 iClubsList = 0; // <-- Reset da página atual!
                  getClubs(mainContent, navBar);
              }
          },
@@ -132,7 +142,7 @@ async function getClubs(mainContent, navBar) {
      );
 
     const clubsInfo = await pagination(
-        API_BASE_URL + "clubs" + "?",
+        API_BASE_URL + "clubs",
         clubsListSize,
         incDecClubsPage,
         mainContent,
@@ -141,7 +151,7 @@ async function getClubs(mainContent, navBar) {
         navBar
     )
 
-    //console.log("clubsInfo", clubsInfo)
+    console.log("clubsInfo", clubsInfo)
 
     const cards = clubsInfo.map(club =>
         div({ className: "card p-3 mb-3" },
@@ -170,7 +180,7 @@ async function getClub(mainContent, navBar, id) {
 
     const userRes = await fetch(API_BASE_URL + "user/" + clubInfo.owner)
     const userInfo = await userRes.json()
-    //console.log("userInfo", userInfo)
+    console.log("userInfo", userInfo)
 
     const container = div(
         { className: "container mt-3" },
@@ -195,13 +205,13 @@ async function getCourts(mainContent, navBar, id) {
 
     const cid = id.cid
 
-
+    // Dropdown para selecionar tamanho da página
     const dropdownSize = select(
         {
             className: "form-select w-auto mb-3",
             onchange: (e) => {
                 courtsListSize = parseInt(e.target.value)
-                iCourtsList = 0
+                iCourtsList = 0 // reinicia a página
                 getCourts(mainContent, navBar, id)
             }
         },
@@ -211,7 +221,7 @@ async function getCourts(mainContent, navBar, id) {
     )
 
     const courtsInfo = await pagination(
-        API_BASE_URL + "courts/club/" + cid + "?",
+        API_BASE_URL + "courts/club/" + cid,
         courtsListSize,
         incDecCourtsPage,
         mainContent,
@@ -221,7 +231,7 @@ async function getCourts(mainContent, navBar, id) {
         id
     )
 
-//    console.log("courts", courtsInfo)
+    console.log("courts", courtsInfo)
 
     const courtCards = courtsInfo.map(court =>
         div({ className: "card p-3 mb-3" },
@@ -280,24 +290,20 @@ async function getCourt(mainContent, navBar, id) {
     mainContent.replaceChildren(container)
 }
 
-
-
 async function getRentalsCourt(mainContent, navBar, id) {
-
-    console.log("oldDate", oldDate)
-    console.log("selectedDate", selectedDate)
-    //console.log("getRentalCourt")
+    console.log("getRentalCourt")
     loadNavBar(navBar)
 
     const cid = id.cid
     const crid = id.crid
 
+    // Dropdown para selecionar número de rentals por página
     const dropdownSize = select(
         {
             className: "form-select w-auto mb-3",
             onchange: (e) => {
                 courtRentalsListSize = parseInt(e.target.value)
-                iCourtRentalList = 0
+                iCourtRentalList = 0 // reinicia a página
                 getRentalsCourt(mainContent, navBar, id)
             }
         },
@@ -306,51 +312,8 @@ async function getRentalsCourt(mainContent, navBar, id) {
         option({ value: "10", selected: courtRentalsListSize === 10 }, "10")
     )
 
-
-    const dateInput = input({
-        type: "date",
-        className: "form-control mb-3",
-        value: "",
-        onchange: (e) => {
-            selectedDate = e.target.value
-            console.log("selectedDate hfjdhdsjjsawfaiwoofaw", selectedDate)
-        }
-    })
-console.log("oldDate", oldDate)
-    const searchButton = button(
-        {
-            className: "btn btn-primary mt-3",
-            onclick: async () => {
-
-                iCourtRentalList = 0
-                console.log("ahhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh")
-                if(oldDate == selectedDate){
-                console.log("entrou no if")
-                console.log("oldDat ahhhhhhhhhhhhhhhhe", oldDate)
-                oldDate = selectedDate
-                console.log("oldDat ahhhhhhhhhhhhhhhhe", oldDate)
-                selectedDate = undefined
-                console.log("oldDat ahhhhhhhhhhhhe", oldDate)
-                }
-                else {
-                console.log("entrou no else")
-                oldDate = selectedDate
-                console.log("oldDateeahahahhahahahahahhahahhaeeeee", oldDate)
-                }
-                await getRentalsCourt(mainContent, navBar, id)
-            }
-        },
-        "Search"
-    )
-    console.log("oldDateeeeeee", oldDate)
-    console.log("selectedDateeeeeee", selectedDate)
-
-let URI = API_BASE_URL + "rental/" + cid + "/" + crid
-if(selectedDate){ URI = URI + "?date=" + selectedDate + "&"}
-else {URI = URI + "?"}
-
     const rentalsInfo = await pagination(
-        URI,
+        API_BASE_URL + "rental/" + cid + "/" + crid,
         courtRentalsListSize,
         incDecCourtsRentalListPage,
         mainContent,
@@ -359,8 +322,6 @@ else {URI = URI + "?"}
         navBar,
         id
     )
-
-    console.log("selectedDate", selectedDate)
 
     console.log("rentals", rentalsInfo)
 
@@ -394,8 +355,6 @@ else {URI = URI + "?"}
         { className: "container mt-3" },
         h1({}, "Rentals By Date"),
         dropdownSize,
-        dateInput,
-        searchButton,
         ...rentalCards,
         backButton
     )
@@ -491,6 +450,7 @@ async function getListOfRentalsByUser(mainContent, navBar, id) {
 
     const uid = id.userId
 
+    // Dropdown para alterar o número de rentals por página
     const dropdownSize = select(
         {
             className: "form-select w-auto mb-3",
@@ -506,7 +466,7 @@ async function getListOfRentalsByUser(mainContent, navBar, id) {
     )
 
     const rentalsInfo = await pagination(
-        API_BASE_URL + "rental/list/" + uid + "?",
+        API_BASE_URL + "rental/list/" + uid,
         userRentalListSize,
         incDecUserRentalListPage,
         mainContent,

@@ -115,7 +115,7 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
         return court
     }
 
-    override fun getTheCourtsInAGivenClub(cid: Int, skip: Int, limit: Int): List<Court>? {
+    override fun getTheCourtsInAGivenClub(cid: Int, skip: Int, limit: Int): List<Court> {
 
         if (skip < 0 || skip !in 0 until courts.size) throw InvalidParameterException("Skip not valid")
         if (limit <= 0) throw InvalidParameterException("Limit not valid")
@@ -130,7 +130,7 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
             if (courts[i].cid == cid) list = list + courts[i]
 
         }
-        if (list.size < skip) return null
+        if (list.size < skip) throw InvalidParameterException("Limit not valid")
 
         println("list $list")
 

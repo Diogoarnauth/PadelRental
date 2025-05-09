@@ -219,7 +219,7 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
         }
 
 
-    override fun getTheCourtsInAGivenClub(cid: Int, skip: Int, limit: Int): List<Court>? =
+    override fun getTheCourtsInAGivenClub(cid: Int, skip: Int, limit: Int): List<Court> =
         dbOperation {
             val rs = executeQuery(it, "SELECT * FROM courts WHERE cid = ? OFFSET ? LIMIT ?", cid, skip, limit)
             val list = mutableListOf<Court>()

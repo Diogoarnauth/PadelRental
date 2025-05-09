@@ -12,5 +12,5 @@ interface ICourtsData {
 
     fun getInfoOfACourt (crid: Int):Court?
 
-    fun getTheCourtsInAGivenClub(cid: Int, skip: Int, limit: Int): List<Court>?
+    fun getTheCourtsInAGivenClub(cid: Int, skip: Int, limit: Int): List<Court>
 }

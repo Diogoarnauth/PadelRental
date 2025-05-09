@@ -48,7 +48,7 @@ class CourtsService(private val courtsData: ICourtsData, private val clubData: I
 
         val courts = courtsData.getTheCourtsInAGivenClub(cid, skip, limit)
 
-        if (courts == null) throw NotFoundException("There are no courts in the that you gave.")
+        if(courts.isEmpty()) throw NotFoundException("There are no courts in the club you gave.")
 
         return courts
     }
