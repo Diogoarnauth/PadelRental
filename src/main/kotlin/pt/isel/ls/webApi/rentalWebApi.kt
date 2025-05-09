@@ -24,9 +24,9 @@ class RentalWebApi(private val rentalService: RentalService) {
         "rental/{id}" bind Method.DELETE to ::deleteRental,
         "rental/{id}" bind Method.POST to ::updateRental,
         "rental" bind Method.POST to ::newRental,
-        "rental/list/{userId}" bind GET to ::getListOfRentalsByUser,
-        "rental/{cid}/{crid}" bind GET to ::getRentalsByDate,
-        "rental/{cid}/{crid}/{date}" bind GET to ::getAvailableHours
+        "rental/user/{userId}" bind GET to ::getListOfRentalsByUser,
+        "rental/club/{cid}/court/{crid}" bind GET to ::getRentalsByDate,
+        "rental/club/{cid}/court/{crid}/date/{date}" bind GET to ::getAvailableHours
     )
 
     fun updateRental(req: Request): Response {

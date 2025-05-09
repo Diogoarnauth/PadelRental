@@ -14,7 +14,7 @@ class CourtsWebApi(private val courtsService: CourtsService){
 
     val courtsRoutes =
         routes(
-                "courts/{crid}" bind GET to ::getCourt,
+                "courts/court/{crid}" bind GET to ::getCourt,
                 "courts" bind Method.POST to ::newCourt,
                 "courts/club/{cid}" bind GET to ::getTheCourtsInAGivenClub
         )
