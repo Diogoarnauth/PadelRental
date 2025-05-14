@@ -20,6 +20,16 @@ class RentalService(private val rentalData: IRentalData,
     }
 
 
+    fun isInvalidDate(dateTime: LocalDateTime): Boolean {
+        return try {
+            // Tenta construir uma LocalDate válida com ano, mês, dia extraídos do LocalDateTime
+            kotlinx.datetime.LocalDate(dateTime.year, dateTime.monthNumber, dateTime.dayOfMonth)
+            false // Data válida
+        } catch (e: Exception) {
+            true // Data inválida, como 30 de fevereiro
+        }
+    }
+
     fun updateRental(rentalId: Int, date: LocalDateTime?, duration: Int?, token: String?): Rental {
 
         val user = userData.validateToken(token) ?: throw TokenNotValidException("Token Not Valid")
@@ -43,6 +53,8 @@ class RentalService(private val rentalData: IRentalData,
             val rental = rentals[indice]
 
             val dateUpdate = date ?: rentals[indice].date
+
+            if (isInvalidDate(dateUpdate)) throw InvalidParameterException("Invalid date")
 
             val durationUpdate = duration ?: rentals[indice].duration
 
@@ -105,6 +117,7 @@ class RentalService(private val rentalData: IRentalData,
 
         //validações
 
+
         val user = userData.validateToken(token) ?: throw TokenNotValidException("Token Not Valid")
 
         courtsData.getInfoOfACourt(crid) ?: throw InvalidParameterException("Court not Valid")
@@ -113,8 +126,15 @@ class RentalService(private val rentalData: IRentalData,
 
         val allRentals = rentalData.getAllRentals()
 
+
+
         val finalDate = LocalDateTime(date.year, date.monthNumber, date.dayOfMonth, date.hour + duration, date.minute)
-        // apenas verifica se já existe alguma rental para um dado campo de um certo clube áquela hora, sem interessar o user e a duration
+
+
+        if (isInvalidDate(finalDate)) throw InvalidParameterException("Invalid date")
+
+        // apenas verifica se já existe alguma rental para um dado campo de um certo clube áquela hora, sem interessar o user
+        // e a duration
         if (allRentals.find {
                 (it.cid == cid && it.crid == crid &&
                         it.date <= date && date <= LocalDateTime(

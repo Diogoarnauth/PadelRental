@@ -122,12 +122,11 @@ class RentalWebApi(private val rentalService: RentalService) {
         val token = req.header("Authorization")?.removePrefix("Bearer ")?.trim()
         println("Token: $token")
 
-
-
         return try {
 
             val rentalReq = Json.decodeFromString<NewRentalRequest>(req.bodyString())
 
+            println(rentalReq)
             val newRent = rentalService.newRental(rentalReq.cid,rentalReq.crid,rentalReq.date,rentalReq.duration, token)
 
             val response = Json.encodeToString<NewRentalResponse>(toNewRentalResponse(newRent))
@@ -140,6 +139,10 @@ class RentalWebApi(private val rentalService: RentalService) {
             Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
                 .header("content-type", "application/json")
                 .body(Json.encodeToString(e.toErrorMessage()))
+        } catch (e: Exception){
+            Response(Status.fromCode(Status.BAD_REQUEST.code) ?: Status.INTERNAL_SERVER_ERROR)
+                .header("content-type", "application/json")
+                .body(Json.encodeToString("Invalid date format: ${e.message}" ))
         }
 
     }
@@ -210,7 +213,7 @@ class RentalWebApi(private val rentalService: RentalService) {
     }
 
     fun getAvailableHours(req: Request): Response{
-        println("entrou aqui")
+
         val cid = req.path("cid")?.toIntOrNull() ?: return Response(BAD_REQUEST).body("Missing or invalid club ID")
 
         val crid = req.path("crid")?.toIntOrNull() ?: return Response(BAD_REQUEST).body("Missing or invalid court ID")
