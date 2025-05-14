@@ -177,6 +177,22 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
         }
     }
 
+    override fun getClubsByName(name: String, skip: Int, limit: Int): MutableList<Club> =
+        dbOperation {
+            val rs = executeQuery(it,"Select * from clubs where name ILIKE '%$name%' OFFSET ? LIMIT ?", skip,limit)
+            val list = mutableListOf<Club>()
+            while (rs.next()) {
+                list.add(
+                    Club(
+                        rs.getInt("cid"),
+                        rs.getString("name"),
+                        rs.getInt("owner")
+                    )
+                )
+            }
+            list
+        }
+
     override fun newCourt(court: Court) {
         dbOperation {
             val rs = executeQuery(

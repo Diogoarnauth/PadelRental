@@ -41,5 +41,13 @@ class ClubService(private val clubData: IClubData, private val usersData: IUserD
 
         return newCid
     }
+
+    fun getClubsByName(name: String, skip: Int, limit: Int):MutableList<Club>{
+        val clubsName= clubData.getClubsByName(name,skip,limit)
+
+        if(clubsName.isEmpty())  throw NotFoundException("There are no clubs with such name in memory")
+
+        return clubsName
+    }
 }
 

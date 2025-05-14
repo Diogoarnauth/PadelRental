@@ -15,6 +15,7 @@ class ClubWebApi(private val clubService: ClubService) {
     val clubRoutes = routes(
         "club/{id}" bind GET to ::getClub,
         "clubs" bind GET to::getClubs,
+        "clubs/name/{name}" bind GET to:: getClubsByName,
         "clubs" bind Method.POST to ::newClub
     )
 
@@ -82,5 +83,30 @@ class ClubWebApi(private val clubService: ClubService) {
                 .header("content-type", "application/json")
                 .body(Json.encodeToString(e.toErrorMessage()))
         }
+    }
+
+    fun getClubsByName(req:Request):Response{
+        return try {
+            val limit = req.query("limit")?.toInt() ?: 3
+            val skip = req.query("skip")?.toInt() ?: 0
+
+            val clubName= req.path("name").toString()
+
+            val clubs = clubService.getClubsByName(clubName,skip, limit)
+
+            val response = Json.encodeToString<List<ClubResponse>>(toClubsResponse(clubs))
+
+            println("response $response")
+
+            Response(OK)
+                .header("content-type", "application/json")
+                .body(response)
+
+        }catch (e:ServiceException){
+            Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
+                .header("content-type", "application/json")
+                .body(Json.encodeToString(e.toErrorMessage()))
+        }
+
     }
 }

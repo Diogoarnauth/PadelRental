@@ -13,4 +13,5 @@ interface IClubData {
 
     fun newClub(club :Club)
 
+    fun getClubsByName(name: String, skip: Int, limit: Int): MutableList<Club>
 }

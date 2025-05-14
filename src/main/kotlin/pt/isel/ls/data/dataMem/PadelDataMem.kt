@@ -102,6 +102,24 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
         clubs.add(club)
     }
 
+    override fun getClubsByName(name: String, skip: Int, limit: Int): MutableList<Club> {
+        val clubsName = clubs.filter {it.name.uppercase().contains(name.uppercase())}.toMutableList()
+
+        if (skip < 0 || skip !in 0 until clubsName.size) throw InvalidParameterException("Skip not valid")
+        if (limit <= 0) throw InvalidParameterException("Limit not valid")
+
+        val mList = mutableListOf(clubsName[skip])
+
+        for (i in 1 until limit) {
+            if (skip + i >= clubsName.size) {
+                break
+            }
+            mList.add(clubsName[skip + i])
+        }
+
+        return mList
+    }
+
     override fun newCourt(court: Court) {
         courts.add(court)
     }
@@ -267,4 +285,5 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
 
         }
     }
+
 }
