@@ -1,4 +1,4 @@
-import { div, h1, createNavBar, footer, span, h5, br, a, button, select, option} from "./DSL.js"
+import { div, h1, h2, createNavBar, footer, span, h5, br, a, button, select, option, input} from "./DSL.js"
 
 const API_BASE_URL = "http://localhost:8080/"
 
@@ -53,31 +53,6 @@ function incDecUserRentalListPage(valid){
     }
 }
 
-
-function getHome(mainContent, navBar) {
-    console.log("getHome")
-
-    loadNavBar(navBar)
-
-    const footerElement = footer(
-        { className: "footer mt-auto py-3 fixed-bottom", style: "background-color: white" },
-        div(
-            { className: "container d-flex justify-content-center" },
-            span({ className: "myFooterClass" }, "© 2025 Diogo Leitão - Carolina  Coelho - Renata Castanheira. All rights reserved.")
-        )
-    )
-    let text
-    text = "Welcome to the Padel App! Please login to access the full functionality of the app."
-    const divElement = div(
-        { className: "centered fs-4" },
-        h1({ style: "color: black;" }, "Home"),
-        br(),
-        h5({ style: "color: black;text-align: center;" }, text),
-        footerElement
-    )
-    mainContent.replaceChildren(divElement)
-}
-
 async function pagination(uri, listSize, incDec, mainContent, fun, i, navBar, id){
     console.log("<PAGINATION> listSize", listSize)
     console.log("<PAGINATION> i", i)
@@ -122,6 +97,128 @@ async function pagination(uri, listSize, incDec, mainContent, fun, i, navBar, id
     mainContent.replaceChildren(container);
     return info// Retorna o valor atualizado de i
 }
+
+function getHome(mainContent, navBar) {
+    console.log("getHome")
+
+    loadNavBar(navBar)
+
+    const footerElement = footer(
+        { className: "footer mt-auto py-3 fixed-bottom", style: "background-color: white" },
+        div(
+            { className: "container d-flex justify-content-center" },
+            span({ className: "myFooterClass" }, "© 2025 Diogo Leitão - Carolina Coelho - Renata Castanheira. All rights reserved.")
+        )
+    )
+
+    const text = "Welcome to the Padel App! Please login to access the full functionality of the app."
+
+    const inputElement = input({
+        type: "text",
+        id: "clubNameInput",
+        placeholder: "Enter club name...",
+        className: "form-control mb-2"
+    })
+
+    const buttonElement = button(
+        {
+            className: "btn btn-primary mb-3",
+            onclick: () => {
+                const name = document.getElementById("clubNameInput").value
+                if (name.trim() !== "") {
+                    getClubByName(mainContent, navBar, name)
+                }
+            }
+        },
+        "Search Club"
+    )
+
+    const divElement = div(
+        { className: "centered fs-4" },
+        h1({ style: "color: black;" }, "Home"),
+        br(),
+        h5({ style: "color: black;text-align: center;" }, text),
+        div({ className: "text-center" }, inputElement, br(), buttonElement),
+        footerElement
+    )
+
+    mainContent.replaceChildren(divElement)
+}
+
+
+
+async function getClubByName(mainContent, navBar, name) {
+    console.log("getClubByName:", name)
+
+    const resultDiv = document.createElement("div")
+    resultDiv.className = "container mt-3"
+
+    // Botão de reset
+    const resetButton = button(
+        {
+            className: "btn btn-outline-secondary mb-3",
+            onclick: () => getHome(mainContent, navBar)
+        },
+        "Reset"
+    )
+
+    // Dropdown de tamanho da página
+    const dropdownSize = select(
+        {
+            className: "form-select w-auto mb-3",
+            onchange: (e) => {
+                clubsListSize = parseInt(e.target.value)
+                iClubsList = 0
+                getClubByName(mainContent, navBar, name)
+            }
+        },
+        option({ value: "3", selected: clubsListSize === 3 }, "3"),
+        option({ value: "5", selected: clubsListSize === 5 }, "5"),
+        option({ value: "10", selected: clubsListSize === 10 }, "10")
+    )
+
+    const clubsInfo = await pagination(
+        API_BASE_URL + "clubs/name/" + encodeURIComponent(name),
+        clubsListSize,
+        incDecClubsPage,
+        mainContent,
+        getClubByName,
+        iClubsList,
+        navBar,
+        name,
+        resultDiv // container onde inserimos os resultados
+    )
+
+    // Se houver erro (ex: skip inválido ou clube inexistente)
+    if (clubsInfo.status === 400) {
+        resultDiv.replaceChildren(
+            h2({ className: "text-danger" }, `Club "${name}" not found.`),
+            resetButton
+        )
+        return mainContent.appendChild(resultDiv)
+    }
+
+    // Cria os cards
+    const cards = clubsInfo.map(club =>
+        div({ className: "card p-3 mb-3" },
+            h1({ className: "h5" }, club.name),
+            a({ href: "#club/" + club.cid }, "Ver detalhes")
+        )
+    )
+
+    resultDiv.append(
+        h1({ className: "mt-3" }, `Search Results for "${name}"`),
+        dropdownSize,
+        ...cards,
+        resetButton
+    )
+
+
+    mainContent.appendChild(resultDiv)
+}
+
+
+
 
 async function getClubs(mainContent, navBar) {
     loadNavBar(navBar)
@@ -236,7 +333,7 @@ async function getCourts(mainContent, navBar, id) {
     const courtCards = courtsInfo.map(court =>
         div({ className: "card p-3 mb-3" },
             div({}, court.name),
-            a({ href: "#courts/"+ "court/" + court.crid }, "Ver detalhes")
+            a({ href: "#court/" + court.crid }, "Ver detalhes")
         )
     )
 
@@ -262,7 +359,7 @@ async function getCourt(mainContent, navBar, id) {
 
     const crid = id.crid
 
-    const courtRes = await fetch(API_BASE_URL + "courts/"+ "court/" + crid)
+    const courtRes = await fetch(API_BASE_URL + "courts/" + crid)
     const courtInfo = await courtRes.json()
 
     const clubRes = await fetch(API_BASE_URL + "club/" + courtInfo.cid)
@@ -272,7 +369,7 @@ async function getCourt(mainContent, navBar, id) {
         {},
         div({}, "Nome: " + courtInfo.name),
         div({}, "CLUB: " + clubInfo.name),
-        a({ href: "#rental/" + "club/" + courtInfo.cid + "/" + "court/" + id.crid }, "Ver rentals")
+        a({ href: "#rental/" + courtInfo.cid + "/" + id.crid }, "Ver rentals")
     )
 
     const backButton = button(
@@ -313,7 +410,7 @@ async function getRentalsCourt(mainContent, navBar, id) {
     )
 
     const rentalsInfo = await pagination(
-        API_BASE_URL + "rental/" + "club/" + cid + "/" + "court/" + crid,
+        API_BASE_URL + "rental/" + cid + "/" + crid,
         courtRentalsListSize,
         incDecCourtsRentalListPage,
         mainContent,
@@ -345,7 +442,7 @@ async function getRentalsCourt(mainContent, navBar, id) {
         {
             className: "btn btn-secondary mt-3",
             onclick: () => {
-                window.location.hash = "courts/court/" + crid
+                window.location.hash = "court/" + crid
             }
         },
         "Voltar ao court"
@@ -370,22 +467,14 @@ async function getRental(mainContent, navBar, id) {
     const rentalRes = await fetch(API_BASE_URL + "rental/" + rid)
     const rentalInfo = await rentalRes.json()
 
-    console.log("rentalInfo",rentalInfo)
-
     const userRes = await fetch(API_BASE_URL + "user/" + rentalInfo.user)
     const userInfo = await userRes.json()
-
-    console.log("userRes",userInfo)
 
     const clubRes = await fetch(API_BASE_URL + "club/" + rentalInfo.cid)
     const clubInfo = await clubRes.json()
 
-    console.log("clubInfo",clubInfo)
-
-    const courtRes = await fetch(API_BASE_URL + "courts/" + "court/" + rentalInfo.crid)
+    const courtRes = await fetch(API_BASE_URL + "courts/" + rentalInfo.crid)
     const courtInfo = await courtRes.json()
-
-    console.log("courtInfo", courtInfo)
 
     const rentalDetails = div(
         {},
@@ -400,7 +489,7 @@ async function getRental(mainContent, navBar, id) {
         {
             className: "btn btn-secondary mt-3",
             onclick: () => {
-                window.location.hash = "courts/court/" + rentalInfo.crid
+                window.location.hash = "court/" + rentalInfo.crid
             }
         },
         "Voltar ao court"
@@ -439,7 +528,7 @@ async function getUser(mainContent, navBar, id) {
         {},
         div({}, "Name: " + userInfo.name),
         div({}, "Email: " + userInfo.email),
-        a({ href: "#rental/user/" + uid }, "Ver rentals deste User")
+        a({ href: "#rental/list/" + uid }, "Ver rentals deste User")
     )
 
     const container = div(
@@ -474,7 +563,7 @@ async function getListOfRentalsByUser(mainContent, navBar, id) {
     )
 
     const rentalsInfo = await pagination(
-        API_BASE_URL + "rental/user/" + uid,
+        API_BASE_URL + "rental/list/" + uid,
         userRentalListSize,
         incDecUserRentalListPage,
         mainContent,
@@ -493,7 +582,7 @@ async function getListOfRentalsByUser(mainContent, navBar, id) {
         const clubRes = await fetch(API_BASE_URL + "club/" + rental.cid)
         const club = await clubRes.json()
 
-        const courtRes = await fetch(API_BASE_URL + "courts/court/" + rental.crid)
+        const courtRes = await fetch(API_BASE_URL + "courts/" + rental.crid)
         const court = await courtRes.json()
 
         const card = div(
