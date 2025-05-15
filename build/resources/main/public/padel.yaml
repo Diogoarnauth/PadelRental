@@ -326,6 +326,69 @@ paths:
           $ref: "#/components/responses/400InvalidParameter"
         404:
           $ref: "#/components/responses/404NotFound"
+
+    post:
+      tags:
+        - Rentals
+      summary: Update rental by ID
+      description: Returns details of a updated rental
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID of the rental
+          schema:
+            type: integer
+            example: 1
+        - name : date
+          in: query
+          required: false
+          description: New Date to update
+          schema:
+            type: string
+            example: "2000-12-12"
+        - name : duration
+          in: query
+          required: false
+          description: New Duration to update
+          schema:
+            type: integer
+            example: 1
+      responses:
+        200:
+          description: Rental found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Rental'
+        400:
+          $ref: "#/components/responses/400InvalidParameter"
+        404:
+          $ref: "#/components/responses/404NotFound"
+    delete:
+      tags:
+        - Rentals
+      summary: Delete rental by ID
+      description: Returns "Rental with id ... was deleted"
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID of the rental
+          schema:
+            type: integer
+            example: 1
+      responses:
+        200:
+          description: Rental found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Rental'
+        400:
+          $ref: "#/components/responses/400InvalidParameter"
+        404:
+          $ref: "#/components/responses/404NotFound"
   /rental/list/{userId}:
     description: Resource that lists all rentals by a specific user
     get:

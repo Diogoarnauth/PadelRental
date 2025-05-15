@@ -10,7 +10,12 @@ data class NewRentalRequest(
     @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")  // Formato esperado
     val date: LocalDateTime,
     val duration: Int
-)
+){
+    init {
+        date
+
+    }
+}
 
 @Serializable
 data class RentalResponse(val id: Int, val user: Int, val cid: Int, val crid: Int , val date: LocalDateTime, val duration: Int) // para os gets

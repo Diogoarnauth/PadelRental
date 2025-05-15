@@ -1,3 +1,143 @@
+POST http://localhost:8080/rental
+Authorization: Bearer 51454620-c5f7-4a03-9661-b8c3a3af5afc
+Content-Type: application/json
+Content-Length: 94
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2024.3.5
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "user" : 1,
+  "cid" : 1,
+  "crid" : 1,
+  "date": "2025-02-28T14:30:00",
+  "duration" : 1
+}
+
+<> 2025-05-14T195158.400.json
+
+###
+
+POST http://localhost:8080/rental
+Authorization: Bearer 51454620-c5f7-4a03-9661-b8c3a3af5afc
+Content-Type: application/json
+Content-Length: 94
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2024.3.5
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "user" : 1,
+  "cid" : 1,
+  "crid" : 1,
+  "date": "2025-02-30T14:30:00",
+  "duration" : 1
+}
+
+<> 2025-05-14T195128.400.json
+
+###
+
+POST http://localhost:8080/rental
+Authorization: Bearer 51454620-c5f7-4a03-9661-b8c3a3af5afc
+Content-Type: application/json
+Content-Length: 94
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2024.3.5
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "user" : 1,
+  "cid" : 1,
+  "crid" : 1,
+  "date": "2025-02-30T14:30:00",
+  "duration" : 1
+}
+
+<> 2025-05-14T193340.500.html
+
+###
+
+POST http://localhost:8080/rental
+Authorization: Bearer 51454620-c5f7-4a03-9661-b8c3a3af5afc
+Content-Type: application/json
+Content-Length: 94
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2024.3.5
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "user" : 1,
+  "cid" : 1,
+  "crid" : 1,
+  "date": "2025-02-30T14:30:00",
+  "duration" : 1
+}
+
+<> 2025-05-14T192956.500.json
+
+###
+
+POST http://localhost:8080/rental
+Authorization: Bearer 51454620-c5f7-4a03-9661-b8c3a3af5afc
+Content-Type: application/json
+Content-Length: 94
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2024.3.5
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "user" : 1,
+  "cid" : 1,
+  "crid" : 1,
+  "date": "2025-02-30T14:30:00",
+  "duration" : 1
+}
+
+<> 2025-05-14T192944.500.json
+
+###
+
+POST http://localhost:8080/rental
+Authorization: Bearer 51454620-c5f7-4a03-9661-b8c3a3af5afc
+Content-Type: application/json
+Content-Length: 94
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2024.3.5
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "user" : 1,
+  "cid" : 1,
+  "crid" : 1,
+  "date": "2025-02-30T14:30:00",
+  "duration" : 1
+}
+
+<> 2025-05-14T192631.500.html
+
+###
+
+POST http://localhost:8080/rental
+Authorization: Bearer 51454620-c5f7-4a03-9661-b8c3a3af5afc
+Content-Type: application/json
+Content-Length: 94
+User-Agent: IntelliJ HTTP Client/IntelliJ IDEA 2024.3.5
+Accept-Encoding: br, deflate, gzip, x-gzip
+Accept: */*
+
+{
+  "user" : 1,
+  "cid" : 1,
+  "crid" : 1,
+  "date": "2025-02-30T14:30:00",
+  "duration" : 1
+}
+
+<> 2025-05-14T192547.500.html
+
+###
+
 POST http://localhost:8080/users
 Content-Type: application/json
 Content-Length: 65

@@ -18,7 +18,7 @@ insert  into courts(name, cid) values
     ('A9hahaha0',1);
 
 insert into rentals(date, duration, cid, uid, crid) values
-  ('2025-04-12 14:00:00', 2, 1, 1, 1),
+  ('2026-04-12 14:00:00', 2, 1, 1, 1),
   ('2026-03-12 14:00:00', 2, 1, 2, 1),
   ('2026-03-12 17:00:00', 2, 1, 1, 1);
 

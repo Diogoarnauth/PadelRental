@@ -81,7 +81,7 @@ GET http://localhost:8080/rental/list/1?skip=0&limit=3
 GET http://localhost:8080/rental/1/1?skip=2&limit=1
 
 ### getAvailableHours
-GET http://localhost:8080/rental/1/8/2026-03-12
+GET http://localhost:8080/rental/1/1/2026-03-12
 
 ### updateRental
 POST http://localhost:8080/rental/3?date=2026-03-12T20:59:00&duration=2

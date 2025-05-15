@@ -13,9 +13,9 @@ function loadHandler(){
     router.addRouteHandler("clubs", handlers.getClubs)
     router.addRouteHandler("club/:cid", handlers.getClub)
     router.addRouteHandler("court/club/:cid",handlers.getCourts)
-    router.addRouteHandler("court/:crid",handlers.getCourt)
-    router.addRouteHandler("rental/list/:userId", handlers.getListOfRentalsByUser)
-    router.addRouteHandler("rental/:cid/:crid",handlers.getRentalsCourt)
+    router.addRouteHandler("courts/court/:crid",handlers.getCourt)
+    router.addRouteHandler("rental/user/:userId", handlers.getListOfRentalsByUser)
+    router.addRouteHandler("rental/club/:cid/court/:crid",handlers.getRentalsCourt)
     router.addRouteHandler("rental/:rid", handlers.getRental)
     router.addRouteHandler("user/:id", handlers.getUser)
 
