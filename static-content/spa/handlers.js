@@ -12,6 +12,9 @@ let courtsListSize = 3
 let courtRentalsListSize = 3
 let userRentalListSize = 3
 
+let selectedDate
+let oldDate = 1
+
 function loadNavBar (navBar){
     let refs = [
         { href: '#home', text: 'Home', className: 'myNavLinkClass' },
@@ -56,15 +59,23 @@ function incDecUserRentalListPage(valid){
 async function pagination(uri, listSize, incDec, mainContent, fun, i, navBar, id){
     console.log("<PAGINATION> listSize", listSize)
     console.log("<PAGINATION> i", i)
+    console.log("0")
+
     const skip = i * listSize;
-    const data = await fetch(uri + "?skip=" + skip + "&limit=" + listSize);
+    console.log("skip", skip)
+    console.log("skip", uri + "skip=" + skip + "&limit=" + listSize)
+    const data = await fetch(uri + "skip=" + skip + "&limit=" + listSize);
+
+    console.log("data", data)
+
     const info = await data.json();
+    console.log("1")
 
     const container = document.createElement("div");
     container.className = "container";
-
+console.log("2")
     const secondSkip = skip + listSize;
-    const secondData = await fetch(uri + "?skip=" + secondSkip + "&limit=" + listSize);
+    const secondData = await fetch(uri + "skip=" + secondSkip + "&limit=" + listSize);
     const secondInfo = await secondData.json();
 
     console.log("secondInfo",secondInfo)
@@ -82,6 +93,7 @@ async function pagination(uri, listSize, incDec, mainContent, fun, i, navBar, id
         };
         container.appendChild(buttonNext);
     }
+    console.log("3")
 
     if(i > 0){
         const buttonPrevious = document.createElement("button");
@@ -93,7 +105,7 @@ async function pagination(uri, listSize, incDec, mainContent, fun, i, navBar, id
         };
         container.appendChild(buttonPrevious);
     }
-
+console.log("4")
     mainContent.replaceChildren(container);
     return info// Retorna o valor atualizado de i
 }
@@ -178,7 +190,7 @@ async function getClubByName(mainContent, navBar, name) {
     )
 
     const clubsInfo = await pagination(
-        API_BASE_URL + "clubs/name/" + encodeURIComponent(name),
+        API_BASE_URL + "clubs/name/" + encodeURIComponent(name) + "?",
         clubsListSize,
         incDecClubsPage,
         mainContent,
@@ -239,7 +251,7 @@ async function getClubs(mainContent, navBar) {
      );
 
     const clubsInfo = await pagination(
-        API_BASE_URL + "clubs",
+        API_BASE_URL + "clubs"  + "?",
         clubsListSize,
         incDecClubsPage,
         mainContent,
@@ -318,7 +330,7 @@ async function getCourts(mainContent, navBar, id) {
     )
 
     const courtsInfo = await pagination(
-        API_BASE_URL + "courts/club/" + cid,
+        API_BASE_URL + "courts/club/" + cid + "?",
         courtsListSize,
         incDecCourtsPage,
         mainContent,
@@ -375,11 +387,17 @@ async function getCourt(mainContent, navBar, id) {
         { className: "btn btn-secondary mt-3", onclick: () => window.location.hash = "club/" + courtInfo.cid },
         "Voltar ao clube"
     )
+       const availableHoursButton = button(
+            { className: "btn btn-secondary mt-3", onclick: () => window.location.hash = "availableHours/club/" + courtInfo.cid + "/court/" + crid},
+            "Ver horas disponiveis"
+        )
+       // availableHours/club/:cid/court/:crid
 
     const container = div(
         { className: "container mt-3" },
         h1({}, "Detalhes do Court"),
         courtDetails,
+        availableHoursButton,
         backButton
     )
 
@@ -387,13 +405,97 @@ async function getCourt(mainContent, navBar, id) {
 
 }
 
-async function getRentalsCourt(mainContent, navBar, id) {
-    console.log("getRentalCourt")
+async function getAvailableHours(mainContent, navBar, id) {
     loadNavBar(navBar)
 
     const cid = id.cid
     const crid = id.crid
 
+    let selectedDate = ""
+    let availableHours = []
+
+    const dateInput = input({
+        type: "date",
+        className: "form-control mb-3",
+        onchange: (e) => {
+            selectedDate = e.target.value
+            console.log("selectedDate:", selectedDate)
+        }
+    })
+
+    const searchButton = button(
+        {
+            className: "btn btn-primary mb-3",
+            onclick: async () => {
+                if (!selectedDate) {
+                    alert("Please select a date first.")
+                    return
+                }
+
+                const uri = API_BASE_URL + `rental/club/${cid}/court/${crid}/date/${selectedDate}`
+                console.log("Fetching available hours from:", uri)
+
+                const res = await fetch(uri)
+                if (!res.ok) {
+                    alert("Failed to fetch available hours.")
+                    return
+                }
+
+                availableHours = await res.json()
+                console.log("availableHours:", availableHours)
+
+                // Renderiza as horas disponíveis
+                renderAvailableHours()
+            }
+        },
+        "Search"
+    )
+
+    const hoursContainer = div({ id: "hours-container", className: "d-flex flex-wrap gap-2" })
+
+    function renderAvailableHours() {
+        hoursContainer.replaceChildren(
+            h2({ className: "mt-3" }, "Available Hours:"),
+            ...availableHours.map(hour =>
+                span(
+                    {
+                        className: "badge bg-success text-white p-2",
+                        style: "font-size: 1rem;"
+                    },
+                    `${hour}:00`
+                )
+            )
+        )
+    }
+
+    const mainContainer = div(
+        { className: "container mt-3" },
+        h1({}, "Check Available Hours By date"),
+        dateInput,
+        searchButton,
+        hoursContainer,
+        button(
+            {
+                className: "btn btn-secondary mt-3",
+                onclick: () => window.location.hash = `court/club/${cid}`
+            },
+            "Voltar à lista de courts"
+        )
+    )
+
+    mainContent.replaceChildren(mainContainer)
+}
+
+
+
+async function getRentalsCourt(mainContent, navBar, id) {
+    console.log("AHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH")
+    loadNavBar(navBar)
+    console.log("0")
+
+    const cid = id.cid
+    const crid = id.crid
+console.log("1")
     // Dropdown para selecionar número de rentals por página
     const dropdownSize = select(
         {
@@ -404,13 +506,61 @@ async function getRentalsCourt(mainContent, navBar, id) {
                 getRentalsCourt(mainContent, navBar, id)
             }
         },
+
         option({ value: "3", selected: courtRentalsListSize === 3 }, "3"),
         option({ value: "5", selected: courtRentalsListSize === 5 }, "5"),
         option({ value: "10", selected: courtRentalsListSize === 10 }, "10")
     )
+console.log("3")
+        const dateInput = input({
+            type: "date",
+            className: "form-control mb-3",
+            value: "",
+            onchange: (e) => {
+                selectedDate = e.target.value
+                console.log("selectedDate hfjdhdsjjsawfaiwoofaw", selectedDate)
+            }
+        })
+        console.log("4")
+    console.log("oldDate", oldDate)
+        const searchButton = button(
+            {
+                className: "btn btn-primary mt-3",
+                onclick: async () => {
 
+                    iCourtRentalList = 0
+                    console.log("ahhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh")
+                    if(oldDate == selectedDate){
+                    console.log("entrou no if")
+                    console.log("oldDat ahhhhhhhhhhhhhhhhe", oldDate)
+                    oldDate = selectedDate
+                    console.log("oldDat ahhhhhhhhhhhhhhhhe", oldDate)
+                    selectedDate = undefined
+                    console.log("oldDat ahhhhhhhhhhhhe", oldDate)
+                    }
+                    else {
+                    console.log("entrou no else")
+                    oldDate = selectedDate
+                    console.log("oldDateeahahahhahahahahahhahahhaeeeee", oldDate)
+                    }
+                    await getRentalsCourt(mainContent, navBar, id)
+                }
+            },
+            "Search"
+        )
+        console.log("5")
+        console.log("oldDateeeeeee", oldDate)
+        console.log("selectedDateeeeeee", selectedDate)
+
+    console.log("6")
+
+    let URI = API_BASE_URL + "rental/club/" + cid + "/court/" + crid
+    if(selectedDate){ URI = URI + "?date=" + selectedDate + "&"}
+    else {URI = URI + "?"}
+
+console.log("7", URI)
     const rentalsInfo = await pagination(
-        API_BASE_URL + "rental/" + "club/" + cid + "/" + "court/" + crid,
+        URI,
         courtRentalsListSize,
         incDecCourtsRentalListPage,
         mainContent,
@@ -452,6 +602,8 @@ async function getRentalsCourt(mainContent, navBar, id) {
         { className: "container mt-3" },
         h1({}, "Rentals By Date"),
         dropdownSize,
+        dateInput,
+        searchButton,
         ...rentalCards,
         backButton
     )
@@ -563,7 +715,7 @@ async function getListOfRentalsByUser(mainContent, navBar, id) {
     )
 
     const rentalsInfo = await pagination(
-        API_BASE_URL + "rental/user/" + uid,
+        API_BASE_URL + "rental/user/" + uid + "?",
         userRentalListSize,
         incDecUserRentalListPage,
         mainContent,
@@ -629,7 +781,8 @@ export const handlers = {
     getRentalsCourt,
     getRental,
     getUser,
-    getListOfRentalsByUser
+    getListOfRentalsByUser,
+    getAvailableHours
 }
 
 export default handlers
