@@ -11,6 +11,7 @@ function loadHandler(){
 
     router.addRouteHandler("home", handlers.getHome)
     router.addRouteHandler("clubs", handlers.getClubs)
+    router.addRouteHandler("club/create", handlers.createClub)
     router.addRouteHandler("club/:cid", handlers.getClub)
     router.addRouteHandler("court/club/:cid",handlers.getCourts)
     router.addRouteHandler("courts/court/:crid",handlers.getCourt)

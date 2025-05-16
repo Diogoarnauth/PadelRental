@@ -250,8 +250,16 @@ async function getClubs(mainContent, navBar) {
          option({ value: "10", selected: clubsListSize === 10 }, "10")
      );
 
+     const addClubButton = button(
+         {
+             className: "add-button",
+             onclick: () => window.location.hash = "club/create"
+         },
+         "" // sem texto
+     )
+
     const clubsInfo = await pagination(
-        API_BASE_URL + "clubs"  + "?",
+        API_BASE_URL + "clubs" + "?",
         clubsListSize,
         incDecClubsPage,
         mainContent,
@@ -273,11 +281,13 @@ async function getClubs(mainContent, navBar) {
         { className: "container" },
         h1({ className: "mt-3" }, "Clubs"),
         dropdownSize,
+        addClubButton,
         ...cards
     )
 
     mainContent.appendChild(mainContainer)
 }
+
 
 async function getClub(mainContent, navBar, id) {
     loadNavBar(navBar)
@@ -307,6 +317,79 @@ async function getClub(mainContent, navBar, id) {
 
     mainContent.replaceChildren(container)
 }
+
+function createClub(mainContent, navBar) {
+    loadNavBar(navBar)
+
+    const form = document.createElement("form");
+
+    const labelName = document.createElement("label");
+    labelName.textContent = "Nome do Clube";
+    const inputName = document.createElement("input");
+    inputName.type = "text";
+    inputName.id = "idName";
+    inputName.className = "form-control mb-3";
+    inputName.placeholder = "Escreve o nome do clube";
+
+    const submit = document.createElement("input");
+    submit.type = "submit";
+    submit.className = "btn btn-primary";
+    submit.value = "Criar Clube";
+
+    form.appendChild(labelName);
+    form.appendChild(inputName);
+    form.appendChild(submit);
+
+    form.addEventListener("submit", handleSubmit);
+
+    async function handleSubmit(e) {
+        e.preventDefault();
+
+        const name = inputName.value.trim();
+        if (!name) {
+            alert("Nome do clube em falta");
+            return;
+        }
+
+        const token = "51454620-c5f7-4a03-9661-b8c3a3af5afc"
+
+
+        /*const token =
+        if (!token) {
+            alert("Não estás autenticado");
+            return;
+        }*/
+
+        const options = {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + token
+            },
+            body: JSON.stringify({ name })
+        };
+
+        const res = await fetch(API_BASE_URL + "clubs", options);
+        if (!res.ok) {
+            const error = await res.text();
+            alert("Erro ao criar clube: " + error);
+            return;
+        }
+
+        window.location.hash = "clubs";
+    }
+
+    const container = document.createElement("div");
+    container.className = "container mt-3";
+    const h1 = document.createElement("h1");
+    h1.textContent = "Criar Novo Clube";
+
+    container.appendChild(h1);
+    container.appendChild(form);
+
+    mainContent.replaceChildren(container);
+}
+
 
 async function getCourts(mainContent, navBar, id) {
     console.log("getCourts")
@@ -784,7 +867,8 @@ export const handlers = {
     getRental,
     getUser,
     getListOfRentalsByUser,
-    getAvailableHours
+    getAvailableHours,
+    createClub
 }
 
 export default handlers

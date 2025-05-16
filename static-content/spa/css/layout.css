@@ -36,7 +36,21 @@
 .back-button:hover {
     background-color: #3a3f4a;
 }
-
+.add-button {
+    position: fixed;
+    top: 80px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background-image: url("/static-content/resources/buttonAdd.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 999;
+}
 p{
 text-align:center;
 }
