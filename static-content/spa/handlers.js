@@ -454,16 +454,18 @@ async function getAvailableHours(mainContent, navBar, id) {
     const hoursContainer = div({ id: "hours-container", className: "d-flex flex-wrap gap-2" })
 
     function renderAvailableHours() {
+
         hoursContainer.replaceChildren(
             h2({ className: "mt-3" }, "Available Hours:"),
             ...availableHours.map(hour =>
                 span(
                     {
-                        className: "badge bg-success text-white p-2",
-                        style: "font-size: 1rem;"
+                        className: "badge bg-success text-white d-flex align-items-center justify-content-center",
+                        style: "font-size: 1rem; width: 80px; height: 40px; border-radius: 8px;"
                     },
-                    `${hour}:00`
+                    `${hour.hour}:00`
                 )
+
             )
         )
     }
