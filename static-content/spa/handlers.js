@@ -333,7 +333,7 @@ async function getCourts(mainContent, navBar, id) {
     const courtCards = courtsInfo.map(court =>
         div({ className: "card p-3 mb-3" },
             div({}, court.name),
-            a({ href: "#court/" + court.crid }, "Ver detalhes")
+            a({ href: "#courts/"+ "court/" + court.crid }, "Ver detalhes")
         )
     )
 
@@ -359,7 +359,7 @@ async function getCourt(mainContent, navBar, id) {
 
     const crid = id.crid
 
-    const courtRes = await fetch(API_BASE_URL + "courts/" + crid)
+    const courtRes = await fetch(API_BASE_URL + "courts/"+ "court/" + crid)
     const courtInfo = await courtRes.json()
 
     const clubRes = await fetch(API_BASE_URL + "club/" + courtInfo.cid)
@@ -369,9 +369,8 @@ async function getCourt(mainContent, navBar, id) {
         {},
         div({}, "Nome: " + courtInfo.name),
         div({}, "CLUB: " + clubInfo.name),
-        a({ href: "#rental/" + courtInfo.cid + "/" + id.crid }, "Ver rentals")
+        a({ href: "#rental/" + "club/" + courtInfo.cid + "/" + "court/" + id.crid }, "Ver rentals")
     )
-
     const backButton = button(
         { className: "btn btn-secondary mt-3", onclick: () => window.location.hash = "club/" + courtInfo.cid },
         "Voltar ao clube"
@@ -385,6 +384,7 @@ async function getCourt(mainContent, navBar, id) {
     )
 
     mainContent.replaceChildren(container)
+
 }
 
 async function getRentalsCourt(mainContent, navBar, id) {
@@ -410,7 +410,7 @@ async function getRentalsCourt(mainContent, navBar, id) {
     )
 
     const rentalsInfo = await pagination(
-        API_BASE_URL + "rental/" + cid + "/" + crid,
+        API_BASE_URL + "rental/" + "club/" + cid + "/" + "court/" + crid,
         courtRentalsListSize,
         incDecCourtsRentalListPage,
         mainContent,
@@ -442,7 +442,7 @@ async function getRentalsCourt(mainContent, navBar, id) {
         {
             className: "btn btn-secondary mt-3",
             onclick: () => {
-                window.location.hash = "court/" + crid
+                window.location.hash = "courts/court/" + crid
             }
         },
         "Voltar ao court"
@@ -473,7 +473,7 @@ async function getRental(mainContent, navBar, id) {
     const clubRes = await fetch(API_BASE_URL + "club/" + rentalInfo.cid)
     const clubInfo = await clubRes.json()
 
-    const courtRes = await fetch(API_BASE_URL + "courts/" + rentalInfo.crid)
+     const courtRes = await fetch(API_BASE_URL + "courts/" + "court/" + rentalInfo.crid)
     const courtInfo = await courtRes.json()
 
     const rentalDetails = div(
@@ -489,7 +489,7 @@ async function getRental(mainContent, navBar, id) {
         {
             className: "btn btn-secondary mt-3",
             onclick: () => {
-                window.location.hash = "court/" + rentalInfo.crid
+                window.location.hash = "courts/court/" + rentalInfo.crid
             }
         },
         "Voltar ao court"
@@ -528,7 +528,7 @@ async function getUser(mainContent, navBar, id) {
         {},
         div({}, "Name: " + userInfo.name),
         div({}, "Email: " + userInfo.email),
-        a({ href: "#rental/list/" + uid }, "Ver rentals deste User")
+        a({ href: "#rental/user/" + uid }, "Ver rentals deste User")
     )
 
     const container = div(
@@ -563,7 +563,7 @@ async function getListOfRentalsByUser(mainContent, navBar, id) {
     )
 
     const rentalsInfo = await pagination(
-        API_BASE_URL + "rental/list/" + uid,
+        API_BASE_URL + "rental/user/" + uid,
         userRentalListSize,
         incDecUserRentalListPage,
         mainContent,
@@ -582,7 +582,7 @@ async function getListOfRentalsByUser(mainContent, navBar, id) {
         const clubRes = await fetch(API_BASE_URL + "club/" + rental.cid)
         const club = await clubRes.json()
 
-        const courtRes = await fetch(API_BASE_URL + "courts/" + rental.crid)
+          const courtRes = await fetch(API_BASE_URL + "courts/court/" + rental.crid)
         const court = await courtRes.json()
 
         const card = div(
