@@ -787,6 +787,12 @@ console.log("7", URI)
 function createRental(mainContent, navBar, id) {
     loadNavBar(navBar)
 
+    const token = "51454620-c5f7-4a03-9661-b8c3a3af5afc"
+    const cid = id.cid
+    console.log("ciddddd", cid)
+    const crid = id.crid
+    console.log("crrrrriddddd", crid)
+
     const inputDate = input({
             type: "datetime-local",
             className: "form-control mb-3",
@@ -794,10 +800,12 @@ function createRental(mainContent, navBar, id) {
         })
 
     const inputDuration = input({
-            type: "number",
-            className: "form-control mb-3",
-            placeholder: "Duração entre 1 e 5 horas"
-        })
+        type: "number",
+        className: "form-control mb-3",
+        placeholder: "Duração entre 1 e 5 horas",
+        min: 0,
+        max: 5
+    })
 
     const submit = input({
             type: "submit",
@@ -817,7 +825,6 @@ function createRental(mainContent, navBar, id) {
 
             const date = inputDate.value.trim()
             const duration = parseInt(inputDuration.value.trim())
-            const token = localStorage.getItem("token")
 
            if (!token) return alert("Não estás autenticado.")
            if (!date || isNaN(duration)) return alert("Preenche todos os campos corretamente.")
@@ -828,18 +835,21 @@ function createRental(mainContent, navBar, id) {
                    "Content-Type": "application/json",
                    "Authorization": "Bearer " + token
                },
-               body: JSON.stringify({ date, duration })
+               body: JSON.stringify({cid, crid, date, duration })
            }
-
+            console.log("API_BASE_URL",API_BASE_URL + "rental" )
            const res = await fetch(API_BASE_URL + "rental", options)
            if (!res.ok) {
+           console.log("correu mal")
                const err = await res.text()
                alert("Erro ao criar rental: " + err)
                return
            }
 
+           console.log("correu bem")
+
            // Redirecionar para a lista de rentals (ajusta o hash conforme necessário)
-           window.location.hash = "home"
+           window.location.hash = "rental/club/" + id.cid + "/court/" + id.crid
        })
 
        const container = div(
