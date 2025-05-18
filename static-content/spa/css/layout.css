@@ -21,6 +21,15 @@
     font-size: 14px;
 }
 
+.home-background {
+    background-image: url("../img/home-padel.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    padding-top: 100px;
+}
+
 .back-button {
     background-color: #252b35;
     color: white;
@@ -42,7 +51,7 @@
     right: 30px;
     width: 60px;
     height: 60px;
-    background-image: url("/static-content/resources/buttonAdd.png");
+    background-image: url("../img/botao-adicionar.png");
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;

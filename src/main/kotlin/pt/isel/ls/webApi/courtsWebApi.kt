@@ -48,7 +48,7 @@ class CourtsWebApi(private val courtsService: CourtsService){
         val token = req.header("Authorization")?.removePrefix("Bearer ")?.trim()
         println("Token: $token")
         val courtReq = Json.decodeFromString<CourtRequest>(req.bodyString())
-        println(courtReq)
+        println(" tou so a ver courtReq $courtReq")
         return try {
             val newCourtCrid = courtsService.newCourt(courtReq.name, courtReq.cid, token)
 

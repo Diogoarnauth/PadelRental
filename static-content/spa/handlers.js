@@ -115,8 +115,9 @@ function getHome(mainContent, navBar) {
 
     loadNavBar(navBar)
 
+
     const footerElement = footer(
-        { className: "footer mt-auto py-3 fixed-bottom", style: "background-color: white" },
+        { className: "footer mt-auto py-3 fixed-bottom bg-transparent text-white" },
         div(
             { className: "container d-flex justify-content-center" },
             span({ className: "myFooterClass" }, "© 2025 Diogo Leitão - Carolina Coelho - Renata Castanheira. All rights reserved.")
@@ -146,10 +147,10 @@ function getHome(mainContent, navBar) {
     )
 
     const divElement = div(
-        { className: "centered fs-4" },
-        h1({ style: "color: black;" }, "Home"),
+        { className: "home-background text-white text-center fs-4" },
+        h1({}, "Home"),
         br(),
-        h5({ style: "color: black;text-align: center;" }, text),
+        h5({}, text),
         div({ className: "text-center" }, inputElement, br(), buttonElement),
         footerElement
     )
@@ -321,44 +322,34 @@ async function getClub(mainContent, navBar, id) {
 function createClub(mainContent, navBar) {
     loadNavBar(navBar)
 
-    const form = document.createElement("form");
+    const inputName = input({
+        type: "text",
+        className: "form-control mb-3",
+        placeholder: "Escreve o nome do clube"
+    })
 
-    const labelName = document.createElement("label");
-    labelName.textContent = "Nome do Clube";
-    const inputName = document.createElement("input");
-    inputName.type = "text";
-    inputName.id = "idName";
-    inputName.className = "form-control mb-3";
-    inputName.placeholder = "Escreve o nome do clube";
+    const submit = input({
+        type: "submit",
+        className: "btn btn-primary",
+        value: "Criar Clube"
+    })
 
-    const submit = document.createElement("input");
-    submit.type = "submit";
-    submit.className = "btn btn-primary";
-    submit.value = "Criar Clube";
+    const form = document.createElement("form")
+    form.append(
+        div({}, "Nome do Clube", inputName),
+        submit
+    )
 
-    form.appendChild(labelName);
-    form.appendChild(inputName);
-    form.appendChild(submit);
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault()
 
-    form.addEventListener("submit", handleSubmit);
-
-    async function handleSubmit(e) {
-        e.preventDefault();
-
-        const name = inputName.value.trim();
+        const name = inputName.value.trim()
         if (!name) {
-            alert("Nome do clube em falta");
-            return;
+            alert("Nome do clube em falta")
+            return
         }
 
-        const token = "51454620-c5f7-4a03-9661-b8c3a3af5afc"
-
-
-        /*const token =
-        if (!token) {
-            alert("Não estás autenticado");
-            return;
-        }*/
+        const token = localStorage.getItem("token") || "51454620-c5f7-4a03-9661-b8c3a3af5afc"
 
         const options = {
             method: "POST",
@@ -367,49 +358,52 @@ function createClub(mainContent, navBar) {
                 "Authorization": "Bearer " + token
             },
             body: JSON.stringify({ name })
-        };
-
-        const res = await fetch(API_BASE_URL + "clubs", options);
-        if (!res.ok) {
-            const error = await res.text();
-            alert("Erro ao criar clube: " + error);
-            return;
         }
 
-        window.location.hash = "clubs";
-    }
+        const res = await fetch(API_BASE_URL + "clubs", options)
+        if (!res.ok) {
+            const error = await res.text()
+            alert("Erro ao criar clube: " + error)
+            return
+        }
 
-    const container = document.createElement("div");
-    container.className = "container mt-3";
-    const h1 = document.createElement("h1");
-    h1.textContent = "Criar Novo Clube";
+        window.location.hash = "clubs"
+    })
 
-    container.appendChild(h1);
-    container.appendChild(form);
+    const container = div(
+        { className: "container mt-3" },
+        h1({}, "Criar Novo Clube"),
+        form
+    )
 
-    mainContent.replaceChildren(container);
+    mainContent.replaceChildren(container)
 }
-
-
 async function getCourts(mainContent, navBar, id) {
     console.log("getCourts")
     loadNavBar(navBar)
 
     const cid = id.cid
 
-    // Dropdown para selecionar tamanho da página
     const dropdownSize = select(
         {
             className: "form-select w-auto mb-3",
             onchange: (e) => {
                 courtsListSize = parseInt(e.target.value)
-                iCourtsList = 0 // reinicia a página
+                iCourtsList = 0
                 getCourts(mainContent, navBar, id)
             }
         },
         option({ value: "3", selected: courtsListSize === 3 }, "3"),
         option({ value: "5", selected: courtsListSize === 5 }, "5"),
         option({ value: "10", selected: courtsListSize === 10 }, "10")
+    )
+
+    const addCourtButton = button(
+        {
+            className: "add-button",
+            onclick: () => window.location.hash = "court/club/" + cid + "/create"
+        },
+        ""
     )
 
     const courtsInfo = await pagination(
@@ -423,30 +417,43 @@ async function getCourts(mainContent, navBar, id) {
         id
     )
 
-    console.log("courts", courtsInfo)
+    let courtCards = []
+    let includeDropdown = true
 
-    const courtCards = courtsInfo.map(court =>
-        div({ className: "card p-3 mb-3" },
-            div({}, court.name),
-            a({ href: "#courts/"+ "court/" + court.crid }, "Ver detalhes")
+    if (!courtsInfo || courtsInfo.length === 0 || courtsInfo.status) {
+        courtCards = [
+            div({ className: "mt-4 text-muted" }, "Ainda sem courts")
+        ]
+        includeDropdown = false
+    } else {
+        courtCards = courtsInfo.map(court =>
+            div({ className: "card p-3 mb-3" },
+                div({}, court.name),
+                a({ href: "#courts/court/" + court.crid }, "Ver detalhes")
+            )
         )
-    )
+    }
 
     const backButton = button(
-        { className: "btn btn-secondary mt-3", onclick: () => window.location.hash = "club/" + cid },
+        {
+            className: "btn btn-secondary mt-3",
+            onclick: () => window.location.hash = "club/" + cid
+        },
         "Voltar ao clube"
     )
 
     const mainContainer = div(
         { className: "container mt-3" },
         h1({}, "Courts"),
-        dropdownSize,
+        ...(includeDropdown ? [dropdownSize] : []),
+        addCourtButton,
         ...courtCards,
         backButton
     )
 
     mainContent.appendChild(mainContainer)
 }
+
 
 async function getCourt(mainContent, navBar, id) {
     console.log("getCourt")
@@ -486,6 +493,71 @@ async function getCourt(mainContent, navBar, id) {
 
     mainContent.replaceChildren(container)
 
+}
+function createCourt(mainContent, navBar, id) {
+    loadNavBar(navBar)
+
+    const inputName = input({
+        type: "text",
+        className: "form-control mb-3",
+        placeholder: "Escreve o nome do court"
+    })
+
+    const submit = input({
+        type: "submit",
+        className: "btn btn-primary",
+        value: "Criar Court"
+    })
+
+    const form = document.createElement("form")
+    form.append(
+        div({}, "Nome do Court", inputName),
+        submit
+    )
+
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault()
+
+        const name = inputName.value.trim()
+        const cid = id.cid
+
+        if (!name || isNaN(cid)) {
+            alert("Preenche todos os campos corretamente.")
+            return
+        }
+
+        const token = "51454620-c5f7-4a03-9661-b8c3a3af5afc"
+        if (!token) {
+            alert("Não estás autenticado")
+            return
+        }
+
+        const options = {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + token
+            },
+            body: JSON.stringify({ name, cid })
+        }
+
+        const res = await fetch(API_BASE_URL + "courts", options)
+        if (!res.ok) {
+            const error = await res.text()
+            alert("Erro ao criar court: " + error)
+            return
+        }
+
+        window.location.hash = "court/club/" + cid
+    })
+
+    const container = div(
+        { className: "container mt-3" },
+        h1({}, "Criar Novo Court"),
+        form
+    )
+
+    mainContent.replaceChildren(container)
 }
 
 async function getAvailableHours(mainContent, navBar, id) {
@@ -574,13 +646,11 @@ async function getAvailableHours(mainContent, navBar, id) {
 
 
 async function getRentalsCourt(mainContent, navBar, id) {
-    console.log("AHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH")
     loadNavBar(navBar)
-    console.log("0")
 
     const cid = id.cid
     const crid = id.crid
-console.log("1")
+
     // Dropdown para selecionar número de rentals por página
     const dropdownSize = select(
         {
@@ -596,7 +666,17 @@ console.log("1")
         option({ value: "5", selected: courtRentalsListSize === 5 }, "5"),
         option({ value: "10", selected: courtRentalsListSize === 10 }, "10")
     )
-console.log("3")
+
+    const addRentalButton = button(
+             {
+                 className: "add-button",
+                 onclick: () => window.location.hash = "rental/club/" + id.cid + "/court/" + id.crid + "/create"
+
+             },
+             "" // sem texto
+         )
+
+
         const dateInput = input({
             type: "date",
             className: "form-control mb-3",
@@ -655,23 +735,30 @@ console.log("7", URI)
         id
     )
 
-    console.log("rentals", rentalsInfo)
+    let rentalCards = []
+        let includeDropdown = true
 
-    const rentalCards = []
-    for (const rental of rentalsInfo) {
-        const userRes = await fetch(API_BASE_URL + "user/" + rental.user)
-        const userInfo = await userRes.json()
+        if (!rentalsInfo || rentalsInfo.length === 0 || rentalsInfo.status) {
+            rentalCards = [
+                div({ className: "mt-4 text-muted" }, "Ainda sem rentals")
+            ]
+            includeDropdown = false
+        } else {
+            for (const rental of rentalsInfo) {
+                const userRes = await fetch(API_BASE_URL + "user/" + rental.user)
+                const userInfo = await userRes.json()
 
-        const card = div(
-            { className: "card p-3 mb-3" },
-            div({}, "USER: " + userInfo.name),
-            div({}, "DATE: " + rental.date),
-            div({}, "DURATION: " + rental.duration),
-            a({ href: "#rental/" + rental.id }, "Ver rental")
-        )
+                const card = div(
+                    { className: "card p-3 mb-3" },
+                    div({}, "USER: " + userInfo.name),
+                    div({}, "DATE: " + rental.date),
+                    div({}, "DURATION: " + rental.duration),
+                    a({ href: "#rental/" + rental.id }, "Ver rental")
+                )
+                rentalCards.push(card)
+            }
+        }
 
-        rentalCards.push(card)
-    }
 
     const backButton = button(
         {
@@ -687,6 +774,7 @@ console.log("7", URI)
         { className: "container mt-3" },
         h1({}, "Rentals By Date"),
         dropdownSize,
+        addRentalButton,
         dateInput,
         searchButton,
         ...rentalCards,
@@ -695,6 +783,73 @@ console.log("7", URI)
 
     mainContent.appendChild(mainContainer)
 }
+
+function createRental(mainContent, navBar, id) {
+    loadNavBar(navBar)
+
+    const inputDate = input({
+            type: "datetime-local",
+            className: "form-control mb-3",
+            placeholder: "Data e hora"
+        })
+
+    const inputDuration = input({
+            type: "number",
+            className: "form-control mb-3",
+            placeholder: "Duração entre 1 e 5 horas"
+        })
+
+    const submit = input({
+            type: "submit",
+            className: "btn btn-primary",
+            value: "Criar Rental"
+        })
+
+    const form = document.createElement("form")
+    form.append(
+            div({}, "Data e Hora (yyyy-MM-ddTHH:mm)", inputDate),
+            div({}, "Duração (horas) entre 1 e 5", inputDuration),
+            submit
+    )
+
+    form.addEventListener("submit", async (e) => {
+            e.preventDefault()
+
+            const date = inputDate.value.trim()
+            const duration = parseInt(inputDuration.value.trim())
+            const token = localStorage.getItem("token")
+
+           if (!token) return alert("Não estás autenticado.")
+           if (!date || isNaN(duration)) return alert("Preenche todos os campos corretamente.")
+
+           const options = {
+               method: "POST",
+               headers: {
+                   "Content-Type": "application/json",
+                   "Authorization": "Bearer " + token
+               },
+               body: JSON.stringify({ date, duration })
+           }
+
+           const res = await fetch(API_BASE_URL + "rental", options)
+           if (!res.ok) {
+               const err = await res.text()
+               alert("Erro ao criar rental: " + err)
+               return
+           }
+
+           // Redirecionar para a lista de rentals (ajusta o hash conforme necessário)
+           window.location.hash = "home"
+       })
+
+       const container = div(
+           { className: "container mt-3" },
+           h1({}, "Criar Rental"),
+           form
+       )
+
+       mainContent.replaceChildren(container)
+   }
 
 async function getRental(mainContent, navBar, id) {
     console.log("getRental")
@@ -868,7 +1023,9 @@ export const handlers = {
     getUser,
     getListOfRentalsByUser,
     getAvailableHours,
-    createClub
+    createClub,
+    createCourt,
+    createRental
 }
 
 export default handlers

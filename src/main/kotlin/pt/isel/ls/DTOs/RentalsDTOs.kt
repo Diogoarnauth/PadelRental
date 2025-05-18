@@ -4,7 +4,6 @@ import pt.isel.ls.webApi.model.Rental
 
 @Serializable
 data class NewRentalRequest(
-    val user: Int,
     val cid: Int,
     val crid: Int,
     @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")  // Formato esperado
