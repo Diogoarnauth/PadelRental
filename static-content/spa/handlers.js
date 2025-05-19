@@ -861,6 +861,175 @@ function createRental(mainContent, navBar, id) {
        mainContent.replaceChildren(container)
    }
 
+
+async function deleteRental(mainContent, navBar, id) {
+    loadNavBar(navBar)
+
+    console.log("entrou na deleteRental")
+
+    const token = "51454620-c5f7-4a03-9661-b8c3a3af5afc"
+    const rid = id.rid // ID da rental a eliminar
+
+    if (!token) return alert("Não estás autenticado.")
+
+    const confirmed = confirm("Tens a certeza que queres apagar esta rental?")
+    if (!confirmed) return
+
+    console.log("RID:", rid)
+    console.log("DELETE URL:", `${API_BASE_URL}rental/${rid}`)
+
+    let cid, crid
+    try {
+        // Primeiro buscar a rental para obter cid e crid
+        const rentalRes = await fetch(`${API_BASE_URL}rental/${rid}`)
+        if (!rentalRes.ok) {
+            const errText = await rentalRes.text()
+            alert("Erro ao obter rental: " + errText)
+            return
+        }
+
+        const rental = await rentalRes.json()
+        cid = rental.cid
+        crid = rental.crid
+
+
+
+        // Agora fazer o DELETE
+        const res = await fetch(`${API_BASE_URL}rental/${rid}`, {
+            method: "DELETE",
+            headers: {
+                "Authorization": "Bearer " + token
+            }
+        })
+
+        if (!res.ok) {
+            const err = await res.text()
+            alert("Erro ao apagar rental: " + err)
+            return
+        }
+
+        alert("Rental apagado com sucesso.")
+        // Redirecionar para a lista de rentals do court
+        window.location.hash = `rental/club/${cid}/court/${crid}`
+
+    } catch (err) {
+        alert("Erro ao comunicar com o servidor.")
+        console.error(err)
+    }
+}
+
+async function updateRental(mainContent, navBar, id) {
+    loadNavBar(navBar)
+
+    console.log("entrou na updateRental")
+
+    const token = "51454620-c5f7-4a03-9661-b8c3a3af5afc"
+    const rid = id.rid
+
+    if (!token) {
+        alert("Não estás autenticado.")
+        return
+    }
+
+    console.log("GET URL", `${API_BASE_URL}rental/${rid}`)
+
+    // Buscar a rental atual
+    let rental
+    try {
+        const res = await fetch(`${API_BASE_URL}rental/${rid}`)
+        if (!res.ok) {
+            const errText = await res.text()
+            alert("Erro ao obter rental: " + errText)
+            return
+        }
+        rental = await res.json()
+    } catch (err) {
+        alert("Erro ao comunicar com o servidor.")
+        console.error(err)
+        return
+    }
+
+    console.log("vai criar o formulario de edição")
+
+    // Criar formulário de edição
+    const dateInput = input({
+        className: "form-control",
+        type: "datetime-local",
+        value: rental.date.slice(0, 16), // cortar milissegundos
+    })
+
+    const durationInput = input({
+        className: "form-control",
+        type: "number",
+        value: rental.duration,
+        min: 1
+    })
+
+    const submitButton = button({
+        className: "btn btn-primary mt-3",
+        onclick: async () => {
+            const updatedRental = {
+                id: rental.id,
+                user: rental.user,
+                cid: rental.cid,
+                crid: rental.crid,
+                date: dateInput.value,
+                duration: parseInt(durationInput.value)
+            }
+
+            try {
+                const updateRes = await fetch(`${API_BASE_URL}rental/${rid}`, {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": "Bearer " + token
+                    },
+                    body: JSON.stringify(updatedRental)
+                })
+
+                if (!updateRes.ok) {
+                    const errText = await updateRes.text()
+                    alert("Erro ao atualizar rental: " + errText)
+                    return
+                }
+
+                alert("Rental atualizada com sucesso.")
+                window.location.hash = `rental/${rid}`
+
+            } catch (err) {
+                alert("Erro ao comunicar com o servidor.")
+                console.error(err)
+            }
+        }
+    }, "Guardar alterações")
+
+    const cancelButton = button({
+        className: "btn btn-secondary mt-3 ms-2",
+        onclick: () => {
+            window.location.hash = `rental/${rid}`
+        }
+    }, "Cancelar")
+
+    // Criar o formulário completo
+    const form = div(
+        { className: "container mt-3" },
+        h1({}, "Editar Rental"),
+        div({ className: "mb-3" },
+            h2({ className: "h5" }, "Data:"),
+            dateInput
+        ),
+        div({ className: "mb-3" },
+            h2({ className: "h5" }, "Duração (min):"),
+            durationInput
+        ),
+        div({}, submitButton, cancelButton)
+    )
+
+    mainContent.replaceChildren(form)
+}
+
+
+
 async function getRental(mainContent, navBar, id) {
     console.log("getRental")
     loadNavBar(navBar)
@@ -877,6 +1046,8 @@ async function getRental(mainContent, navBar, id) {
 
      const courtRes = await fetch(API_BASE_URL + "courts/" + "court/" + rentalInfo.crid)
     const courtInfo = await courtRes.json()
+    console.log("rental id:", rentalInfo.id)
+
 
     const rentalDetails = div(
         {},
@@ -907,12 +1078,35 @@ async function getRental(mainContent, navBar, id) {
         "Ver User details"
     )
 
+
+    const  deleteRentalButton = button(
+        {
+            className: "btn btn-secondary mt-3",
+            onclick: () => {
+                window.location.hash = `rental/${rentalInfo.id}/eraser/user/${rentalInfo.user}`
+            }
+        },
+        "Apagar esta rental"
+    )
+
+    const updateRentalButton =  button(
+        {
+            className : "btn btn-secondary mt-3",
+            onclick: () => {
+                window.location.hash = `rental/${rentalInfo.id}/update`
+            }
+        },
+        "Editar esta rental"
+    )
+
     const container = div(
         { className: "container mt-3" },
         h1({}, "Detalhes do Rental"),
         rentalDetails,
         backCourtButton,
-        backUserButton
+        backUserButton,
+        deleteRentalButton,
+        updateRentalButton
     )
 
     mainContent.replaceChildren(container)
@@ -1035,7 +1229,9 @@ export const handlers = {
     getAvailableHours,
     createClub,
     createCourt,
-    createRental
+    createRental,
+    deleteRental,
+    updateRental
 }
 
 export default handlers
