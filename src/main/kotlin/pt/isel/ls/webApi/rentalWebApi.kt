@@ -30,7 +30,7 @@ class RentalWebApi(private val rentalService: RentalService) {
     )
 
     fun updateRental(req: Request): Response {
-        println("updateRental")
+        println("updateRentalllllllllllllllllllllllllllllllllllll")
 
         val token = req.header("Authorization")?.removePrefix("Bearer ")?.trim()
 

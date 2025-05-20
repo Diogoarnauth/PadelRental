@@ -978,14 +978,14 @@ async function updateRental(mainContent, navBar, id) {
             }
 
             try {
-                const updateRes = await fetch(`${API_BASE_URL}rental/${rid}`, {
-                    method: "PUT",
-                    headers: {
-                        "Content-Type": "application/json",
-                        "Authorization": "Bearer " + token
-                    },
-                    body: JSON.stringify(updatedRental)
-                })
+              const updateUrl = `${API_BASE_URL}rental/${rid}?date=${encodeURIComponent(dateInput.value)}&duration=${durationInput.value}`
+
+              const updateRes = await fetch(updateUrl, {
+                  method: "POST",
+                  headers: {
+                      "Authorization": "Bearer " + token
+                  }
+              })
 
                 if (!updateRes.ok) {
                     const errText = await updateRes.text()
@@ -1019,7 +1019,7 @@ async function updateRental(mainContent, navBar, id) {
             dateInput
         ),
         div({ className: "mb-3" },
-            h2({ className: "h5" }, "Duração (min):"),
+            h2({ className: "h5" }, "Duração (horas) entre 1 e 5"),
             durationInput
         ),
         div({}, submitButton, cancelButton)
