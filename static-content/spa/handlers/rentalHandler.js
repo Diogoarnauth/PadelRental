@@ -337,7 +337,7 @@ function createRental(mainContent, navBar, id) {
        mainContent.replaceChildren(container)
    }
 
-//tudo daqui para baixo
+
 async function deleteRental(mainContent, navBar, id) {
     loadNavBar(navBar)
 
@@ -355,16 +355,23 @@ async function deleteRental(mainContent, navBar, id) {
     console.log("DELETE URL:", `${API_BASE_URL}rental/${rid}`)
 
     let cid, crid
-    try {
+
         // Primeiro buscar a rental para obter cid e crid
         const rentalRes = await fetch(`${API_BASE_URL}rental/${rid}`)
-        if (!rentalRes.ok) {
+        /*if (!rentalRes.ok) {
             const errText = await rentalRes.text()
             alert("Erro ao obter rental: " + errText)
             return
-        }
+        }*/
+        console.log("rentalRes", rentalRes)
 
         const rental = await rentalRes.json()
+
+          if (rental.message) {
+            alert(`${rental.message}`);
+            return
+        }
+        console.log("rental", rental)
         cid = rental.cid
         crid = rental.crid
 
@@ -377,23 +384,15 @@ async function deleteRental(mainContent, navBar, id) {
                 "Authorization": "Bearer " + token
             }
         })
-
-        if (!res.ok) {
-            const err = await res.text()
-            alert("Erro ao apagar rental: " + err)
-            return
-        }
+        console.log("resssss", res)
 
         alert("Rental apagado com sucesso.")
         // Redirecionar para a lista de rentals do court
         window.location.hash = `rental/club/${cid}/court/${crid}`
 
-    } catch (err) {
-        alert("Erro ao comunicar com o servidor.")
-        console.error(err)
-    }
 }
 
+//tudo daqui para baixo
 async function updateRental(mainContent, navBar, id) {
     loadNavBar(navBar)
 
@@ -411,19 +410,18 @@ async function updateRental(mainContent, navBar, id) {
 
     // Buscar a rental atual
     let rental
-    try {
-        const res = await fetch(`${API_BASE_URL}rental/${rid}`)
-        if (!res.ok) {
-            const errText = await res.text()
-            alert("Erro ao obter rental: " + errText)
-            return
-        }
-        rental = await res.json()
-    } catch (err) {
-        alert("Erro ao comunicar com o servidor.")
-        console.error(err)
-        return
-    }
+
+    const res = await fetch(`${API_BASE_URL}rental/${rid}`)
+
+    rental = await res.json()
+
+    console.log("rental", rental)
+
+            if (rental.message) {
+                alert(`${rental.message}`);
+                return;
+            }
+
 
     console.log("vai criar o formulario de edição")
 
@@ -462,12 +460,12 @@ async function updateRental(mainContent, navBar, id) {
                       "Authorization": "Bearer " + token
                   }
               })
+              const updatedRentalJson = await updateRes.json()
 
-                if (!updateRes.ok) {
-                    const errText = await updateRes.text()
-                    alert("Erro ao atualizar rental: " + errText)
-                    return
-                }
+                 if (updatedRentalJson.message) {
+                    alert(`${updatedRentalJson.message}`);
+                    return;
+                 }
 
                 alert("Rental atualizada com sucesso.")
                 window.location.hash = `rental/${rid}`
@@ -513,12 +511,24 @@ async function getRental(mainContent, navBar, id) {
     const rid = id.rid
     const rentalRes = await fetch(API_BASE_URL + "rental/" + rid)
     const rentalInfo = await rentalRes.json()
+     if (rentalInfo.message) {
+                    alert(`${rentalInfo.message}`);
+                    return;
+                }
 
     const userRes = await fetch(API_BASE_URL + "user/" + rentalInfo.user)
     const userInfo = await userRes.json()
+     if (userInfo.message) {
+                    alert(`${userInfo.message}`);
+                    return;
+                }
 
     const clubRes = await fetch(API_BASE_URL + "club/" + rentalInfo.cid)
     const clubInfo = await clubRes.json()
+     if (clubInfo.message) {
+                    alert(`${clubInfo.message}`);
+                    return;
+                }
 
      const courtRes = await fetch(API_BASE_URL + "courts/" + "court/" + rentalInfo.crid)
     const courtInfo = await courtRes.json()
