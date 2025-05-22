@@ -11,8 +11,15 @@ async function getUser(mainContent, navBar, id) {
     loadNavBar(navBar)
 
     const uid = id.id
-    const userRes = await fetch(API_BASE_URL + "user/" + uid)
-    const userInfo = await userRes.json()
+
+        const userRes = await fetch(API_BASE_URL + "user/" + uid)
+        const userInfo = await userRes.json()
+
+    if (userInfo.status === 404 && userInfo.message) {
+        alert(`${userInfo.message}`);
+        return;
+    }
+
 
     const userDetails = div(
         {},

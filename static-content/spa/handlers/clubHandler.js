@@ -1,7 +1,5 @@
 import { div, h1, h2, createNavBar, footer, span, h5, br, a, button, select, option, input} from "../DSL.js"
 
-//const API_BASE_URL = "http://localhost:8080/"
-
 let iClubsList = 0
 let clubsListSize = 3
 
@@ -68,7 +66,6 @@ async function getClubByName(mainContent, navBar, name) {
         resultDiv // container onde inserimos os resultados
     )
 
-    // Se houver erro (ex: skip inválido ou clube inexistente)
     if (clubsInfo.status === 400) {
         resultDiv.replaceChildren(
             h2({ className: "text-danger" }, `Club "${name}" not found.`),
@@ -163,6 +160,12 @@ async function getClub(mainContent, navBar, id) {
     const cid = id.cid
     const clubRes = await fetch(API_BASE_URL + "club/" + cid)
     const clubInfo = await clubRes.json()
+    console.log("clubInfo", clubInfo)
+
+        if (clubInfo.status === 404 && clubInfo.message) {
+            alert(`${clubInfo.message}`);
+            return;
+        }
 
     const userRes = await fetch(API_BASE_URL + "user/" + clubInfo.owner)
     const userInfo = await userRes.json()
@@ -227,14 +230,17 @@ function createClub(mainContent, navBar) {
         }
 
         const res = await fetch(API_BASE_URL + "clubs", options)
-        if (!res.ok) {
-            const error = await res.text()
-            alert("Erro ao criar clube: " + error)
-            return
-        }
+
+        const resJson = await res.json()
+
+         console.log("resJson", resJson)
+                if (resJson.status === 400 && resJson.message) {
+                    alert(`${resJson.message}`);
+                }
 
         window.location.hash = "clubs"
     })
+
 
     const container = div(
         { className: "container mt-3" },

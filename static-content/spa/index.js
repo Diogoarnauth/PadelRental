@@ -8,7 +8,6 @@ window.addEventListener('load', loadHandler)
 window.addEventListener('hashchange', hashChangeHandler)
 
 function loadHandler(){
-
     router.addRouteHandler("home", handlers.getHome)
     router.addRouteHandler("clubs", handlers.club.getClubs)
     router.addRouteHandler("club/create", handlers.club.createClub)

@@ -1,7 +1,5 @@
 import { div, h1, h2, createNavBar, footer, span, h5, br, a, button, select, option, input} from "../DSL.js"
 
-//const API_BASE_URL = "http://localhost:8080/"
-
 let iCourtRentalList = 0
 let iUserRentalList = 0
 
@@ -31,72 +29,6 @@ import {
     loadNavBar,
     pagination,
 } from "../utils.js"
-
-
-/*
-function loadNavBar (navBar){
-    let refs = [
-        { href: '#home', text: 'Home', className: 'myNavLinkClass' },
-        { href: '#clubs', text: 'Clubs', className: 'myNavLinkClass' }
-    ]
-    createNavBar(refs, navBar)
-
-}
-
-async function pagination(uri, listSize, incDec, mainContent, fun, i, navBar, id){
-    console.log("<PAGINATION> listSize", listSize)
-    console.log("<PAGINATION> i", i)
-    console.log("0")
-
-    const skip = i * listSize;
-    console.log("skip", skip)
-    console.log("skip", uri + "skip=" + skip + "&limit=" + listSize)
-    const data = await fetch(uri + "skip=" + skip + "&limit=" + listSize);
-
-    console.log("data", data)
-
-    const info = await data.json();
-    console.log("1")
-
-    const container = document.createElement("div");
-    container.className = "container";
-console.log("2")
-    const secondSkip = skip + listSize;
-    const secondData = await fetch(uri + "skip=" + secondSkip + "&limit=" + listSize);
-    const secondInfo = await secondData.json();
-
-    console.log("secondInfo",secondInfo)
-
-    if(secondInfo.length){
-        console.log("dentro da condição butão next")
-
-        const buttonNext = document.createElement("button");
-        buttonNext.textContent = "Next";
-        buttonNext.className = "btn btn-secondary mt-3";
-        buttonNext.onclick = () => {
-            incDec(true)
-            console.log("haiuwfWIUFHAWOFAWOF", navBar, id)
-            fun(mainContent , navBar, id);  // Chama a função novamente com o valor atualizado de i
-        };
-        container.appendChild(buttonNext);
-    }
-    console.log("3")
-
-    if(i > 0){
-        const buttonPrevious = document.createElement("button");
-        buttonPrevious.textContent = "Previous";
-        buttonPrevious.className = "btn btn-secondary mt-3";
-        buttonPrevious.onclick = () => {
-            incDec()
-            fun(mainContent, navBar, id);  // Chama a função novamente com o valor atualizado de i
-        };
-        container.appendChild(buttonPrevious);
-    }
-console.log("4")
-    mainContent.replaceChildren(container);
-    return info// Retorna o valor atualizado de i
-}
-*/
 
 async function getAvailableHours(mainContent, navBar, id) {
     loadNavBar(navBar)
@@ -129,13 +61,15 @@ async function getAvailableHours(mainContent, navBar, id) {
                 console.log("Fetching available hours from:", uri)
 
                 const res = await fetch(uri)
-                if (!res.ok) {
-                    alert("Failed to fetch available hours.")
-                    return
-                }
+
 
                 availableHours = await res.json()
                 console.log("availableHours:", availableHours)
+
+                if (availableHours.message) {
+                  alert(`${availableHours.message}`);
+                  return;
+              }
 
                 // Renderiza as horas disponíveis
                 renderAvailableHours()
@@ -183,7 +117,7 @@ async function getAvailableHours(mainContent, navBar, id) {
 
 
 
-async function getRentalsCourt(mainContent, navBar, id) {
+async function getRentalsCourt(mainContent, navBar, id) { //erro associado á data
     loadNavBar(navBar)
 
     const cid = id.cid
@@ -286,6 +220,10 @@ console.log("7", URI)
                 const userRes = await fetch(API_BASE_URL + "user/" + rental.user)
                 const userInfo = await userRes.json()
 
+                console.log("userInfo", userInfo)
+
+
+
                 const card = div(
                     { className: "card p-3 mb-3" },
                     div({}, "USER: " + userInfo.name),
@@ -377,12 +315,12 @@ function createRental(mainContent, navBar, id) {
            }
             console.log("API_BASE_URL",API_BASE_URL + "rental" )
            const res = await fetch(API_BASE_URL + "rental", options)
-           if (!res.ok) {
-           console.log("correu mal")
-               const err = await res.text()
-               alert("Erro ao criar rental: " + err)
-               return
-           }
+           const resJson = await res.json()
+           console.log("resJson", resJson)
+
+            if (resJson.message) {
+                 alert(`${resJson.message}`);
+            }
 
            console.log("correu bem")
 
@@ -399,7 +337,7 @@ function createRental(mainContent, navBar, id) {
        mainContent.replaceChildren(container)
    }
 
-
+//tudo daqui para baixo
 async function deleteRental(mainContent, navBar, id) {
     loadNavBar(navBar)
 

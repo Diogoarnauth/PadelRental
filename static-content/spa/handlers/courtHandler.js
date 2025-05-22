@@ -1,9 +1,5 @@
 import { div, h1, h2, createNavBar, footer, span, h5, br, a, button, select, option, input} from "../DSL.js"
 
-/*
-const API_BASE_URL = "http://localhost:8080/"
-*/
-
 let iCourtsList = 0
 let courtsListSize = 3
 
@@ -27,72 +23,7 @@ function incDecCourtsPage(valid){ // valid -> inc, !valid -> dec
         iCourtsList = iCourtsList - 1
     }
 }
-/*
 
-function loadNavBar (navBar){
-    let refs = [
-        { href: '#home', text: 'Home', className: 'myNavLinkClass' },
-        { href: '#clubs', text: 'Clubs', className: 'myNavLinkClass' }
-    ]
-    createNavBar(refs, navBar)
-
-}
-
-async function pagination(uri, listSize, incDec, mainContent, fun, i, navBar, id){
-    console.log("<PAGINATION> listSize", listSize)
-    console.log("<PAGINATION> i", i)
-    console.log("0")
-
-    const skip = i * listSize;
-    console.log("skip", skip)
-    console.log("skip", uri + "skip=" + skip + "&limit=" + listSize)
-    const data = await fetch(uri + "skip=" + skip + "&limit=" + listSize);
-
-    console.log("data", data)
-
-    const info = await data.json();
-    console.log("1")
-
-    const container = document.createElement("div");
-    container.className = "container";
-console.log("2")
-    const secondSkip = skip + listSize;
-    const secondData = await fetch(uri + "skip=" + secondSkip + "&limit=" + listSize);
-    const secondInfo = await secondData.json();
-
-    console.log("secondInfo",secondInfo)
-
-    if(secondInfo.length){
-        console.log("dentro da condição butão next")
-
-        const buttonNext = document.createElement("button");
-        buttonNext.textContent = "Next";
-        buttonNext.className = "btn btn-secondary mt-3";
-        buttonNext.onclick = () => {
-            incDec(true)
-            console.log("haiuwfWIUFHAWOFAWOF", navBar, id)
-            fun(mainContent , navBar, id);  // Chama a função novamente com o valor atualizado de i
-        };
-        container.appendChild(buttonNext);
-    }
-    console.log("3")
-
-    if(i > 0){
-        const buttonPrevious = document.createElement("button");
-        buttonPrevious.textContent = "Previous";
-        buttonPrevious.className = "btn btn-secondary mt-3";
-        buttonPrevious.onclick = () => {
-            incDec()
-            fun(mainContent, navBar, id);  // Chama a função novamente com o valor atualizado de i
-        };
-        container.appendChild(buttonPrevious);
-    }
-console.log("4")
-    mainContent.replaceChildren(container);
-    return info// Retorna o valor atualizado de i
-}
-
-*/
 async function getCourts(mainContent, navBar, id) {
     console.log("getCourts")
     loadNavBar(navBar)
@@ -179,6 +110,11 @@ async function getCourt(mainContent, navBar, id) {
     const courtRes = await fetch(API_BASE_URL + "courts/"+ "court/" + crid)
     const courtInfo = await courtRes.json()
 
+        if (courtInfo.status === 404 && courtInfo.message) {
+            alert(`${courtInfo.message}`);
+            return;
+        }
+
     const clubRes = await fetch(API_BASE_URL + "club/" + courtInfo.cid)
     const clubInfo = await clubRes.json()
 
@@ -257,11 +193,13 @@ function createCourt(mainContent, navBar, id) {
         }
 
         const res = await fetch(API_BASE_URL + "courts", options)
-        if (!res.ok) {
-            const error = await res.text()
-            alert("Erro ao criar court: " + error)
-            return
-        }
+        const resJson = await res.json()
+
+
+         console.log("resJson", resJson)
+                if (resJson.status === 400 && resJson.message) {
+                    alert(`${resJson.message}`);
+                }
 
         window.location.hash = "court/club/" + cid
     })
