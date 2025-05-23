@@ -1,9 +1,30 @@
 package pt.isel.ls.utils
 
+import kotlin.math.max
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
+
+fun indexOfBinary(array: IntArray, value: Int, fromIndex: Int, toIndex: Int): Int {
+    require(fromIndex <= toIndex) { "fromIndex must be <= toIndex" }
+    require(fromIndex >= 0 && toIndex <= array.size) { "Indexes out of bounds" }
+
+    var low = fromIndex
+    var high = toIndex - 1
+
+    while (low <= high) {
+        val mid = (low + high).ushr(1) // avoids overflow
+        val midVal = array[mid]
+
+        when {
+            midVal < value -> low = mid + 1
+            midVal > value -> high = mid - 1
+            else -> return mid // found
+        }
+    }
+    return -(low + 1) // not found
+}
 
 class IntsTests {
     @Test
