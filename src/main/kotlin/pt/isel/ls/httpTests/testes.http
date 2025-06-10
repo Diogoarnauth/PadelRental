@@ -2,7 +2,7 @@
 @token = {{tokenUser1}}
 
 ###users tests
-GET http://localhost:8080/user/3
+GET http://localhost:8080/user/4
 
 ###
 POST http://localhost:8080/users
@@ -10,8 +10,18 @@ Content-Type: application/json
 
 {
   "name": "Joao",
-  "email": "joaoao.silva@example.com"
+  "email": "joaoao.silva@example.com",
+  "password": "oioi12"
 }
+
+###Autentication
+POST http://localhost:8080/user/authenticate
+Content-Type: application/json
+{
+  "name": "Carolina",
+  "password": "oioi1234"
+}
+
 
 
 

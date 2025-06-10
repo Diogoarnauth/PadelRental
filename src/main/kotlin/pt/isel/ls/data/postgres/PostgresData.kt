@@ -50,7 +50,8 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
                     rs.getInt("uid"),
                     rs.getString("token"),
                     rs.getString("name"),
-                    rs.getString("email")
+                    rs.getString("email"),
+                    rs.getString("password")
                 )
             } else {
                 null
@@ -58,7 +59,7 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
         }
 
 
-    override fun newUser(user: User) {  //nova versão
+    override fun newUser(user: User,  password: String) {  //nova versão
         dbOperation {
 
             val rsCheck = executeQuery(it, "SELECT COUNT(*) FROM users WHERE email = ?", user.email)
@@ -74,7 +75,8 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
                 "INSERT INTO users (token, name, email) VALUES (?, ?, ?) RETURNING uid",
                 token,
                 user.name,
-                user.email
+                user.email,
+                password
             )
             rs.next()
 
@@ -91,13 +93,29 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
                         rs.getInt("uid"),
                         rs.getString("token"),
                         rs.getString("name"),
-                        rs.getString("email")
+                        rs.getString("email"),
+                        rs.getString("password")
                     )
                 )
             }
             return@dbOperation userList
         }
 
+    override fun authenticateUser(name: String, password: String): User? =
+         dbOperation {
+            val rs = executeQuery(it, "SELECT * FROM users WHERE name = ? AND password = ?", name, password)
+            return@dbOperation if (rs.next()) {
+                User(
+                    rs.getInt("uid"),
+                    rs.getString("token"),
+                    rs.getString("name"),
+                    rs.getString("email"),
+                    rs.getString("password")
+                )
+            } else {
+                null
+            }
+        }
 
 
 
@@ -109,7 +127,8 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
                     rs.getInt("uid"),
                     rs.getString("token"),
                     rs.getString("name"),
-                    rs.getString("email")
+                    rs.getString("email"),
+                    rs.getString("password")
                 )
             } else {
                 null

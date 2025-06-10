@@ -5,15 +5,16 @@ import InvalidParameterException
 import NotFoundException
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
+import org.eclipse.jetty.util.security.Password
 import pt.isel.ls.webApi.model.*
 import java.util.*
 import java.util.regex.Pattern
 
 val users =
     mutableListOf(
-        User(1, "51454620-c5f7-4a03-9661-b8c3a3af5afc","Carolina", "carolcoelho@gmail.com"),
-        User(2, "282b0bdb-7e1a-469e-a024-c8ef4cdc3a1f","Renata", "renatacastanheira@gmail.com"),
-        User(3, "5e0f835d-da06-4440-91b9-04a9fd0b40fe","Diogo", "diogoleitao@gmail.com"),
+        User(1, "51454620-c5f7-4a03-9661-b8c3a3af5afc","Carolina", "carolcoelho@gmail.com", "oioi1234"),
+        User(2, "282b0bdb-7e1a-469e-a024-c8ef4cdc3a1f","Renata", "renatacastanheira@gmail.com", "renata12345"),
+        User(3, "5e0f835d-da06-4440-91b9-04a9fd0b40fe","Diogo", "diogoleitao@gmail.com", "diogofeioso"),
     )
 
 val clubs =
@@ -58,7 +59,7 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
         return userSearched
     }
 
-    override fun newUser(user:User){//nova versão
+    override fun newUser(user:User, password: String){//nova versão
 
         users.add(user)
 
@@ -68,6 +69,14 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
 
         return users
 
+    }
+
+    override fun authenticateUser(name: String, password: String): User? {
+        val user = users.find { it.name == name }
+        if (user == null || user.password != password) {
+            return null // ou lança uma exceção de "usuário não encontrado" ou "senha inválida"
+        }
+        return user
     }
 
     override fun validateToken(token: String?): User? {

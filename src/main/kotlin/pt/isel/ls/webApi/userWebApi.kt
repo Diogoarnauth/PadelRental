@@ -15,7 +15,8 @@ class UserWebApi(private val userService: UserService) {
 
     val userRoutes = routes(
         "user/{id}" bind GET to ::getUser,
-        "users" bind Method.POST to ::newUser
+        "users" bind Method.POST to ::newUser,
+        "user/authenticate" bind Method.POST to ::authenticateUser
     )
 
     fun getUser(req: Request): Response {
@@ -43,7 +44,7 @@ class UserWebApi(private val userService: UserService) {
         val userReq = Json.decodeFromString<UserRequest>(req.bodyString())
         println(userReq)
         return try {
-            val newUser = userService.newUser(userReq.name,userReq.email)
+            val newUser = userService.newUser(userReq.name,userReq.email, userReq.password)
 
             val userRes = Json.encodeToString<UserAuthentication>(toUserAuthentication(newUser[1].toInt(), newUser[0]))
 
@@ -57,5 +58,22 @@ class UserWebApi(private val userService: UserService) {
         }
 
     }
+
+    fun authenticateUser(req: Request): Response {
+        val userReq = Json.decodeFromString<UserRequest>(req.bodyString())
+        return try {
+            val user = userService.authenticateUser(userReq.name, userReq.password)
+            val userRes = Json.encodeToString(UserAuthentication(user[1].toInt(), user[0]))
+
+            Response(OK)
+                .header("Content-Type", "application/json")
+                .body(userRes)
+        } catch (e: ServiceException) {
+            Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
+                .header("content-type", "application/json")
+                .body(Json.encodeToString(e.toErrorMessage()))
+        }
+    }
+
 }
 
