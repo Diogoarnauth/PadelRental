@@ -14,6 +14,6 @@ interface IUserData {
 
     fun getAllUsers():MutableList<User>
 
-    fun authenticateUser(name: String, password: String): User?
+    fun authenticateUser(email: String, password: String): User?
 
 }

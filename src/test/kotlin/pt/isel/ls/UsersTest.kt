@@ -4,6 +4,7 @@ import AlreadyExistsException
 import MissingParameterException
 import NotFoundException
 import UserService
+import org.testng.annotations.Test
 import pt.isel.ls.data.dataMem.*
 import pt.isel.ls.webApi.model.User
 import kotlin.test.*
@@ -39,7 +40,7 @@ class UserTest {
 
     @Test
     fun newUserSuccess() {
-        val result = userService.newUser("Joana", "joana.exemplo@gmail.com")
+        val result = userService.newUser("Joana", "joana.exemplo@gmail.com","banana")
         assertEquals(2, result.size)
         assertTrue(result[0].isNotBlank()) // token
         assertEquals((users.last().uid).toString(), result[1]) // user id
@@ -48,7 +49,7 @@ class UserTest {
     @Test
     fun newUserFailureByExistingEmail() {
         val exception = assertFailsWith<AlreadyExistsException> {
-            userService.newUser("Roberta", "carolcoelho@gmail.com")
+            userService.newUser("Roberta", "carolcoelho@gmail.com", "banana")
         }
         assertEquals("User already exists.", exception.message)
     }
@@ -56,7 +57,7 @@ class UserTest {
     @Test
     fun newUserFailureByInvalidEmailFormat() {
         val exception = assertFailsWith<MissingParameterException> {
-            userService.newUser("Invalido", "joana.com.pt")
+            userService.newUser("Invalido", "joana.com.pt", "banana")
         }
         assertEquals("Invalid email", exception.message)
     }
@@ -64,7 +65,7 @@ class UserTest {
     @Test
     fun newUserFailureByBlankFields() {
         val exception = assertFailsWith<MissingParameterException> {
-            userService.newUser("", "")
+            userService.newUser("", "", "")
         }
         assertEquals("Missing or invalid user name or email", exception.message)
     }

@@ -101,9 +101,9 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
             return@dbOperation userList
         }
 
-    override fun authenticateUser(name: String, password: String): User? =
+    override fun authenticateUser(email: String, password: String): User? =
          dbOperation {
-            val rs = executeQuery(it, "SELECT * FROM users WHERE name = ? AND password = ?", name, password)
+            val rs = executeQuery(it, "SELECT * FROM users WHERE email = ? AND password = ?", email, password)
             return@dbOperation if (rs.next()) {
                 User(
                     rs.getInt("uid"),

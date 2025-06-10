@@ -9,7 +9,7 @@ data class UserRequest(val name: String, val email: String, val password: String
 data class UserResponse(val uid: Int, val name: String, val email: String, val token: String) //getUser
 
 @Serializable
-data class UserAuthentication (val uid: Int, val token: String) //newUser
+data class UserAuthentication ( val uid: Int, val token: String) //newUser
 
 
 
@@ -20,6 +20,6 @@ fun toUserResponse(uid:Int, name: String, email: String, token: String) = UserRe
 
 
 //função associada ao UserAuthentication
-fun toUserAuthentication(uid: Int, token: String) = UserAuthentication(
+fun toUserAuthentication( uid: Int, token: String) = UserAuthentication(
     uid, token
 )

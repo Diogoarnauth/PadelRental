@@ -16,7 +16,7 @@ class UserWebApi(private val userService: UserService) {
     val userRoutes = routes(
         "user/{id}" bind GET to ::getUser,
         "users" bind Method.POST to ::newUser,
-        "user/authenticate" bind Method.POST to ::authenticateUser
+        "user/authenticate/email/{email}/password/{password}" bind GET to ::authenticateUser
     )
 
     fun getUser(req: Request): Response {
@@ -60,10 +60,11 @@ class UserWebApi(private val userService: UserService) {
     }
 
     fun authenticateUser(req: Request): Response {
-        val userReq = Json.decodeFromString<UserRequest>(req.bodyString())
+        val email = req.path("email").toString()
+        val password = req.path("password").toString()
         return try {
-            val user = userService.authenticateUser(userReq.name, userReq.password)
-            val userRes = Json.encodeToString(UserAuthentication(user[1].toInt(), user[0]))
+            val user = userService.authenticateUser(email, password)
+            val userRes = Json.encodeToString(UserAuthentication(user.uid, user.token))
 
             Response(OK)
                 .header("Content-Type", "application/json")

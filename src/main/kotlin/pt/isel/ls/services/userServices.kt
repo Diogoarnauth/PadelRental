@@ -33,18 +33,15 @@ class UserService(private val userData: IUserData){
         return idAndToken
     }
 
-    fun authenticateUser(name: String, password: String): List<String> {
-        if (name.isBlank() || password.isBlank()) {
+    fun authenticateUser(email: String, password: String): User {
+        if (email.isBlank() || password.isBlank()) {
             throw MissingParameterException("Missing or invalid user name or password")
         }
 
-        val user = userData.getAllUsers().find { it.name == name } ?: throw NotFoundException("User not found")
+        val userInfo = userData.authenticateUser(email, password) ?: throw NotFoundException("Email or Password incorrect")
 
-        // Aqui deves verificar se a password fornecida é a correta.
-        // No exemplo, estamos a verificar que a password é válida. Em produção, faz-se uma comparação segura (hashing de passwords)
-        if (user.password != password) throw InvalidParameterException("Invalid password")
+        return userInfo
 
-        return listOf(user.token, user.uid.toString()) // Retorna o token e o id
     }
 
 }
