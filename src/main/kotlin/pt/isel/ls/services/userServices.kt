@@ -39,6 +39,7 @@ class UserService(private val userData: IUserData){
         }
 
         val userInfo = userData.authenticateUser(email, password) ?: throw NotFoundException("Email or Password incorrect")
+        println("userInfo $userInfo")
 
         return userInfo
 

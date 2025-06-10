@@ -60,11 +60,159 @@ function getHome(mainContent, navBar) {
 
     mainContent.replaceChildren(divElement)
 }
+export function login(mainContent, navBar) {
+    loadNavBar(navBar)
+
+    const usernameInput = input({
+        id: "username",
+        placeholder: "Username",
+        className: "form-control mb-3"
+    })
+
+    const passwordInput = input({
+        id: "password",
+        type: "password",
+        placeholder: "Password",
+        className: "form-control mb-3"
+    })
+
+    const loginBtn = button(
+        {
+            id: "loginButton",
+            className: "btn btn-primary",
+            onclick: async () => {
+                const email = usernameInput.value.trim()  // O campo de username aqui é o e-mail
+                const password = passwordInput.value.trim()
+
+                if (!email || !password) {
+                    alert("Preenche todos os campos.")
+                    return
+                }
+
+                // Faz o pedido à API com a URL correta
+                const res = await fetch(API_BASE_URL + `user/authenticate/email/${email}/password/${password}`, {
+                    method: "GET",
+                    headers: { "Content-Type": "application/json" }
+                })
+
+                const json = await res.json()
+
+                if (json.message) {
+                    // Se a resposta contiver uma mensagem de erro, mostramos o alerta
+                    alert(json.message)
+                    return
+                }
+
+                // Se a resposta for válida, guardamos o token e uid no localStorage
+                localStorage.setItem("token", json.token)
+                localStorage.setItem("uid", json.uid)
+                alert("Login efetuado com sucesso!")
+
+                // Redireciona para a página home
+                window.location.hash = "home"
+            }
+        },
+        "Login"
+    )
+
+    const signupBtn = button(
+        {
+            id: "signupButton",
+            className: "btn btn-secondary mt-2",
+            onclick: () => {
+                window.location.hash = "signup"
+            }
+        },
+        "Signup"
+    )
+
+    const container = div(
+        { className: "container mt-3" },
+        h2({}, "Login into your account"),
+        usernameInput,
+        passwordInput,
+        loginBtn,
+        h5({ className: "mt-3" }, "Don't have an account yet? Create one now!"),
+        signupBtn
+    )
+
+    mainContent.replaceChildren(container)
+}
+
+export function signup(mainContent, navBar) {
+    loadNavBar(navBar)
+
+    const nameInput = input({
+        id: "name",
+        placeholder: "Name",
+        className: "form-control mb-3"
+    })
+
+    const passwordInput = input({
+        id: "password",
+        type: "password",
+        placeholder: "Password",
+        className: "form-control mb-3"
+    })
+
+    const emailInput = input({
+        id: "email",
+        placeholder: "Email",
+        className: "form-control mb-3"
+    })
+
+    const signupBtn = button(
+        {
+            className: "btn btn-primary mt-2",
+            onclick: async () => {
+                const name = nameInput.value.trim()
+                const email = emailInput.value.trim()
+                const password = passwordInput.value.trim()
+
+                if (!name || !email || !password) {
+                    alert("Preenche todos os campos.")
+                    return
+                }
+
+                // Enviar os dados para a API
+                const res = await fetch(API_BASE_URL + "users", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ name, email, password })
+                })
+
+                const json = await res.json()
+
+                if (json.message) {
+                    alert(json.message)
+                    return
+                }
+
+                alert("Conta criada com sucesso!")
+                window.location.hash = "login"
+            }
+        },
+        "Signup"
+    )
+
+    const container = div(
+        { className: "container mt-3" },
+        h2({}, "Create your account"),
+        nameInput,
+        passwordInput,
+        emailInput,
+        signupBtn
+    )
+
+    mainContent.replaceChildren(container)
+}
 
 
 
 export const handlers = {
     getHome,
+    login,
+    signup,
     user,
     club,
     court,

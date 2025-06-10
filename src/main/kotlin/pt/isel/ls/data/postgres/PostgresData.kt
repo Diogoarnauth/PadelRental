@@ -61,7 +61,6 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
 
     override fun newUser(user: User,  password: String) {  //nova versão
         dbOperation {
-
             val rsCheck = executeQuery(it, "SELECT COUNT(*) FROM users WHERE email = ?", user.email)
             rsCheck.next()
             if (rsCheck.getInt(1) > 0) {
@@ -72,7 +71,7 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
             val token = UUID.randomUUID().toString()
             val rs = executeQuery(
                 it,
-                "INSERT INTO users (token, name, email) VALUES (?, ?, ?) RETURNING uid",
+                "INSERT INTO users (token, name, email, password) VALUES (?, ?, ?, ?) RETURNING uid",
                 token,
                 user.name,
                 user.email,
