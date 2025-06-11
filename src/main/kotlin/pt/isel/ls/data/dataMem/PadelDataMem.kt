@@ -1,14 +1,12 @@
 package pt.isel.ls.data.dataMem
 
-import AlreadyExistsException
 import InvalidParameterException
-import NotFoundException
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
-import org.eclipse.jetty.util.security.Password
-import pt.isel.ls.webApi.model.*
-import java.util.*
-import java.util.regex.Pattern
+import pt.isel.ls.webApi.model.Club
+import pt.isel.ls.webApi.model.Court
+import pt.isel.ls.webApi.model.Rental
+import pt.isel.ls.webApi.model.User
 
 val users =
     mutableListOf(

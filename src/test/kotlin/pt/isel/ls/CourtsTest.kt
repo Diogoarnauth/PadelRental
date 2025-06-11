@@ -7,6 +7,7 @@ import MissingParameterException
 import NotFoundException
 import TokenNotValidException
 import UnauthorizedException
+import org.testng.annotations.Test
 import pt.isel.ls.data.dataMem.*
 import pt.isel.ls.webApi.model.Court
 import kotlin.test.*

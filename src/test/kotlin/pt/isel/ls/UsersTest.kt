@@ -4,12 +4,16 @@ import AlreadyExistsException
 import MissingParameterException
 import NotFoundException
 import UserService
+import org.testng.Assert.assertEquals
+import org.testng.Assert.assertTrue
 import org.testng.annotations.Test
-import pt.isel.ls.data.dataMem.*
+import pt.isel.ls.data.dataMem.IUserData
+import pt.isel.ls.data.dataMem.PadelDataMem
+import pt.isel.ls.data.dataMem.users
 import pt.isel.ls.webApi.model.User
-import kotlin.test.*
+import kotlin.test.assertFailsWith
 
-class UserTest {
+class UsersTest {
 
     private val usersData = PadelDataMem() as IUserData
     private val userService = UserService(usersData)

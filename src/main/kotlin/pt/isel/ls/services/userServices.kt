@@ -1,5 +1,4 @@
 import pt.isel.ls.data.dataMem.IUserData
-import pt.isel.ls.data.dataMem.users
 import pt.isel.ls.webApi.model.User
 import java.util.*
 

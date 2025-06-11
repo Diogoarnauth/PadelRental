@@ -7,6 +7,7 @@ import RentalService
 import TokenNotValidException
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
+import org.testng.annotations.Test
 import pt.isel.ls.data.dataMem.*
 import pt.isel.ls.webApi.model.Rental
 import kotlin.test.*
