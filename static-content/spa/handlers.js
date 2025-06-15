@@ -15,9 +15,23 @@ let oldDate = 1
 
 function getHome(mainContent, navBar) {
     console.log("getHome")
+    const id = localStorage.getItem('id') || null;
+    console.log("id", id)
+    const email = localStorage.getItem('email') || null;
 
-    loadNavBar(navBar)
 
+    let refs = [
+        { href: '#home', text: 'Home', className: 'myNavLinkClass' },
+        { href: '#clubs', text: 'Clubs', className: 'myNavLinkClass' },
+    ]
+
+    if (id == null) {
+        refs.push({ href: '#login', text: 'Login', className: 'myNavLinkClass' })
+    } else {
+        refs.push({ href: '#home', text: 'Logout', className: 'myNavLinkClass', onclick: logoutHandler })
+    }
+
+    createNavBar(refs, navBar)
 
     const footerElement = footer(
         { className: "footer mt-auto py-3 fixed-bottom bg-transparent text-white" },
@@ -27,7 +41,12 @@ function getHome(mainContent, navBar) {
         )
     )
 
-    const text = "Welcome to the Padel App! Please login to access the full functionality of the app."
+    let text
+    if (id !== null) {
+        text = `Welcome ${email}!`
+    } else {
+        text = "Welcome to the Padel App! Please login to access the full functionality of the app."
+    }
 
     const inputElement = input({
         type: "text",
@@ -60,12 +79,31 @@ function getHome(mainContent, navBar) {
 
     mainContent.replaceChildren(divElement)
 }
+
+function logoutHandler() {
+console.log("olaaaaaaaaaaaaaaa")
+    localStorage.setItem('id', null)
+    localStorage.removeItem('id')
+        localStorage.setItem('token', null)
+        localStorage.removeItem('token')
+            localStorage.setItem('email', null)
+            localStorage.removeItem('email')
+            console.log("<ID>", localStorage.getItem('id'))
+            console.log("<token>", localStorage.getItem('token'))
+            console.log("<email>", localStorage.getItem('email'))
+
+            //forçar o refresh
+    window.location.hash = ''
+    window.location.hash = 'home'
+}
+
+
 export function login(mainContent, navBar) {
     loadNavBar(navBar)
 
     const usernameInput = input({
-        id: "username",
-        placeholder: "Username",
+        id: "email",
+        placeholder: "email",
         className: "form-control mb-3"
     })
 
@@ -89,24 +127,37 @@ export function login(mainContent, navBar) {
                     return
                 }
 
+                console.log("vai chamar o webApi")
+
                 // Faz o pedido à API com a URL correta
                 const res = await fetch(API_BASE_URL + `user/authenticate/email/${email}/password/${password}`, {
                     method: "GET",
                     headers: { "Content-Type": "application/json" }
                 })
 
+                console.log("chamou o webApi", res)
+
                 const json = await res.json()
 
+                console.log("chamou o webApi", json)
+
+
                 if (json.message) {
-                    // Se a resposta contiver uma mensagem de erro, mostramos o alerta
                     alert(json.message)
                     return
                 }
 
-                // Se a resposta for válida, guardamos o token e uid no localStorage
+                console.log("VOU GUARDAR A INFO")
+                // Guardar token e uid na localStorage
                 localStorage.setItem("token", json.token)
-                localStorage.setItem("uid", json.uid)
+                localStorage.setItem("id", json.uid)
+                localStorage.setItem("email", email)
+                console.log("<ID do login>", localStorage.getItem('id'))
+                console.log("<token do login>", localStorage.getItem('token'))
+                console.log("<email do login>", localStorage.getItem('email'))
+
                 alert("Login efetuado com sucesso!")
+
 
                 // Redireciona para a página home
                 window.location.hash = "home"
@@ -206,8 +257,6 @@ export function signup(mainContent, navBar) {
 
     mainContent.replaceChildren(container)
 }
-
-
 
 export const handlers = {
     getHome,

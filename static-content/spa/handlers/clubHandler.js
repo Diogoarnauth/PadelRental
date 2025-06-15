@@ -190,6 +190,12 @@ async function getClub(mainContent, navBar, id) {
 
 function createClub(mainContent, navBar) {
     loadNavBar(navBar)
+    console.log("<ID DENTRO DO CLUBS>", localStorage.getItem('id'))
+    if (localStorage.getItem('id') == null) {
+        alert("Tens de estar autenticado para criar um clube.")
+        window.location.hash = "login"
+        return
+    }
 
     const inputName = input({
         type: "text",
@@ -218,7 +224,7 @@ function createClub(mainContent, navBar) {
             return
         }
 
-        const token = localStorage.getItem("token") || "51454620-c5f7-4a03-9661-b8c3a3af5afc"
+        const token = localStorage.getItem("token")
 
         const options = {
             method: "POST",

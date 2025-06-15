@@ -16,10 +16,11 @@ import org.http4k.routing.static
 import org.http4k.server.Jetty
 import org.http4k.server.asServer
 import org.slf4j.LoggerFactory
+import pt.isel.ls.data.dataMem.PadelDataMem
+import pt.isel.ls.data.dataMem.IUserData
+import pt.isel.ls.data.dataMem.IRentalData
 import pt.isel.ls.data.dataMem.IClubData
 import pt.isel.ls.data.dataMem.ICourtsData
-import pt.isel.ls.data.dataMem.IRentalData
-import pt.isel.ls.data.dataMem.IUserData
 import pt.isel.ls.data.postgres.PostgresData
 
 private val docsRoute = "/docs" bind static(Classpath("public"))
@@ -29,8 +30,9 @@ private val logger = LoggerFactory.getLogger("pt.isel.ls.server.courtsServer")
 fun main() {
     println("Início do main()")
 
-    val padelData = PostgresData() // PostgresData() //PadelDataMem()
+    val padelData =PadelDataMem() // PostgresData() //PadelDataMem()
     println("Criado padelData")
+
 
     val staticRoutes = singlePageApp(ResourceLoader.Directory("static-content/spa"))
     println("staticRoutes ok")

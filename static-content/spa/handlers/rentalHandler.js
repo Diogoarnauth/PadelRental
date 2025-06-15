@@ -263,7 +263,13 @@ console.log("7", URI)
 function createRental(mainContent, navBar, id) {
     loadNavBar(navBar)
 
-    const token = "51454620-c5f7-4a03-9661-b8c3a3af5afc"
+        if (localStorage.getItem('id') == null) {
+            alert("Tens de estar autenticado para criar um clube.")
+            window.location.hash = "login"
+            return
+        }
+
+    const token = localStorage.getItem("token")
     const cid = id.cid
     console.log("ciddddd", cid)
     const crid = id.crid
@@ -341,9 +347,15 @@ function createRental(mainContent, navBar, id) {
 async function deleteRental(mainContent, navBar, id) {
     loadNavBar(navBar)
 
+        if (localStorage.getItem('id') == null) {
+            alert("Tens de estar autenticado para criar um court.")
+            window.location.hash = "login"
+            return
+        }
+
     console.log("entrou na deleteRental")
 
-    const token = "51454620-c5f7-4a03-9661-b8c3a3af5afc"
+    const token = localStorage.getItem('token')
     const rid = id.rid // ID da rental a eliminar
 
     if (!token) return alert("Não estás autenticado.")
@@ -396,9 +408,15 @@ async function deleteRental(mainContent, navBar, id) {
 async function updateRental(mainContent, navBar, id) {
     loadNavBar(navBar)
 
+    if (localStorage.getItem('id') == null) {
+        alert("Tens de estar autenticado para criar um clube.")
+        window.location.hash = "login"
+        return
+    }
+
     console.log("entrou na updateRental")
 
-    const token = "51454620-c5f7-4a03-9661-b8c3a3af5afc"
+    const token = localStorage.getItem('token')
     const rid = id.rid
 
     if (!token) {

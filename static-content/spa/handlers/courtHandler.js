@@ -148,6 +148,13 @@ async function getCourt(mainContent, navBar, id) {
 function createCourt(mainContent, navBar, id) {
     loadNavBar(navBar)
 
+        console.log("<ID DENTRO DO CLUBS>", localStorage.getItem('id'))
+        if (localStorage.getItem('id') == null) {
+            alert("Tens de estar autenticado para criar um court.")
+            window.location.hash = "login"
+            return
+        }
+
     const inputName = input({
         type: "text",
         className: "form-control mb-3",
@@ -177,7 +184,7 @@ function createCourt(mainContent, navBar, id) {
             return
         }
 
-        const token = "51454620-c5f7-4a03-9661-b8c3a3af5afc"
+        const token = localStorage.getItem("token")
         if (!token) {
             alert("Não estás autenticado")
             return

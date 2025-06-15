@@ -61,13 +61,10 @@ class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
 
     override fun getAllUsers(): MutableList<User> = users // nova versão
 
-    override fun authenticateUser(
-        name: String,
-        password: String,
-    ): User? {
-        val user = users.find { it.name == name }
+    override fun authenticateUser(email: String, password: String): User? {
+        val user = users.find { it.email == email }
         if (user == null || user.password != password) {
-            return null // ou lança uma exceção de "usuário não encontrado" ou "senha inválida"
+            return null
         }
         return user
     }
