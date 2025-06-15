@@ -3,13 +3,15 @@
 O projeto desenvolvido no contexto de Laboratório de Software consiste na implementação de um sistema para controlar 
 registos e interações associadas a clubs e os seus campos de padel.
 
-A etapa inicial do projeto teve como foco a conceção, modelação e desenvolvimento da lógica de backend, com ênfase na 
+Na primeira fase do projeto, o foco  esteve na conceção, modelação e desenvolvimento da lógica de backend, com ênfase na 
 disponibilização de endpoints HTTP destinados a aplicações frontend.
 
 Posteriormente, o projeto evoluiu para a implementação de um modelo Single Page Application (SPA), permitindo ao 
 utilizador aceder a uma interface web dedicada às operações de consulta (GET). A evolução incluiu também a extensão da 
 API com funcionalidades para eliminar (delete rental) e atualizar (update rental) reservas, possibilitando ao utilizador 
 remover ou alterar a reserva do seu court conforme necessário.
+
+Seguidamente, o projeto foi complementado com refatorações de código, melhorias visuais com CSS, e implementação de um sistema de autenticação por token, que garante que apenas utilizadores autenticados possam aceder a funcionalidades restritas como agendar ou cancelar reservas.
 
 
 ## Design da Base de Dados
@@ -74,9 +76,7 @@ Por fim, os Services enviam a resposta de volta à WebAPI.
 
 #### Services
 
-Os Services funcionam como intermediários entre a WebAPI e a camada de dados, sendo responsáveis por processar os 
-pedidos recebidos da WebAPI, validar as informações e executar as operações necessárias para garantir que tudo ocorra 
-corretamente.
+Os Services encapsulam a lógica de negócio: validações, autenticação, restrições, deteção de conflitos, etc. É aqui que são lançadas exceções do tipo ServiceException, consoante o tipo de erro detetado (parâmetro em falta, token inválido, conflito de horários, etc.)
 
 #### Data
 
@@ -127,16 +127,37 @@ com uma propriedade lazy, baseada em PGSimpleDataSource, que só é inicializada
 A função getCon() recorre a essa propriedade dataSource e invoca o método getConnection() para obter uma instância de 
 ligação ativa à base de dados.
 
+### ConnectionDB:
+A classe ConnectionDB é responsável por criar as instâncias de conexão com a base de dados. Esta classe define um companion object que utiliza a classe PGSimpleDataSource numa propriedade lazy, o que garante que a instância só é inicializada quando necessária.
+
+A função getCon() usa essa propriedade para invocar o método getConnection(), obtendo assim uma ligação ativa à base de dados PostgreSQL com as credenciais e endereço definidos internamente.
+
+### PostgresData:
+A classe PostgresData é responsável por executar todas as operações na base de dados real. Em cada método, é invocada a função getCon() para obter uma ligação. Após a execução da operação pretendida, a ligação é sempre encerrada no bloco finally, assegurando a sua libertação.
+
+Esta classe implementa várias interfaces, o que permite reutilização da mesma lógica de acesso a dados para múltiplas entidades.
+
+### Acesso de Dados:
+
+### Classes de Dados:
+Foi criada uma data class de domínio para cada entidade principal do sistema: User, Club, Court e Rental. Estas classes residem na pasta model e incluem validações no construtor. Por exemplo, a classe Rental verifica que a duração está entre 1 e 5 horas e que a data da reserva é futura.
+
+Além disso, são utilizadas data classes auxiliares na camada WebAPI, os chamados DTOs (Request e Response), definidos em ficheiros como UsersDTOs.kt, ClubsDTOs.kt, etc. Estes DTOs ajudam a separar os modelos internos dos modelos expostos na API, simplificando a serialização e desserialização em JSON.
+
+### SQL Queries:
+As operações de base de dados são realizadas com recurso a instruções SQL escritas diretamente no código, usando PreparedStatements. As queries são executadas na função executeQuery, definida em PostgresData.kt.
+
+As operações incluem SELECT, INSERT, UPDATE, DELETE com cláusulas de verificação como OFFSET, LIMIT, ILIKE, RETURNING, entre outras. Por exemplo, na criação de uma nova reserva (newRental), é usada a cláusula RETURNING rid para obter o ID da reserva recém-criada. A função getAvailableHours usa EXTRACT(HOUR FROM date) para obter as horas ocupadas num certo dia.
+
 ### Error Handling/Processing:
 
 Com o objetivo de tratar adequadamente os erros no sistema, foi criada a sealed class ServiceException, que permite 
 lançar exceções personalizadas, associando status codes HTTP a mensagens de erro específicas conforme o tipo de falha 
 detetada.
 
-### Testes unitários:
-
-No projeto, foram igualmente implementados testes de unitários para validar se as funções invocadas, os fluxos de 
-execução e os caminhos lógicos estão corretamente definidos e coerentes.
+### Frontend:
+Para uma melhor organização foi criada a diretoria static-content, onde se encontra toda a lógica associada à SPA (Single Page Application).
+Esta diretoria contém o ficheiro index.html com dois botões iniciais: um para aceder à aplicação e outro para aceder aos testes.
 
 ## Design da Single Page Application (SPA)
 
@@ -159,6 +180,24 @@ conteúdo exibido com base nas alterações da hash na URL. Para facilitar a cri
 desenvolvido o módulo DSL.js, que disponibiliza funções reutilizáveis para a construção eficiente de elementos HTML.
 
 O ficheiro layout.css define o estilo visual da aplicação, abrangendo o design dos menus, das listas e das áreas de conteúdo.
+
+### Handlers:
+A pasta handlers contém ficheiros divididos por entidade, responsáveis por, recolher os dados dos formulários, preparar os pedidos a enviar para a API, processar as respostas recebidas, invocar as funções das views para atualizar a interface.
+
+### Routes:
+As rotas são configuradas no ficheiro index.js e geridas por router.js, que vê as alterações na hash da URL e chama o handler correspondente através do método addRouteHandler.
+
+### Views:
+A pasta views contém a lógica de construção dinâmica dos elementos HTML da SPA (e.g. formulários, tabelas, mensagens de erro).
+Estas funções são chamadas pelos handlers para atualizar a interface com base nas ações do utilizador.
+
+### Login: FAZER
+FAZER
+
+### Testes unitários:
+
+No projeto, foram igualmente implementados testes de unitários para validar se as funções invocadas, os fluxos de 
+execução e os caminhos lógicos estão corretamente definidos e coerentes.
 
 ## Critical Evaluation
 

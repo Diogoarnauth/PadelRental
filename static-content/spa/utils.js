@@ -1,7 +1,7 @@
 import { div, h1, h2, createNavBar, footer, span, h5, br, a, button, select, option, input} from "./DSL.js"
 
-// Constantes
-export const API_BASE_URL = "http://localhost:8080/"
+// Constantes2
+export const API_BASE_URL = window.location.origin + "/"
 
 // Variáveis
 export let iClubsList = 0
