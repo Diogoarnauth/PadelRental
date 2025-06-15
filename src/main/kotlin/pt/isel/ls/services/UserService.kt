@@ -11,22 +11,20 @@ class UserService(private val userData: IUserData) {
         return user
     }
 
-    fun newUser(
-        name: String,
-        email: String,
-        password: String,
-    ): List<String> { // nova implementação
+    fun newUser(name: String, email: String, password: String): List<String> {
         println("services")
         if (name.isBlank() || email.isBlank() || password.isBlank()) {
             throw MissingParameterException("Missing or invalid user name or email")
         }
+        println("0")
         val users = userData.getAllUsers()
+        println("1")
         val searchEmail = users.filter { it.email == email }
 
         if (searchEmail.isNotEmpty()) throw AlreadyExistsException("User already exists.")
-
+        println("2")
         val token = UUID.randomUUID().toString()
-        val user = User(users.last().uid + 1, token, name, email, password)
+        val user = User(users.last().uid + 1,token, name,email, password)
 
         userData.newUser(user, password)
 

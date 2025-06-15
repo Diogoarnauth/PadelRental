@@ -55,10 +55,7 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
             }
         }
 
-    override fun newUser(
-        user: User,
-        password: String,
-    ) { // nova versão
+    override fun newUser(user: User,  password: String) {  //nova versão
         dbOperation {
             val rsCheck = executeQuery(it, "SELECT COUNT(*) FROM users WHERE email = ?", user.email)
             rsCheck.next()
@@ -66,17 +63,18 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
                 throw AlreadyExistsException("User already exists")
             }
 
+
             val token = UUID.randomUUID().toString()
-            val rs =
-                executeQuery(
-                    it,
-                    "INSERT INTO users (token, name, email) VALUES (?, ?, ?) RETURNING uid",
-                    token,
-                    user.name,
-                    user.email,
-                    password,
-                )
+            val rs = executeQuery(
+                it,
+                "INSERT INTO users (token, name, email, password) VALUES (?, ?, ?, ?) RETURNING uid",
+                token,
+                user.name,
+                user.email,
+                password
+            )
             rs.next()
+
         }
     }
 

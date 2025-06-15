@@ -52,13 +52,9 @@ val rentals =
 class PadelDataMem : IUserData, IClubData, ICourtsData, IRentalData {
     override fun getUser(userId: Int): User? = users.find { it.uid == userId }
 
-    override fun newUser(
-        user: User,
-        password: String,
-    ) { // nova versão
+    override fun newUser(user:User, password: String){
         users.add(user)
     }
-
     override fun getAllUsers(): MutableList<User> = users // nova versão
 
     override fun authenticateUser(email: String, password: String): User? {

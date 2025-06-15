@@ -41,9 +41,10 @@ class UserWebApi(private val userService: UserService) {
         println("newUser")
         //vamos obter o nome e o email atraves do body
         val userReq = Json.decodeFromString<UserRequest>(req.bodyString())
-        println(userReq)
+        println("userReq $userReq")
         return try {
             val newUser = userService.newUser(userReq.name,userReq.email, userReq.password)
+            println("newUser $newUser")
 
             val userRes = Json.encodeToString<UserAuthentication>(toUserAuthentication(newUser[1].toInt(), newUser[0]))
 

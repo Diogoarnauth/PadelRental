@@ -234,6 +234,8 @@ export function signup(mainContent, navBar) {
 
                 const json = await res.json()
 
+                console.log("json")
+
                 if (json.message) {
                     alert(json.message)
                     return
