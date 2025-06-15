@@ -83,7 +83,6 @@ fun main() {
         routes(
             studentRoutes,
             "date" bind GET to ::getDate,
-
         )
 
     val jettyServer = app.asServer(Jetty(8080)).start()

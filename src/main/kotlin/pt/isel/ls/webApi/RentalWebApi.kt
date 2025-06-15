@@ -1,6 +1,5 @@
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
-import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import org.http4k.core.Method
 import org.http4k.core.Method.GET
@@ -14,54 +13,52 @@ import org.http4k.routing.path
 import org.http4k.routing.routes
 import java.time.format.DateTimeParseException
 
-
 annotation class JsonFormat(val pattern: String)
 
 class RentalWebApi(private val rentalService: RentalService) {
-
-    val rentalRoutes = routes(
-        "rental/{id}" bind GET to ::getRental,
-        "rental/{id}" bind Method.DELETE to ::deleteRental,
-        "rental/{id}" bind Method.POST to ::updateRental,
-        "rental" bind Method.POST to ::newRental,
-        "rental/user/{userId}" bind GET to ::getListOfRentalsByUser,
-        "rental/club/{cid}/court/{crid}" bind GET to ::getRentalsByDate,
-        "rental/club/{cid}/court/{crid}/date/{date}" bind GET to ::getAvailableHours
-    )
+    val rentalRoutes =
+        routes(
+            "rental/{id}" bind GET to ::getRental,
+            "rental/{id}" bind Method.DELETE to ::deleteRental,
+            "rental/{id}" bind Method.POST to ::updateRental,
+            "rental" bind Method.POST to ::newRental,
+            "rental/user/{userId}" bind GET to ::getListOfRentalsByUser,
+            "rental/club/{cid}/court/{crid}" bind GET to ::getRentalsByDate,
+            "rental/club/{cid}/court/{crid}/date/{date}" bind GET to ::getAvailableHours,
+        )
 
     fun updateRental(req: Request): Response {
         println("updateRentalllllllllllllllllllllllllllllllllllll")
 
         val token = req.header("Authorization")?.removePrefix("Bearer ")?.trim()
 
-        val rentalId = req.path("id")?.toIntOrNull()
-            ?: return Response(BAD_REQUEST).body("Missing or invalid rental ID")
+        val rentalId =
+            req.path("id")?.toIntOrNull()
+                ?: return Response(BAD_REQUEST).body("Missing or invalid rental ID")
 
         val dateString = req.query("date")
 
-        val date = if (!dateString.isNullOrBlank()) {
-            try {
-                // Usar LocalDate.parse diretamente com o padrão esperado "yyyy-MM-dd"
-                LocalDateTime.parse(dateString)
-            } catch (e: DateTimeParseException) {
-                return Response(BAD_REQUEST).body("Invalid date format. Expected yyyy-MM-dd")
+        val date =
+            if (!dateString.isNullOrBlank()) {
+                try {
+                    // Usar LocalDate.parse diretamente com o padrão esperado "yyyy-MM-dd"
+                    LocalDateTime.parse(dateString)
+                } catch (e: DateTimeParseException) {
+                    return Response(BAD_REQUEST).body("Invalid date format. Expected yyyy-MM-dd")
+                }
+            } else {
+                null
             }
-        } else {
-            null
-        }
 
         val duration = req.query("duration")?.toIntOrNull()
-
-
 
         return try {
             val rental = rentalService.updateRental(rentalId, date, duration, token)
 
             val response = Json.encodeToString<RentalResponse>(toRentalResponse(rental))
             Response(OK)
-                .header("content-type", "application/json")//mudar texto
+                .header("content-type", "application/json") // mudar texto
                 .body(response)
-
         } catch (e: ServiceException) {
             Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
                 .header("content-type", "application/json")
@@ -76,17 +73,17 @@ class RentalWebApi(private val rentalService: RentalService) {
 
         println("Token: $token")
 
-        val rentalId = req.path("id")?.toIntOrNull()
-            ?: return Response(BAD_REQUEST).body("Missing or invalid rental ID")
+        val rentalId =
+            req.path("id")?.toIntOrNull()
+                ?: return Response(BAD_REQUEST).body("Missing or invalid rental ID")
 
         return try {
             val rental = rentalService.deleteRental(rentalId, token)
 
             val response = rental.toString()
             Response(OK)
-                .header("content-type", "application/json")//mudar texto
+                .header("content-type", "application/json") // mudar texto
                 .body("Rental with Id: $response was deleted")
-
         } catch (e: ServiceException) {
             Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
                 .header("content-type", "application/json")
@@ -94,12 +91,12 @@ class RentalWebApi(private val rentalService: RentalService) {
         }
     }
 
-
     fun getRental(req: Request): Response {
         println("getRental")
 
-        val rentalId = req.path("id")?.toIntOrNull()
-            ?: return Response(BAD_REQUEST).body("Missing or invalid rental ID")
+        val rentalId =
+            req.path("id")?.toIntOrNull()
+                ?: return Response(BAD_REQUEST).body("Missing or invalid rental ID")
 
         return try {
             val rental = rentalService.getRental(rentalId)
@@ -109,7 +106,6 @@ class RentalWebApi(private val rentalService: RentalService) {
             Response(OK)
                 .header("content-type", "application/json")
                 .body(response)
-
         } catch (e: ServiceException) {
             Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
                 .header("content-type", "application/json")
@@ -123,39 +119,34 @@ class RentalWebApi(private val rentalService: RentalService) {
         println("Token: $token")
 
         return try {
-
             val rentalReq = Json.decodeFromString<NewRentalRequest>(req.bodyString())
 
             println(rentalReq)
-            val newRent = rentalService.newRental(rentalReq.cid,rentalReq.crid,rentalReq.date,rentalReq.duration, token)
+            val newRent = rentalService.newRental(rentalReq.cid, rentalReq.crid, rentalReq.date, rentalReq.duration, token)
 
             val response = Json.encodeToString<NewRentalResponse>(toNewRentalResponse(newRent))
 
             Response(OK)
                 .header("Content-Type", "application/json")
                 .body(response)
-
-        }catch (e: ServiceException) {
+        } catch (e: ServiceException) {
             Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
                 .header("content-type", "application/json")
                 .body(Json.encodeToString(e.toErrorMessage()))
-        } catch (e: Exception){
+        } catch (e: Exception) {
             Response(Status.fromCode(Status.BAD_REQUEST.code) ?: Status.INTERNAL_SERVER_ERROR)
                 .header("content-type", "application/json")
-                .body(Json.encodeToString("Invalid date format: ${e.message}" ))
+                .body(Json.encodeToString("Invalid date format: ${e.message}"))
         }
-
     }
 
-    fun getListOfRentalsByUser(req: Request): Response{
-
+    fun getListOfRentalsByUser(req: Request): Response {
         val userId = req.path("userId")?.toIntOrNull() ?: return Response(BAD_REQUEST).body("Missing or invalid rental ID")
 
         val limit = req.query("limit")?.toInt() ?: 3
         val skip = req.query("skip")?.toInt() ?: 0
 
         return try {
-
             val listOfRents = rentalService.getListOfRentalsByUser(userId, skip, limit)
 
             val response = Json.encodeToString<List<RentalResponse>>(toRentalsResponse(listOfRents))
@@ -164,15 +155,14 @@ class RentalWebApi(private val rentalService: RentalService) {
             Response(OK)
                 .header("Content-Type", "application/json")
                 .body(response)
-        }
-        catch(e: ServiceException) {
+        } catch (e: ServiceException) {
             Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
                 .header("content-type", "application/json")
                 .body(Json.encodeToString(e.toErrorMessage()))
         }
     }
 
-    fun getRentalsByDate(req: Request): Response{ // perguntar ao professor a questão do uri
+    fun getRentalsByDate(req: Request): Response { // perguntar ao professor a questão do uri
 
         val cid = req.path("cid")?.toIntOrNull() ?: return Response(BAD_REQUEST).body("Missing or invalid club ID")
 
@@ -180,22 +170,22 @@ class RentalWebApi(private val rentalService: RentalService) {
 
         val dateString = req.query("date")
 
-        val date = if (!dateString.isNullOrBlank()) {
-            try {
-                // Usar LocalDate.parse diretamente com o padrão esperado "yyyy-MM-dd"
-                LocalDate.parse(dateString)
-            } catch (e: DateTimeParseException) {
-                return Response(BAD_REQUEST).body("Invalid date format. Expected yyyy-MM-dd")
+        val date =
+            if (!dateString.isNullOrBlank()) {
+                try {
+                    // Usar LocalDate.parse diretamente com o padrão esperado "yyyy-MM-dd"
+                    LocalDate.parse(dateString)
+                } catch (e: DateTimeParseException) {
+                    return Response(BAD_REQUEST).body("Invalid date format. Expected yyyy-MM-dd")
+                }
+            } else {
+                null
             }
-        } else {
-            null
-        }
 
         val limit = req.query("limit")?.toInt() ?: 3
         val skip = req.query("skip")?.toInt() ?: 0
 
         return try {
-
             val rentalsByDate = rentalService.getRentalsByDate(cid, crid, date, skip, limit)
 
             val response = Json.encodeToString<List<RentalResponse>>(toRentalsResponse(rentalsByDate))
@@ -203,35 +193,31 @@ class RentalWebApi(private val rentalService: RentalService) {
             Response(OK)
                 .header("Content-Type", "application/json")
                 .body(response)
-
-        }catch(e: ServiceException){
-
+        } catch (e: ServiceException) {
             Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
                 .header("content-type", "application/json")
                 .body(Json.encodeToString(e.toErrorMessage()))
         }
     }
 
-    fun getAvailableHours(req: Request): Response{
-
+    fun getAvailableHours(req: Request): Response {
         val cid = req.path("cid")?.toIntOrNull() ?: return Response(BAD_REQUEST).body("Missing or invalid club ID")
 
         val crid = req.path("crid")?.toIntOrNull() ?: return Response(BAD_REQUEST).body("Missing or invalid court ID")
 
         val dateString = req.path("date")
 
-        val date = if (!dateString.isNullOrBlank())  {
-            try {
-                // Usar LocalDate.parse diretamente com o padrão esperado "yyyy-MM-dd"
-                LocalDate.parse(dateString)
-
-            } catch (e: DateTimeParseException) {
+        val date =
+            if (!dateString.isNullOrBlank()) {
+                try {
+                    // Usar LocalDate.parse diretamente com o padrão esperado "yyyy-MM-dd"
+                    LocalDate.parse(dateString)
+                } catch (e: DateTimeParseException) {
+                    return Response(BAD_REQUEST).body("Invalid date format. Expected yyyy-MM-dd")
+                }
+            } else {
                 return Response(BAD_REQUEST).body("Invalid date format. Expected yyyy-MM-dd")
             }
-        } else{
-            return Response(BAD_REQUEST).body("Invalid date format. Expected yyyy-MM-dd")
-        }
-
 
         return try {
             val availableHours = rentalService.getAvailableHours(cid, crid, date)
@@ -241,16 +227,10 @@ class RentalWebApi(private val rentalService: RentalService) {
             Response(OK)
                 .header("Content-Type", "application/json")
                 .body(response)
-
-        }catch(e: ServiceException){
-
+        } catch (e: ServiceException) {
             Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
                 .header("content-type", "application/json")
                 .body(Json.encodeToString(e.toErrorMessage()))
         }
-
-
     }
-
-
 }

@@ -1,4 +1,3 @@
-import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import org.http4k.core.Method
 import org.http4k.core.Method.GET
@@ -11,16 +10,16 @@ import org.http4k.routing.path
 import org.http4k.routing.routes
 
 class ClubWebApi(private val clubService: ClubService) {
-
-    val clubRoutes = routes(
-        "club/{id}" bind GET to ::getClub,
-        "clubs" bind GET to::getClubs,
-        "clubs/name/{name}" bind GET to:: getClubsByName,
-        "clubs" bind Method.POST to ::newClub
-    )
+    val clubRoutes =
+        routes(
+            "club/{id}" bind GET to ::getClub,
+            "clubs" bind GET to::getClubs,
+            "clubs/name/{name}" bind GET to::getClubsByName,
+            "clubs" bind Method.POST to ::newClub,
+        )
 
     fun getClub(req: Request): Response {
-        //ver se verificações e erros vao para o services ou não
+        // ver se verificações e erros vao para o services ou não
         println("getClub")
         val clubId = req.path("id")?.toInt()
 
@@ -29,7 +28,7 @@ class ClubWebApi(private val clubService: ClubService) {
 
             val response = Json.encodeToString<ClubResponse>(toClubResponse(club))
 
-            //println("response $response")
+            // println("response $response")
 
             Response(OK)
                 .header("content-type", "application/json")
@@ -56,28 +55,6 @@ class ClubWebApi(private val clubService: ClubService) {
             Response(OK)
                 .header("content-type", "application/json")
                 .body(response)
-
-        }catch (e:ServiceException){
-            Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
-                .header("content-type", "application/json")
-                .body(Json.encodeToString(e.toErrorMessage()))
-        }
-    }
-
-    fun newClub(req: Request ): Response {
-        println("newClubWAPI")
-        val token = req.header("Authorization")?.removePrefix("Bearer")?.trim()
-        println("Token: $token")
-        val clubName = Json.decodeFromString<ClubRequest>(req.bodyString())
-        println("clubName: ${clubName}")
-        return try {
-            val cid = clubService.newClub(clubName.name, token)
-
-            val response = Json.encodeToString<NewClubResponse>(toNewClubResponse(cid))
-            Response(OK)
-                .header("Content-Type", "application/json")
-                .body(response)
-
         } catch (e: ServiceException) {
             Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
                 .header("content-type", "application/json")
@@ -85,14 +62,34 @@ class ClubWebApi(private val clubService: ClubService) {
         }
     }
 
-    fun getClubsByName(req:Request):Response{
+    fun newClub(req: Request): Response {
+        println("newClubWAPI")
+        val token = req.header("Authorization")?.removePrefix("Bearer")?.trim()
+        println("Token: $token")
+        val clubName = Json.decodeFromString<ClubRequest>(req.bodyString())
+        println("clubName: $clubName")
+        return try {
+            val cid = clubService.newClub(clubName.name, token)
+
+            val response = Json.encodeToString<NewClubResponse>(toNewClubResponse(cid))
+            Response(OK)
+                .header("Content-Type", "application/json")
+                .body(response)
+        } catch (e: ServiceException) {
+            Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
+                .header("content-type", "application/json")
+                .body(Json.encodeToString(e.toErrorMessage()))
+        }
+    }
+
+    fun getClubsByName(req: Request): Response {
         return try {
             val limit = req.query("limit")?.toInt() ?: 3
             val skip = req.query("skip")?.toInt() ?: 0
 
-            val clubName= req.path("name").toString()
+            val clubName = req.path("name").toString()
 
-            val clubs = clubService.getClubsByName(clubName,skip, limit)
+            val clubs = clubService.getClubsByName(clubName, skip, limit)
 
             val response = Json.encodeToString<List<ClubResponse>>(toClubsResponse(clubs))
 
@@ -101,12 +98,10 @@ class ClubWebApi(private val clubService: ClubService) {
             Response(OK)
                 .header("content-type", "application/json")
                 .body(response)
-
-        }catch (e:ServiceException){
+        } catch (e: ServiceException) {
             Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
                 .header("content-type", "application/json")
                 .body(Json.encodeToString(e.toErrorMessage()))
         }
-
     }
 }

@@ -1,4 +1,3 @@
-import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import org.http4k.core.Method
 import org.http4k.core.Method.GET
@@ -10,15 +9,13 @@ import org.http4k.routing.bind
 import org.http4k.routing.path
 import org.http4k.routing.routes
 
-class CourtsWebApi(private val courtsService: CourtsService){
-
+class CourtsWebApi(private val courtsService: CourtsService) {
     val courtsRoutes =
         routes(
-                "courts/court/{crid}" bind GET to ::getCourt,
-                "courts" bind Method.POST to ::newCourt,
-                "courts/club/{cid}" bind GET to ::getTheCourtsInAGivenClub
+            "courts/court/{crid}" bind GET to ::getCourt,
+            "courts" bind Method.POST to ::newCourt,
+            "courts/club/{cid}" bind GET to ::getTheCourtsInAGivenClub,
         )
-
 
     fun getCourt(req: Request): Response {
         println("getCourts")
@@ -26,24 +23,21 @@ class CourtsWebApi(private val courtsService: CourtsService){
         val crid = req.path("crid")?.toInt()
 
         return try {
-            val court =courtsService.getCourt(crid)
+            val court = courtsService.getCourt(crid)
 
             val response = Json.encodeToString<CourtResponse>(toCourtResponse(court))
 
-                Response(OK)
-                    .header("content-type", "application/json")
-                    .body(response)
-
-        }catch (e: ServiceException) {
-
+            Response(OK)
+                .header("content-type", "application/json")
+                .body(response)
+        } catch (e: ServiceException) {
             Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
                 .header("content-type", "application/json")
                 .body(Json.encodeToString(e.toErrorMessage()))
-
         }
     }
 
-    fun newCourt(req: Request):Response{
+    fun newCourt(req: Request): Response {
         println("newCourt")
         val token = req.header("Authorization")?.removePrefix("Bearer ")?.trim()
         println("Token: $token")
@@ -57,29 +51,27 @@ class CourtsWebApi(private val courtsService: CourtsService){
             Response(OK)
                 .header("Content-Type", "application/json")
                 .body(response)
-
-        }catch (e: ServiceException) {
+        } catch (e: ServiceException) {
             Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
                 .header("content-type", "application/json")
                 .body(Json.encodeToString(e.toErrorMessage()))
         }
     }
 
-    fun getTheCourtsInAGivenClub(req: Request):Response{
+    fun getTheCourtsInAGivenClub(req: Request): Response {
         println("getTheCourtsInAGivenClub")
         val cid = req.path("cid")?.toInt()
         return try {
             val limit = req.query("limit")?.toInt() ?: 5
             val skip = req.query("skip")?.toInt() ?: 0
 
-            val courtsOfTheClub =courtsService.getTheCourtsInAGivenClub(cid, skip, limit)
+            val courtsOfTheClub = courtsService.getTheCourtsInAGivenClub(cid, skip, limit)
 
             val response = Json.encodeToString<List<CourtResponse>>(toCourtsResponse(courtsOfTheClub))
 
             Response(OK)
                 .header("content-type", "application/json")
                 .body(response)
-
         } catch (e: ServiceException) {
             Response(Status.fromCode(e.status) ?: Status.INTERNAL_SERVER_ERROR)
                 .header("content-type", "application/json")
@@ -87,5 +79,3 @@ class CourtsWebApi(private val courtsService: CourtsService){
         }
     }
 }
-
-

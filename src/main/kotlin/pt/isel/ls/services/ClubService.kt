@@ -1,11 +1,8 @@
 import pt.isel.ls.data.dataMem.IClubData
 import pt.isel.ls.data.dataMem.IUserData
-import pt.isel.ls.data.dataMem.clubs
-import pt.isel.ls.data.dataMem.courts
 import pt.isel.ls.webApi.model.Club
 
-class ClubService(private val clubData: IClubData, private val usersData: IUserData){
-
+class ClubService(private val clubData: IClubData, private val usersData: IUserData) {
     fun getClub(clubId: Int?): Club {
         if (clubId == null) throw MissingParameterException("Missing or invalid club ID")
         val club = clubData.getClub(clubId)
@@ -13,20 +10,25 @@ class ClubService(private val clubData: IClubData, private val usersData: IUserD
         return club
     }
 
-    fun getClubs(skip: Int, limit: Int):List<Club> {
-        val clubs =  clubData.getAllClubs(skip, limit)
+    fun getClubs(
+        skip: Int,
+        limit: Int,
+    ): List<Club> {
+        val clubs = clubData.getAllClubs(skip, limit)
 
-        if (clubs == null) throw NotFoundException("There are no clubs in memory")
-
+        if (clubs.isEmpty()) throw NotFoundException("There are no clubs in memory")
         return clubs
     }
 
-    fun newClub (name:String, token : String?):Int{
+    fun newClub(
+        name: String,
+        token: String?,
+    ): Int {
         println("entrou no newClub")
 
         val owner = usersData.validateToken(token) ?: throw TokenNotValidException("Token Not Valid")
 
-        usersData.getUser(owner.uid) ?: throw  InvalidParameterException("Invalid user")
+        usersData.getUser(owner.uid) ?: throw InvalidParameterException("Invalid user")
 
         val allClubs = clubData.auxiliaryGetAllClubs()
 
@@ -42,12 +44,15 @@ class ClubService(private val clubData: IClubData, private val usersData: IUserD
         return newCid
     }
 
-    fun getClubsByName(name: String, skip: Int, limit: Int):MutableList<Club>{
-        val clubsName= clubData.getClubsByName(name,skip,limit)
+    fun getClubsByName(
+        name: String,
+        skip: Int,
+        limit: Int,
+    ): MutableList<Club> {
+        val clubsName = clubData.getClubsByName(name, skip, limit)
 
-        if(clubsName.isEmpty())  throw NotFoundException("There are no clubs with such name in memory")
+        if (clubsName.isEmpty()) throw NotFoundException("There are no clubs with such name in memory")
 
         return clubsName
     }
 }
-

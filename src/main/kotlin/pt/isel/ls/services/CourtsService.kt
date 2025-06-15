@@ -1,28 +1,27 @@
-import org.eclipse.jetty.server.ConnectionLimit
 import pt.isel.ls.data.dataMem.IClubData
 import pt.isel.ls.data.dataMem.ICourtsData
 import pt.isel.ls.data.dataMem.IUserData
-import pt.isel.ls.data.dataMem.courts
-
 import pt.isel.ls.webApi.model.Court
 
-class CourtsService(private val courtsData: ICourtsData, private val clubData: IClubData, private val userData: IUserData){
-
-    fun getCourt(crid: Int?):Court{
-        if(crid== null){
+class CourtsService(private val courtsData: ICourtsData, private val clubData: IClubData, private val userData: IUserData) {
+    fun getCourt(crid: Int?): Court {
+        if (crid == null) {
             throw MissingParameterException("Missing club identifier!")
         }
         val newCourt = courtsData.getInfoOfACourt(crid) ?: throw NotFoundException("Club Not Found")
         return newCourt
     }
 
-    fun newCourt(name: String, cid: Int, token : String?): Int{
-
+    fun newCourt(
+        name: String,
+        cid: Int,
+        token: String?,
+    ): Int {
         val club = clubData.getClub(cid) ?: throw NotFoundException("Club Not Found")
 
         val userOfThatToken = userData.validateToken(token) ?: throw TokenNotValidException("Token Not Valid")
 
-        if(userOfThatToken.uid != club.owner) throw  UnauthorizedException("You are not the owner")
+        if (userOfThatToken.uid != club.owner) throw UnauthorizedException("You are not the owner")
 
         val allCourts = courtsData.getAllCourts()
 
@@ -30,17 +29,19 @@ class CourtsService(private val courtsData: ICourtsData, private val clubData: I
 
         if (searchForEqualCrid.isNotEmpty()) throw AlreadyExistsException("Court already exists")
 
-        val newCrid = allCourts.last().crid +1
+        val newCrid = allCourts.last().crid + 1
 
-        val court = Court(name, cid, newCrid )
+        val court = Court(name, cid, newCrid)
 
         courtsData.newCourt(court)
         return newCrid
-
     }
 
-
-    fun getTheCourtsInAGivenClub(cid:Int?, skip:Int, limit: Int): List<Court> {
+    fun getTheCourtsInAGivenClub(
+        cid: Int?,
+        skip: Int,
+        limit: Int,
+    ): List<Court> {
         println("courtServices")
         if (cid == null) throw MissingParameterException("Missing or invalid club identifier")
 
@@ -48,9 +49,8 @@ class CourtsService(private val courtsData: ICourtsData, private val clubData: I
 
         val courts = courtsData.getTheCourtsInAGivenClub(cid, skip, limit)
 
-        if(courts.isEmpty()) throw NotFoundException("There are no courts in the club you gave.")
+        if (courts.isEmpty()) throw NotFoundException("There are no courts in the club you gave.")
 
         return courts
     }
 }
-

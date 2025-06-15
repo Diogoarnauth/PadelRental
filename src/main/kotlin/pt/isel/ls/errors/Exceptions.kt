@@ -6,9 +6,8 @@
  * iremos ter ao longo do trabalho.
  * */
 
-import org.http4k.core.Status
-
 import kotlinx.serialization.Serializable
+import org.http4k.core.Status
 
 @Serializable
 data class ErrorMessage(val status: Int, val name: String, val message: String)
@@ -26,8 +25,8 @@ class MissingParameterException(message: String) : ServiceException(Status.BAD_R
 
 class AlreadyExistsException(message: String) : ServiceException(Status.BAD_REQUEST.code, "Already exists", message)
 
-class TokenNotValidException(message: String): ServiceException(Status.UNAUTHORIZED.code, "Invalid Token", message)
+class TokenNotValidException(message: String) : ServiceException(Status.UNAUTHORIZED.code, "Invalid Token", message)
 
-class UnauthorizedException(message: String): ServiceException(Status.UNAUTHORIZED.code, "Invalid Token", message)
+class UnauthorizedException(message: String) : ServiceException(Status.UNAUTHORIZED.code, "Invalid Token", message)
 
-class InternalServerErrorException(message: String): ServiceException(Status.INTERNAL_SERVER_ERROR.code, "Internal Server Error", message)
+class InternalServerErrorException(message: String) : ServiceException(Status.INTERNAL_SERVER_ERROR.code, "Internal Server Error", message)
