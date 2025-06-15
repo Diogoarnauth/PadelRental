@@ -10,7 +10,8 @@ application {
 }
 
 tasks.withType<com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar> {
-    archiveBaseName.set("phase1-all")
+    archiveBaseName.set("phase1")
+    archiveClassifier.set("")
     manifest {
         attributes["Main-Class"] = "pt.isel.ls.http.CourtsServerKt"
     }
