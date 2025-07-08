@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="df89dff7-cec8-496f-9e42-5c49ec3339bf" name="Changes" comment="login e cockies completas">
+    <list default="true" id="df89dff7-cec8-496f-9e42-5c49ec3339bf" name="Changes" comment="erros atualizados">
       <change beforePath="$PROJECT_DIR$/.gradle/8.10/executionHistory/executionHistory.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.10/executionHistory/executionHistory.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.10/executionHistory/executionHistory.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.10/executionHistory/executionHistory.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.10/fileHashes/fileHashes.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.10/fileHashes/fileHashes.bin" afterDir="false" />
@@ -44,11 +44,7 @@
       <change beforePath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/lookups.tab.values.at" beforeDir="false" afterPath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/lookups.tab.values.at" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/last-build.bin" beforeDir="false" afterPath="$PROJECT_DIR$/build/kotlin/compileKotlin/cacheable/last-build.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/build/kotlin/compileKotlin/local-state/build-history.bin" beforeDir="false" afterPath="$PROJECT_DIR$/build/kotlin/compileKotlin/local-state/build-history.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/data/postgres/PostgresData.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/data/postgres/PostgresData.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/webApi/RentalWebApi.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/pt/isel/ls/webApi/RentalWebApi.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/static-content/spa/handlers.js" beforeDir="false" afterPath="$PROJECT_DIR$/static-content/spa/handlers.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/static-content/spa/handlers/clubHandler.js" beforeDir="false" afterPath="$PROJECT_DIR$/static-content/spa/handlers/clubHandler.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/static-content/spa/handlers/rentalHandler.js" beforeDir="false" afterPath="$PROJECT_DIR$/static-content/spa/handlers/rentalHandler.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static-content/spa/handlers/courtHandler.js" beforeDir="false" afterPath="$PROJECT_DIR$/static-content/spa/handlers/courtHandler.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -627,7 +623,15 @@
       <option name="project" value="LOCAL" />
       <updated>1751970131293</updated>
     </task>
-    <option name="localTasksCounter" value="46" />
+    <task id="LOCAL-00046" summary="erros atualizados">
+      <option name="closed" value="true" />
+      <created>1751972509725</created>
+      <option name="number" value="00046" />
+      <option name="presentableId" value="LOCAL-00046" />
+      <option name="project" value="LOCAL" />
+      <updated>1751972509725</updated>
+    </task>
+    <option name="localTasksCounter" value="47" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -649,7 +653,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="minimas alterações" />
     <MESSAGE value="Mais testes e rentalTest" />
     <MESSAGE value="DTOs do User" />
     <MESSAGE value="Paginação e yaml com as queries skip e limit" />
@@ -674,7 +677,8 @@
     <MESSAGE value="correção da autentificação" />
     <MESSAGE value="correção da autentificação e views de signup e login" />
     <MESSAGE value="login e cockies completas" />
-    <option name="LAST_COMMIT_MESSAGE" value="login e cockies completas" />
+    <MESSAGE value="erros atualizados" />
+    <option name="LAST_COMMIT_MESSAGE" value="erros atualizados" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

@@ -201,6 +201,10 @@ function createCourt(mainContent, navBar, id) {
 
         const res = await fetch(API_BASE_URL + "courts", options)
         const resJson = await res.json()
+        if (!res.ok) {
+            alert(resJson.message)
+            return
+        }
 
 
          console.log("resJson", resJson)
