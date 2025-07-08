@@ -1,6 +1,6 @@
 FROM openjdk:21
 
-WORKDIR /app
+WORKDIR /usr/app
 
 COPY ./static-content ./static-content
 
