@@ -39,16 +39,15 @@ private val corsHeaders = Filter { next ->
 }
 
 fun main() {
-    println("Início do main()")
+
 
     val padelData = PostgresData() // PostgresData() //PadelDataMem()
-    println("Criado padelData")
 
     val staticRoutes = singlePageApp(ResourceLoader.Directory("static-content/spa"))
-    println("staticRoutes ok")
+    logger.info("staticRoutes ok")
 
     val userService = UserService(padelData as IUserData)
-    println("User service ok")
+    logger.info("User service ok")
 
     val userWebApi = UserWebApi(userService)
 
@@ -73,13 +72,11 @@ fun main() {
     )
 
     val jettyServer = app.asServer(Jetty(8080)).start()
-    println("Servidor iniciado")
     logger.info("server started listening")
 
     // readln()
     // jettyServer.stop()
     Thread.currentThread().join()
 
-    println("Servidor parado")
     logger.info("leaving Main")
 }
