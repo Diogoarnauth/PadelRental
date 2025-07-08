@@ -16,11 +16,13 @@ class RentalService(
         rentalId: Int,
         token: String?,
     ): Int {
-        val rental = rentalData.deleteRental(rentalId) ?: throw NotFoundException("Rental Not Found")
-
         val user = userData.validateToken(token) ?: throw TokenNotValidException("Token Not Valid")
 
         userData.getUser(user.uid) ?: throw InvalidParameterException("User not Valid")
+
+        if(user.uid != rentalData.getRental(rentalId)?.user) throw InvalidParameterException("You are not the owner of that rental")
+
+        val rental = rentalData.deleteRental(rentalId) ?: throw NotFoundException("Rental Not Found")
 
         return rental
     }

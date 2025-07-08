@@ -388,20 +388,24 @@ async function deleteRental(mainContent, navBar, id) {
         crid = rental.crid
 
 
+       try {
+           const res = await fetch(`${API_BASE_URL}rental/${rid}`, {
+               method: "DELETE",
+               headers: {
+                   "Authorization": "Bearer " + token
+               }
+           })
 
-        // Agora fazer o DELETE
-        const res = await fetch(`${API_BASE_URL}rental/${rid}`, {
-            method: "DELETE",
-            headers: {
-                "Authorization": "Bearer " + token
-            }
-        })
-        console.log("resssss", res)
+           if (!res.ok) {
+               const err = await res.json()
+               throw new Error(err.message || "Erro ao apagar rental.")
+           }
 
-        alert("Rental apagado com sucesso.")
-        // Redirecionar para a lista de rentals do court
-        window.location.hash = `rental/club/${cid}/court/${crid}`
-
+           alert("Rental apagado com sucesso.")
+       } catch (e) {
+           alert("Erro: " + e.message)
+           console.error(e)
+       }
 }
 
 //tudo daqui para baixo
