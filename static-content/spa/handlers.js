@@ -13,7 +13,7 @@ import {
 let selectedDate
 let oldDate = 1
 
-function getHome(mainContent, navBar) {
+export function getHome(mainContent, navBar) {
     console.log("getHome")
     const id = localStorage.getItem('id') || null;
     console.log("id", id)

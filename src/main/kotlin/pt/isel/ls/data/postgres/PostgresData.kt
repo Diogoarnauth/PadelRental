@@ -465,7 +465,7 @@ class PostgresData : IUserData, IClubData, ICourtsData, IRentalData {
         dbOperation {
             val query =
                 if (date != null) {
-                    "SELECT * FROM rentals WHERE crid = ? AND DATE(date) = ? OFFSET ? LIMIT ?"
+                    "SELECT * FROM rentals WHERE crid = ? AND DATE(date) = CAST(? AS DATE) OFFSET ? LIMIT ?"
                 } else {
                     "SELECT * FROM rentals WHERE crid = ? OFFSET ? LIMIT ?"
                 }

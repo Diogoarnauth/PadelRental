@@ -1,5 +1,7 @@
 import { div, h1, h2, createNavBar, footer, span, h5, br, a, button, select, option, input} from "../DSL.js"
 
+import handlers from "../handlers.js"
+
 let iClubsList = 0
 let clubsListSize = 3
 
@@ -22,8 +24,6 @@ import {
 } from "../utils.js"
 
 
-
-
 async function getClubByName(mainContent, navBar, name) {
     console.log("getClubByName:", name)
 
@@ -34,7 +34,7 @@ async function getClubByName(mainContent, navBar, name) {
     const resetButton = button(
         {
             className: "btn btn-outline-secondary mb-3",
-            onclick: () => getHome(mainContent, navBar)
+            onclick: () => handlers.getHome(mainContent, navBar)
         },
         "Reset"
     )

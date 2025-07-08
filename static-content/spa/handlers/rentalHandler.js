@@ -194,6 +194,8 @@ async function getRentalsCourt(mainContent, navBar, id) { //erro associado á da
     let URI = API_BASE_URL + "rental/club/" + cid + "/court/" + crid
     if(selectedDate){ URI = URI + "?date=" + selectedDate + "&"}
     else {URI = URI + "?"}
+    console.log("AQUI SOU EU QUEM MANDA", URI)
+
 
 console.log("7", URI)
     const rentalsInfo = await pagination(

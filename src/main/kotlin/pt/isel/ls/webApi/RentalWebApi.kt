@@ -163,6 +163,8 @@ class RentalWebApi(private val rentalService: RentalService) {
 
     fun getRentalsByDate(req: Request): Response { // perguntar ao professor a questão do uri
 
+        println("entrei onde queria")
+
         val cid = req.path("cid")?.toIntOrNull() ?: return Response(BAD_REQUEST).body("Missing or invalid club ID")
 
         val crid = req.path("crid")?.toIntOrNull() ?: return Response(BAD_REQUEST).body("Missing or invalid court ID")
@@ -180,11 +182,13 @@ class RentalWebApi(private val rentalService: RentalService) {
             } else {
                 null
             }
+        println("date $date")
 
         val limit = req.query("limit")?.toInt() ?: 3
         val skip = req.query("skip")?.toInt() ?: 0
 
         return try {
+            println("vou chamar o services")
             val rentalsByDate = rentalService.getRentalsByDate(cid, crid, date, skip, limit)
 
             val response = Json.encodeToString<List<RentalResponse>>(toRentalsResponse(rentalsByDate))
