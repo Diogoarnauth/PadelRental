@@ -61,7 +61,7 @@ function getHome(mainContent, navBar) {
             onclick: () => {
                 const name = document.getElementById("clubNameInput").value
                 if (name.trim() !== "") {
-                    getClubByName(mainContent, navBar, name)
+                    club.getClubByName(mainContent, navBar, name)
                 }
             }
         },
