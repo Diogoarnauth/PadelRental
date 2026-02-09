@@ -123,8 +123,7 @@ class RentalService(
             return rentalUpdated
         }
         throw NotFoundException("Rental Not Found")
-    }
-
+    }P
     fun getRental(rentalId: Int): Rental {
         val rental = rentalData.getRental(rentalId) ?: throw NotFoundException("Rental Not Found")
         return rental
